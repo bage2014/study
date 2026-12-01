@@ -227,11 +227,13 @@
 | [study-dpf](file:///Users/bage/bage/github/study/study-dpf) | DPF 文档处理 |
 | [study-draw-io](file:///Users/bage/bage/github/study/study-draw-io) | Draw.io 绘图 |
 
-## 🔗 相关资源
+
+## 🔗 参考连接
 
 - **Spring Cloud 微服务学习笔记**: [https://github.com/bage2014/study-micro-services](https://github.com/bage2014/study-micro-services)
 - **Spring Boot 项目实践**: [https://github.com/bage2014/monitor](https://github.com/bage2014/monitor)
 - **Java 体系知识点汇总**: [https://github.com/bage2014/interview](https://github.com/bage2014/interview)
+
 
 ## 📖 推荐学习资源
 
@@ -239,6 +241,7 @@
 - [JavaGuide](https://github.com/Snailclimb/JavaGuide)
 - [advanced-java](https://github.com/doocs/advanced-java)
 - [project-based-learning](https://github.com/practical-tutorials/project-based-learning)
+
 
 ## 📄 许可证
 
