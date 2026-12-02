@@ -49,7 +49,13 @@
 - Lambda：批层（HDFS/MR）+ 速度层（Spark Streaming）+ 服务层
 - Kappa：用 Kafka 替代批层，全流式
 
-### 2.4 NoSQL 四大类
+### 2.4 数据湖与湖仓一体（2026 论文考点）
+- **数据湖**：以对象存储（S3/OSS）为底座，原始数据（结构化/半结构化/非结构化）原样入库，schema-on-read（读时再定结构）；优势=存算分离降本、多模态灵活；风险=易成"数据沼泽"（缺治理）。
+- **湖仓一体**：在湖上叠加表格式（Iceberg / Hudi / Delta Lake），提供 ACID 事务、时间旅行（time travel）、Schema 演进、小文件合并；兼具数仓的管理性与湖的灵活性。
+- **与数仓对比**：数仓=ETL、schema-on-write、企业级结构化；数据湖=ELT、schema-on-read、原始多态；湖仓=两者融合。
+- **关键技术**：Flink CDC 实时入湖、Spark/Trino 计算引擎、元数据与血缘、数据质量与权限治理。
+
+### 2.5 NoSQL 四大类
 | 类型 | 例子 | 场景 |
 |------|------|------|
 | KV | Redis / Memcached | 缓存、计数 |
