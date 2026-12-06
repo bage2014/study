@@ -1,10 +1,10 @@
 # 论文练习
 
-> 5 篇模板 + 限时练习
+> 6 篇模板 + 限时练习
 
 ## 目录
 
-- `templates/`：5 篇必准备模板
+- `templates/`：6 篇必准备模板
 - 根目录：日常练习（按日期命名）
 
 ## 文件命名
@@ -16,7 +16,8 @@ essays/
 │   ├── 02-architecture-style.md
 │   ├── 03-quality-attributes.md
 │   ├── 04-database-optimization.md
-│   └── 05-microservices.md
+│   ├── 05-microservices.md
+│   └── 06-ai-rag.md         ★ 2026 新增：AI/RAG/幻觉治理/数据湖/AIOps（论文四连考）
 ├── 2026-10-15-practice.md
 └── ...
 ```

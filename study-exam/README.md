@@ -68,6 +68,7 @@
 | [03-quality-attributes.md](essays/templates/03-quality-attributes.md) | 质量属性设计 + ATAM 评估 | 质量属性 / ATAM / 高可用 |
 | [04-database-optimization.md](essays/templates/04-database-optimization.md) | 数据库优化（读写分离+分库+NoSQL） | 数据库架构 / 海量数据 |
 | [05-microservices.md](essays/templates/05-microservices.md) | 微服务全栈（DDD + 治理 + DevOps） | 微服务 / DDD / 中台 / DevOps |
+| [06-ai-rag.md](essays/templates/06-ai-rag.md) | ★ AI 工程化：RAG + 向量库 + 幻觉治理 + 推理优化 | 向量数据库 / RAG / 大模型幻觉治理 / 数据湖 / AIOps / AI 测试（2026 论文四连考） |
 
 ### 历年真题与模拟题（past-papers/）
 
