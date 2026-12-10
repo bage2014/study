@@ -866,32 +866,123 @@
       .closing { padding: 24px 20px; }
     }
 
-    /* ---------- Print ---------- */
+    /* ---------- Print / PDF ---------- */
+    @page { size: A4; margin: 11mm 10mm; }
     @media print {
-      body { background: #fff; }
-      body::before, .topbar, .hero::after { display: none; }
-      .hero {
+      html { font-size: 13px; }
+      body {
         background: #fff;
-        color: var(--ink);
-        padding: 20px 0 24px;
-        border-bottom: 2px solid var(--ink);
+        -webkit-print-color-adjust: exact;
+        print-color-adjust: exact;
       }
-      .hero h1 span { color: var(--ink); }
-      .hero-sub, .hero-meta { color: var(--muted); }
-      .hero-meta b { color: var(--ink); }
-      .hero-stats { border-color: var(--rule); }
-      .stat { border-color: var(--rule); }
-      .stat .label, .stat .num small { color: var(--muted); }
-      .section { padding-top: 36px; }
-      .table-wrap { max-height: none; overflow: visible; border: none; }
-      thead th { background: var(--ink) !important; color: #fff !important; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
-      .card, .rule-card, .decision-card, .extra-item, .chart-figure {
+      body::before, .topbar, .hero::after { display: none; }
+      .wrap { max-width: none; padding-left: 0; padding-right: 0; }
+
+      .hero {
+        background: var(--ink);
+        color: var(--bg);
+        padding: 24px;
+        margin-bottom: 6mm;
+      }
+      .hero-grid { grid-template-columns: 1.25fr 0.9fr; gap: 20px; }
+      .hero h1 { font-size: 40px; }
+      .hero h1 span { color: var(--accent2); }
+      .hero-sub { font-size: 0.78rem; margin-top: 14px; color: rgba(244, 241, 234, 0.75); }
+      .hero-meta { margin-top: 14px; font-size: 0.58rem; color: rgba(244, 241, 234, 0.55); }
+      .hero-meta b { color: var(--bg); }
+      .eyebrow { margin-bottom: 12px; font-size: 0.58rem; }
+      .stat { padding: 12px; }
+      .stat .num { font-size: 23px; }
+      .stat .label { font-size: 0.58rem; }
+
+      .section { padding-top: 20px; }
+      .sec-head { margin-bottom: 14px; padding-top: 10px; gap: 18px; }
+      .sec-head h2 { font-size: 25px; }
+      .sec-no { font-size: 0.58rem; }
+      .sec-desc { font-size: 0.68rem; max-width: 340px; }
+      .lede { font-size: 0.76rem; margin-bottom: 12px; }
+      .notice { font-size: 0.64rem; padding: 10px 12px; margin-bottom: 12px; }
+
+      .table-wrap { max-height: none; overflow: visible; border: 1px solid var(--rule); }
+      table { font-size: 8.2pt; line-height: 1.45; }
+      .matrix { min-width: 0; }
+      thead th {
+        position: static;
+        padding: 6px;
+        font-size: 7.2pt;
+        background: var(--ink) !important;
+        color: #fff !important;
+      }
+      tbody td { padding: 6px; }
+      tbody tr { break-inside: avoid; page-break-inside: avoid; }
+      .co-name { font-size: 8.6pt; white-space: normal; }
+      .co-name small { font-size: 6.2pt; }
+      .num-cell { font-size: 9.6pt; white-space: normal; }
+      .growth { font-size: 6.2pt; }
+      .pill { font-size: 6pt; padding: 2px 3px; margin: 0 2px 2px 0; }
+
+      .chart-figure { margin: 14px 0 0; padding: 12px 12px 4px; }
+      .chart-figure figcaption { font-size: 0.78rem; }
+      .chart-figure figcaption span { font-size: 0.6rem; }
+      .legend { font-size: 0.58rem; }
+      .chart-box { min-height: 360px; }
+      #chart-range { min-height: 250px; }
+
+      .cards { grid-template-columns: 1fr 1fr; gap: 10px; }
+      .card { padding: 13px; }
+      .card h3 { font-size: 1.1rem; }
+      .card h3 small { font-size: 0.52rem; }
+      .card-index { font-size: 0.54rem; }
+      .sales .num { font-size: 1.45rem; }
+      .sales .unit, .sales .delta { font-size: 0.5rem; }
+      .chips { margin: 9px 0 2px; gap: 4px; }
+      .chip { font-size: 6.2pt; padding: 3px 4px; }
+      .model-title { margin: 9px 0 3px; font-size: 6.2pt; }
+      .model-row { grid-template-columns: 76px minmax(36px, 1fr) 38px; gap: 6px; padding: 3px 0; }
+      .model-name { font-size: 7.6pt; }
+      .model-val { font-size: 6.6pt; }
+      .feature { font-size: 7.6pt; margin: 9px 0; padding-left: 8px; }
+      .pros-cons { gap: 9px; font-size: 7pt; }
+      .pros h4, .cons h4 { font-size: 5.8pt; }
+      .card-src { margin-top: 8px; padding-top: 5px; font-size: 6pt; }
+
+      .extra { grid-template-columns: repeat(4, 1fr); gap: 7px; margin-top: 10px; }
+      .extra-item { padding: 8px; }
+      .extra-item b { font-size: 0.8rem; }
+      .extra-item span { font-size: 6.4pt; }
+
+      .subhead { margin: 22px 0 9px; }
+      .subhead h3 { font-size: 1.05rem; }
+      .subhead p { font-size: 6.6pt; }
+
+      .rules { grid-template-columns: repeat(3, 1fr); gap: 9px; margin-top: 12px; }
+      .rule-card { padding: 11px; }
+      .rule-card h3 { font-size: 0.85rem; }
+      .rule-card p { font-size: 6.8pt; }
+
+      .decision { grid-template-columns: repeat(3, 1fr); gap: 9px; }
+      .decision-card { padding: 11px; }
+      .decision-card h3 { font-size: 0.85rem; }
+      .decision-card p { font-size: 6.8pt; }
+      .decision-card .budget { font-size: 0.54rem; }
+      .decision-card .models span { font-size: 6pt; }
+
+      .closing { margin-top: 14px; padding: 14px 16px; }
+      .closing h3 { font-size: 0.95rem; }
+      .closing p { font-size: 7.2pt; }
+
+      .card, .rule-card, .decision-card, .extra-item, .chart-figure, .closing {
         break-inside: avoid;
         page-break-inside: avoid;
       }
-      .cards { grid-template-columns: 1fr 1fr; }
-      a { color: var(--ink); }
-      footer .sources .src-url { color: var(--ink); }
+
+      footer { margin-top: 22px; padding: 14px 0 0; }
+      footer .sources h2 { font-size: 0.95rem; }
+      footer .sources ol { font-size: 6.4pt; }
+      footer .sources li { margin-bottom: 4px; }
+      footer .sources .src-url { font-size: 6pt; color: var(--accent); }
+      .foot-note { font-size: 6.2pt; margin-top: 8px; }
+      a { color: var(--ink); text-decoration: none; }
     }
   </style>
 </head>
