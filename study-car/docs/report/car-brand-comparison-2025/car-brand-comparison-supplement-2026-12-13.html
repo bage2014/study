@@ -1,0 +1,1014 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>2025 主流车企对比报告 · 补充篇</title>
+<style>
+:root {
+  --bg: #F4F1EA;
+  --bg2: #FFFFFF;
+  --bg3: #EAE5DA;
+  --ink: #14171C;
+  --muted: #5F636B;
+  --rule: #D8D2C6;
+  --accent: #1A4DFF;
+  --accent2: #E4572E;
+  --accent-soft: #E7ECFF;
+  --font: 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', -apple-system, sans-serif;
+  --font-mono: 'SFMono-Regular', Menlo, Consolas, monospace;
+}
+*, *::before, *::after { box-sizing: border-box; }
+html { font-size: 13px; }
+body {
+  margin: 0;
+  font-family: var(--font);
+  color: var(--ink);
+  background: var(--bg2);
+  line-height: 1.68;
+  -webkit-font-smoothing: antialiased;
+}
+a { color: var(--accent); text-decoration: none; }
+a:hover { text-decoration: underline; }
+
+/* ---------- 封面头部 ---------- */
+.cover {
+  background: var(--ink);
+  color: #F4F1EA;
+  padding: 26px 26px 22px;
+  margin-bottom: 30px;
+  position: relative;
+  overflow: hidden;
+}
+.cover::after {
+  content: '2025';
+  position: absolute;
+  right: 10px;
+  bottom: -34px;
+  font-size: 120px;
+  font-weight: 700;
+  line-height: 1;
+  color: rgba(244, 241, 234, 0.06);
+}
+.cover .eyebrow {
+  font-family: var(--font-mono);
+  font-size: 8pt;
+  letter-spacing: 0.18em;
+  color: var(--accent2);
+  margin-bottom: 12px;
+}
+.cover h1 {
+  margin: 0;
+  font-size: 26pt;
+  line-height: 1.16;
+  font-weight: 700;
+  letter-spacing: -0.01em;
+}
+.cover h1 span { color: var(--accent2); }
+.cover .sub {
+  margin-top: 10px;
+  font-size: 9pt;
+  color: rgba(244, 241, 234, 0.72);
+  letter-spacing: 0.02em;
+}
+.cover .meta {
+  margin-top: 16px;
+  display: flex;
+  gap: 26px;
+  font-family: var(--font-mono);
+  font-size: 7.6pt;
+  color: rgba(244, 241, 234, 0.55);
+  border-top: 1px solid rgba(244, 241, 234, 0.2);
+  padding-top: 10px;
+}
+.cover .meta b { color: rgba(244, 241, 234, 0.9); font-weight: 400; }
+
+/* ---------- 标题层级 ---------- */
+h2 {
+  font-size: 14.5pt;
+  line-height: 1.3;
+  font-weight: 700;
+  margin: 22px 0 10px;
+  padding: 8px 0 0;
+  border-top: 2px solid var(--ink);
+  break-after: avoid;
+  page-break-after: avoid;
+}
+h2 .n {
+  font-family: var(--font-mono);
+  font-size: 8pt;
+  letter-spacing: 0.1em;
+  color: var(--accent);
+  display: block;
+  margin-bottom: 2px;
+  font-weight: 400;
+}
+h3 {
+  font-size: 10.8pt;
+  font-weight: 700;
+  margin: 16px 0 7px;
+  padding-left: 8px;
+  border-left: 3px solid var(--accent);
+  color: var(--ink);
+  break-after: avoid;
+  page-break-after: avoid;
+}
+p { margin: 0 0 8px; orphans: 2; widows: 2; }
+strong { font-weight: 700; }
+em { font-style: normal; color: var(--muted); }
+
+/* ---------- 引用块 ---------- */
+blockquote {
+  margin: 10px 0 14px;
+  padding: 9px 14px;
+  background: var(--bg3);
+  border-left: 3px solid var(--accent2);
+  color: var(--muted);
+  font-size: 9pt;
+  break-inside: avoid;
+}
+blockquote p { margin: 0 0 4px; }
+blockquote p:last-child { margin-bottom: 0; }
+
+/* ---------- 表格 ---------- */
+table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 8.2pt;
+  line-height: 1.55;
+  margin: 8px 0 14px;
+  border: 1px solid var(--rule);
+}
+thead { display: table-header-group; }
+thead th {
+  background: var(--ink);
+  color: #F4F1EA;
+  font-weight: 400;
+  font-size: 7.6pt;
+  letter-spacing: 0.06em;
+  text-align: left;
+  padding: 6px 7px;
+  border-right: 1px solid rgba(244, 241, 234, 0.18);
+}
+thead th:last-child { border-right: none; }
+tbody td {
+  padding: 5px 7px;
+  border-bottom: 1px solid var(--rule);
+  vertical-align: top;
+}
+tbody tr { break-inside: avoid; page-break-inside: avoid; }
+table.tight-first td:first-child { white-space: nowrap; }
+tbody tr:nth-child(even) { background: #FAF8F3; }
+tbody tr:last-child td { border-bottom: none; }
+
+/* ---------- 列表 ---------- */
+ul, ol { margin: 6px 0 12px; padding-left: 20px; }
+li { margin-bottom: 3px; break-inside: avoid; }
+li > ul, li > ol { margin: 3px 0 3px; }
+
+/* ---------- 代码 ---------- */
+code {
+  font-family: var(--font-mono);
+  font-size: 0.88em;
+  background: var(--bg3);
+  padding: 1px 4px;
+  border-radius: 2px;
+}
+hr {
+  border: none;
+  border-top: 1px solid var(--rule);
+  margin: 16px 0;
+}
+/* 末章整体另起一页，避免只剩两行跨页 */
+h2.page-start { break-before: page; page-break-before: always; }
+/* 短小节（标题 + 少量条目）整体不拆页 */
+.keep { break-inside: avoid; page-break-inside: avoid; }
+
+@page { size: A4; margin: 12mm 11mm 13mm; }
+@media print {
+  html { font-size: 12.6px; }
+  body { background: #fff; }
+  .cover, table, thead th, blockquote, h2, h3 {
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+  h2 { break-inside: avoid; }
+}
+@media screen {
+  body {
+    max-width: 900px;
+    margin: 0 auto;
+    padding: 0 20px 40px;
+  }
+  .cover { margin: 0 -20px 30px; }
+}
+</style>
+</head>
+<body>
+<header class="cover">
+  <div class="eyebrow">SUPPLEMENT · CAR BRAND COMPARISON</div>
+  <h1>2025 主流车企对比<span>补充篇</span></h1>
+  <div class="sub">第二梯队 · 合资关系 · 价格带 · 用车成本 · 指标深度 · 购车避坑</div>
+  <div class="meta">
+    <span>补充日期 <b>2026-12-13</b></span>
+    <span>配套主报告 <b>car-brand-comparison-2025</b></span>
+    <span>共 <b>12</b> 个章节</span>
+  </div>
+</header>
+<main>
+<blockquote>
+<p>配套主报告：<a href="./car-brand-comparison-2025.html">car-brand-comparison-2025.html</a> ｜ <a href="./car-brand-comparison-2025.pdf">car-brand-comparison-2025.pdf</a><br />
+补充日期：2026-12-13<br />
+定位：主报告回答“谁大、谁强、谁有什么短板”；补充篇回答“还漏了什么、怎么选、怎么避坑”。</p>
+</blockquote>
+<hr />
+<h2><span class="n">00 / 12</span>主报告已覆盖什么，补充篇新增什么</h2>
+<table>
+<thead>
+<tr>
+<th>维度</th>
+<th>主报告</th>
+<th>补充篇</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>车企范围</td>
+<td>国外 3 家 + 国内 10 家</td>
+<td>增加第二梯队、子品牌、未入榜的百万级集团</td>
+</tr>
+<tr>
+<td>基础信息</td>
+<td>造车年限、核心品牌、主流车型 Top3、优势/不足</td>
+<td>集团与品牌归属、合资关系、价格带矩阵</td>
+</tr>
+<tr>
+<td>销量</td>
+<td>2025 年集团/全球销量</td>
+<td>2025 年大盘、新能源渗透率、出口结构</td>
+</tr>
+<tr>
+<td>指标</td>
+<td>电车 + 油车核心指标表</td>
+<td>指标背后的原理、真实体验差异、常见误区</td>
+</tr>
+<tr>
+<td>购车</td>
+<td>按预算/场景推荐</td>
+<td>五年用车成本测算、试驾清单、合同与交付避坑</td>
+</tr>
+<tr>
+<td>趋势</td>
+<td>少量总结</td>
+<td>2026 年行业趋势判断</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2><span class="n">01 / 12</span>先补 2025 年大盘：三个关键数字</h2>
+<table>
+<thead>
+<tr>
+<th>指标</th>
+<th style="text-align: right;">2025 年数据</th>
+<th style="text-align: right;">同比</th>
+<th>含义</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>中国汽车产量</td>
+<td style="text-align: right;">3,453.1 万辆</td>
+<td style="text-align: right;">+10.4%</td>
+<td>连续 17 年全球第一</td>
+</tr>
+<tr>
+<td>中国汽车销量</td>
+<td style="text-align: right;">3,440 万辆</td>
+<td style="text-align: right;">+9.4%</td>
+<td>以旧换新、出口、新能源共同拉动</td>
+</tr>
+<tr>
+<td>新能源汽车产量</td>
+<td style="text-align: right;">1,662.6 万辆</td>
+<td style="text-align: right;">+29.0%</td>
+<td>供给端全面转向新能源</td>
+</tr>
+<tr>
+<td>新能源汽车销量</td>
+<td style="text-align: right;">1,649 万辆</td>
+<td style="text-align: right;">+28.2%</td>
+<td>占汽车总销量 47.9%</td>
+</tr>
+<tr>
+<td>新能源国内新车销量占比</td>
+<td style="text-align: right;">50.8%</td>
+<td style="text-align: right;">—</td>
+<td>国内每卖出 2 辆新车，就有 1 辆是新能源</td>
+</tr>
+<tr>
+<td>汽车出口</td>
+<td style="text-align: right;">709.8 万辆</td>
+<td style="text-align: right;">+21.1%</td>
+<td>出口成为第二增长曲线</td>
+</tr>
+<tr>
+<td>新能源汽车出口</td>
+<td style="text-align: right;">261.5 万辆</td>
+<td style="text-align: right;">+103.7%</td>
+<td>新能源出口翻倍，是增量核心</td>
+</tr>
+</tbody>
+</table>
+<p><strong>怎么理解 47.9% 和 50.8% 的差异：</strong></p>
+<ul>
+<li><strong>47.9%</strong>：新能源销量 ÷ 汽车总销量（含出口）。</li>
+<li><strong>50.8%</strong>：新能源国内新车销量 ÷ 国内新车总销量。</li>
+<li>出口里燃油车占比仍高，所以“国内渗透率”比“总销量渗透率”更高。</li>
+</ul>
+<p><strong>一句话：</strong> 新能源已经是主流选择，但燃油车仍有近一半市场；出口和海外本地化，是下一阶段车企拉开差距的关键。</p>
+<hr />
+<h2><span class="n">02 / 12</span>主报告没单独展开的车企：第二梯队与子品牌</h2>
+<h3>2.1 有明确 2025 销量数据的品牌</h3>
+<table>
+<thead>
+<tr>
+<th>品牌</th>
+<th>隶属关系</th>
+<th style="text-align: right;">2025 销量</th>
+<th>核心标签</th>
+<th>主要优势</th>
+<th>主要风险</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>问界 AITO</td>
+<td>赛力斯 + 华为鸿蒙智行</td>
+<td style="text-align: right;">42 万辆+</td>
+<td>华为智驾、鸿蒙座舱、高端 SUV</td>
+<td>M9 连续两年 50 万级销冠，品牌势能强</td>
+<td>对华为依赖度高，产品同质化</td>
+</tr>
+<tr>
+<td>小鹏 XPeng</td>
+<td>小鹏汽车</td>
+<td style="text-align: right;">42.94 万辆（+125.9%）</td>
+<td>智驾平权、MONA M03、性价比</td>
+<td>智驾第一梯队，海外增长快</td>
+<td>品牌向上、盈利持续性</td>
+</tr>
+<tr>
+<td>蔚来 NIO</td>
+<td>蔚来集团</td>
+<td style="text-align: right;">32.60 万辆（+46.9%）</td>
+<td>换电、服务、高端纯电</td>
+<td>补能体系与用户运营独树一帜</td>
+<td>亏损压力、换电重资产</td>
+</tr>
+<tr>
+<td>岚图</td>
+<td>东风汽车</td>
+<td style="text-align: right;">15.02 万辆（+87%）</td>
+<td>高端新能源、MPV、华为合作</td>
+<td>梦想家在中高端 MPV 站住脚</td>
+<td>规模小、品牌认知仍弱</td>
+</tr>
+<tr>
+<td>阿维塔</td>
+<td>长安 + 华为 + 宁德时代</td>
+<td style="text-align: right;">12 万辆+</td>
+<td>华为智驾、设计感、三方赋能</td>
+<td>技术配置高，定位清晰</td>
+<td>亏损、规模不足</td>
+</tr>
+<tr>
+<td>智己</td>
+<td>上汽集团</td>
+<td style="text-align: right;">8.10 万辆</td>
+<td>高端纯电、线控底盘、出海</td>
+<td>技术底子好，12 月单月盈利</td>
+<td>规模小、品牌声量弱</td>
+</tr>
+<tr>
+<td>极狐</td>
+<td>北汽集团</td>
+<td style="text-align: right;">未单独披露</td>
+<td>华为智驾、性价比、考拉亲子车</td>
+<td>产品有差异化，渠道在扩张</td>
+<td>规模与品牌力仍待突破</td>
+</tr>
+</tbody>
+</table>
+<h3>2.2 子品牌矩阵：买“集团车”时到底买的是谁</h3>
+<table>
+<thead>
+<tr>
+<th>集团</th>
+<th>自主/新能源品牌</th>
+<th>合资/收购品牌</th>
+<th>备注</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>比亚迪</td>
+<td>王朝、海洋、腾势、方程豹、仰望</td>
+<td>—</td>
+<td>从 7 万到 100 万全价格带</td>
+</tr>
+<tr>
+<td>吉利</td>
+<td>吉利、银河、领克、极氪</td>
+<td>沃尔沃、极星、路特斯</td>
+<td>品牌最多，定位容易重叠</td>
+</tr>
+<tr>
+<td>长安</td>
+<td>长安、深蓝、启源、阿维塔、凯程</td>
+<td>长安福特、长安马自达</td>
+<td>启源走量，阿维塔走高端</td>
+</tr>
+<tr>
+<td>上汽</td>
+<td>荣威、MG、五菱、宝骏、智己、大通</td>
+<td>上汽大众、上汽通用</td>
+<td>五菱走量，MG 出海，智己向上</td>
+</tr>
+<tr>
+<td>一汽</td>
+<td>红旗、解放、奔腾</td>
+<td>一汽-大众、一汽丰田</td>
+<td>合资利润占比高</td>
+</tr>
+<tr>
+<td>东风</td>
+<td>岚图、猛士、风神、奕派</td>
+<td>东风日产、东风本田</td>
+<td>岚图是高端新能源抓手</td>
+</tr>
+<tr>
+<td>北汽</td>
+<td>极狐、北京越野</td>
+<td>北京奔驰、北京现代</td>
+<td>奔驰贡献主要利润</td>
+</tr>
+<tr>
+<td>广汽</td>
+<td>传祺、埃安、昊铂</td>
+<td>广汽丰田、广汽本田</td>
+<td>埃安规模大，昊铂冲高端</td>
+</tr>
+<tr>
+<td>奇瑞</td>
+<td>奇瑞、星途、捷途、iCAR、智界</td>
+<td>—</td>
+<td>出口第一，品牌多而散</td>
+</tr>
+<tr>
+<td>长城</td>
+<td>哈弗、魏牌、坦克、欧拉、长城皮卡</td>
+<td>—</td>
+<td>越野/皮卡强，主流新能源弱</td>
+</tr>
+<tr>
+<td>赛力斯</td>
+<td>问界、蓝电</td>
+<td>—</td>
+<td>问界与华为深度绑定</td>
+</tr>
+<tr>
+<td>蔚来</td>
+<td>蔚来、乐道、萤火虫</td>
+<td>—</td>
+<td>三品牌覆盖 10–50 万</td>
+</tr>
+<tr>
+<td>小鹏</td>
+<td>小鹏、MONA</td>
+<td>—</td>
+<td>MONA 负责走量</td>
+</tr>
+<tr>
+<td>理想</td>
+<td>理想</td>
+<td>—</td>
+<td>增程 + 纯电，家庭定位</td>
+</tr>
+</tbody>
+</table>
+<h3>2.3 主榜之外的三家百万级集团</h3>
+<p>中国一汽、上汽、吉利、长安、奇瑞、比亚迪、东风、北汽、广汽、长城，2025 年均进入“百万辆俱乐部”。主报告选了其中 7 家传统集团 + 3 家新势力，东风、北汽、广汽没有单独展开，这里补一句：</p>
+<ul>
+<li><strong>东风</strong>：岚图负责高端新能源，猛士负责硬派越野，风神/奕派负责主流；合资板块仍有东风日产、东风本田。</li>
+<li><strong>北汽</strong>：极狐负责新能源，北京越野负责硬派；北京奔驰是利润支柱。</li>
+<li><strong>广汽</strong>：埃安规模最大，昊铂冲高端，传祺守燃油/混动；合资板块有广汽丰田、广汽本田。</li>
+</ul>
+<hr />
+<h2><span class="n">03 / 12</span>国外不止三家：其他全球巨头一句话</h2>
+<table>
+<thead>
+<tr>
+<th>集团/品牌</th>
+<th>2025 全球地位</th>
+<th>核心特色</th>
+<th>主要问题</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>现代起亚</td>
+<td>全球前三</td>
+<td>性价比、设计、氢能、北美份额</td>
+<td>中国市场份额低，高端化难</td>
+</tr>
+<tr>
+<td>Stellantis</td>
+<td>全球前列</td>
+<td>14 个品牌、欧洲/北美渠道</td>
+<td>在华存在感弱，电动化转型慢</td>
+</tr>
+<tr>
+<td>通用 GM</td>
+<td>北美利润强</td>
+<td>皮卡/全尺寸 SUV、Cruise</td>
+<td>电动化亏损，中国份额下滑</td>
+</tr>
+<tr>
+<td>福特</td>
+<td>北美皮卡王</td>
+<td>F-150、商用车</td>
+<td>电动化投入大、回报慢</td>
+</tr>
+<tr>
+<td>宝马</td>
+<td>豪华前三</td>
+<td>操控、电动化较稳</td>
+<td>中国价格战、智能化短板</td>
+</tr>
+<tr>
+<td>奔驰</td>
+<td>豪华前三</td>
+<td>品牌、舒适、AMG</td>
+<td>电动化慢，中国份额承压</td>
+</tr>
+<tr>
+<td>本田</td>
+<td>全球前列</td>
+<td>发动机、混动、摩托</td>
+<td>纯电产品弱，中国下滑</td>
+</tr>
+<tr>
+<td>日产</td>
+<td>全球前列</td>
+<td>舒适、e-POWER、成本</td>
+<td>电动化慢，联盟关系复杂</td>
+</tr>
+</tbody>
+</table>
+<blockquote>
+<p>说明：主报告只选 3 家国外车企做深度对比，不代表其他集团不重要；全球市场仍是“丰田 + 大众 + 现代起亚 + Stellantis + 通用 + 福特”多强格局。</p>
+</blockquote>
+<hr />
+<h2><span class="n">04 / 12</span>容易混淆的合资/股权关系</h2>
+<p>看销量和品牌时，最容易犯的错误是“把合资公司销量重复计算”。记住这张表：</p>
+<table>
+<thead>
+<tr>
+<th>容易混淆</th>
+<th>实际关系</th>
+<th>看数据时注意</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>大众 vs 一汽-大众 vs 上汽大众</td>
+<td>大众在华有两家合资公司</td>
+<td>一汽/上汽集团销量含合资；大众全球销量也含中国合资，不能简单相加</td>
+</tr>
+<tr>
+<td>丰田 vs 一汽丰田 vs 广汽丰田</td>
+<td>丰田在华两家合资</td>
+<td>一汽、广汽集团销量含各自丰田合资</td>
+</tr>
+<tr>
+<td>本田 vs 广汽本田 vs 东风本田</td>
+<td>本田在华两家合资</td>
+<td>广汽、东风集团销量含各自本田合资</td>
+</tr>
+<tr>
+<td>日产 vs 东风日产</td>
+<td>东风与日产合资</td>
+<td>东风集团销量含东风日产</td>
+</tr>
+<tr>
+<td>奥迪 vs 一汽奥迪 vs 上汽奥迪</td>
+<td>奥迪在华两家合作伙伴</td>
+<td>一汽-大众销量含奥迪品牌</td>
+</tr>
+<tr>
+<td>宝马 vs 华晨宝马</td>
+<td>华晨宝马是合资公司</td>
+<td>宝马全球销量与中国华晨宝马口径不同</td>
+</tr>
+<tr>
+<td>奔驰 vs 北京奔驰</td>
+<td>北京奔驰是合资公司</td>
+<td>北汽集团利润高度依赖北京奔驰</td>
+</tr>
+<tr>
+<td>问界 vs 华为</td>
+<td>华为不造车，提供鸿蒙智行方案</td>
+<td>问界归属赛力斯，销量计入赛力斯</td>
+</tr>
+<tr>
+<td>蔚来 vs 江淮</td>
+<td>早期代工，后续独立生产</td>
+<td>不要把江淮销量与蔚来销量混在一起</td>
+</tr>
+<tr>
+<td>小鹏 vs 海马</td>
+<td>早期代工，后续独立生产</td>
+<td>同上</td>
+</tr>
+</tbody>
+</table>
+<p><strong>结论：</strong> 对比“集团销量”时，先问一句“含不含合资、含不含出口”；对比“品牌销量”时，先问一句“是集团品牌还是合资品牌”。</p>
+<hr />
+<h2><span class="n">05 / 12</span>价格带车型矩阵：按预算直接对号入座</h2>
+<blockquote>
+<p>价格为大致指导价区间，实际成交价受地区、配置、优惠影响；车型仅列代表，不穷举。</p>
+</blockquote>
+<table class="tight-first">
+<thead>
+<tr>
+<th>预算</th>
+<th>轿车</th>
+<th>SUV</th>
+<th>MPV/越野</th>
+<th>动力类型</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>5–10 万</td>
+<td>海鸥、星愿、缤果、宏光 MINIEV、Lumin</td>
+<td>元 UP、缤越</td>
+<td>—</td>
+<td>纯电为主</td>
+</tr>
+<tr>
+<td>10–15 万</td>
+<td>秦 PLUS/秦 L、逸动、艾瑞泽 8、速腾</td>
+<td>宋 PLUS、银河 E5、零跑 C10、瑞虎 8、CS75</td>
+<td>—</td>
+<td>纯电/插混/燃油</td>
+</tr>
+<tr>
+<td>15–20 万</td>
+<td>深蓝 SL03、海豹、迈腾、帕萨特</td>
+<td>深蓝 S07、零跑 C16、星越 L、探岳</td>
+<td>—</td>
+<td>纯电/增程/燃油</td>
+</tr>
+<tr>
+<td>20–30 万</td>
+<td>小米 SU7、Model 3、汉</td>
+<td>Model Y、小米 YU7、理想 L6、问界 M7、智己 LS6</td>
+<td>—</td>
+<td>纯电/增程</td>
+</tr>
+<tr>
+<td>30–40 万</td>
+<td>蔚来 ET5、智己 L6</td>
+<td>理想 L8、问界 M8、蔚来 ES6</td>
+<td>腾势 D9、岚图梦想家</td>
+<td>纯电/增程/插混</td>
+</tr>
+<tr>
+<td>40 万以上</td>
+<td>蔚来 ET7、享界 S9</td>
+<td>问界 M9、理想 L9、蔚来 ES8</td>
+<td>坦克 700、仰望 U8</td>
+<td>纯电/增程/燃油</td>
+</tr>
+</tbody>
+</table>
+<p><strong>选车顺序建议：</strong></p>
+<ol>
+<li>先定预算上限（落地价，不是指导价）。</li>
+<li>再定能源类型（有没有家充、是否常跑长途）。</li>
+<li>再定车身形式（轿车/SUV/MPV/越野）。</li>
+<li>最后比品牌、配置、智驾和保值率。</li>
+</ol>
+<hr />
+<h2><span class="n">06 / 12</span>五年用车成本测算：油车 vs 电车</h2>
+<blockquote>
+<p>以下为示例测算，假设：15 万元车型、5 年行驶 10 万公里、无大修、不含停车/路桥/违章/贷款利息。</p>
+</blockquote>
+<table class="tight-first">
+<thead>
+<tr>
+<th>项目</th>
+<th style="text-align: right;">油车</th>
+<th style="text-align: right;">电车（家充）</th>
+<th style="text-align: right;">电车（公充为主）</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>能源费用</td>
+<td style="text-align: right;">7L/100km × 8 元/L × 10 万 km = 5.6 万</td>
+<td style="text-align: right;">15kWh/100km × 0.5 元/kWh × 10 万 km = 0.75 万</td>
+<td style="text-align: right;">15kWh/100km × 1.5 元/kWh × 10 万 km = 2.25 万</td>
+</tr>
+<tr>
+<td>保养</td>
+<td style="text-align: right;">约 1.0 万</td>
+<td style="text-align: right;">约 0.5 万</td>
+<td style="text-align: right;">约 0.5 万</td>
+</tr>
+<tr>
+<td>保险</td>
+<td style="text-align: right;">约 2.5 万</td>
+<td style="text-align: right;">约 3.0 万</td>
+<td style="text-align: right;">约 3.0 万</td>
+</tr>
+<tr>
+<td>5 年折旧</td>
+<td style="text-align: right;">约 7.5 万（残值 50%）</td>
+<td style="text-align: right;">约 9.0 万（残值 40%）</td>
+<td style="text-align: right;">约 9.0 万（残值 40%）</td>
+</tr>
+<tr>
+<td>5 年总成本</td>
+<td style="text-align: right;"><strong>约 16.6 万</strong></td>
+<td style="text-align: right;"><strong>约 13.3 万</strong></td>
+<td style="text-align: right;"><strong>约 14.8 万</strong></td>
+</tr>
+</tbody>
+</table>
+<p><strong>结论：</strong></p>
+<ul>
+<li>有家充、年行驶 2 万公里以上：电车 5 年通常能省 <strong>2–3 万元</strong>。</li>
+<li>主要用公共快充：省钱幅度缩小到 <strong>1–2 万元</strong>，还要考虑排队时间。</li>
+<li>年行驶不到 1 万公里：油车与电车总成本差距不大，保值率和补能便利性更重要。</li>
+<li>电车保险更贵、折旧更快，是容易被忽略的两块成本。</li>
+</ul>
+<hr />
+<h2><span class="n">07 / 12</span>电车指标再往下拆：8 个容易被忽略的点</h2>
+<h3>7.1 电池类型：LFP、三元、半固态怎么选</h3>
+<table>
+<thead>
+<tr>
+<th>类型</th>
+<th>优点</th>
+<th>缺点</th>
+<th>适合谁</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>磷酸铁锂 LFP</td>
+<td>便宜、耐用、热稳定性好、可充满</td>
+<td>低温掉电明显、能量密度低</td>
+<td>南方用户、营运车、追求性价比</td>
+</tr>
+<tr>
+<td>三元锂 NCM</td>
+<td>能量密度高、低温好、快充强</td>
+<td>贵、热失控风险更高、建议充到 80%</td>
+<td>北方用户、长途多、性能车</td>
+</tr>
+<tr>
+<td>半固态</td>
+<td>能量密度更高、安全性更好</td>
+<td>贵、量产规模小</td>
+<td>高端车型、尝鲜用户</td>
+</tr>
+</tbody>
+</table>
+<h3>7.2 充电：峰值功率不等于充电体验</h3>
+<ul>
+<li>看 <strong>30%–80% 的充电时间</strong>，而不是只看“峰值 250kW”。</li>
+<li>看 <strong>充电曲线</strong>：很多车只在低电量区间能跑到峰值，80% 以后迅速降功率。</li>
+<li>看 <strong>桩车匹配</strong>：800V 车遇到 400V 桩，优势会打折。</li>
+<li>看 <strong>低温充电</strong>：冬天电池预热能力，决定北方体验。</li>
+</ul>
+<div class="keep"><h3>7.3 CLTC / WLTP / EPA：为什么三个续航不一样</h3>
+<table>
+<thead>
+<tr>
+<th>标准</th>
+<th>特点</th>
+<th>参考价值</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>CLTC</td>
+<td>中国工况，低速多、平均车速低</td>
+<td>偏乐观，实际通常 6–8 折</td>
+</tr>
+<tr>
+<td>WLTP</td>
+<td>欧洲工况，更接近真实驾驶</td>
+<td>比 CLTC 保守一些</td>
+</tr>
+<tr>
+<td>EPA</td>
+<td>美国工况，最严格</td>
+<td>最接近高速/空调真实场景</td>
+</tr>
+</tbody>
+</table>
+<p><strong>建议：</strong> 看 CLTC 的同时，搜同车型的“冬季实测”“高速实测”，比只看参数可靠。</p>
+<h3>7.4 风阻与车重：高速续航的隐形杀手</h3>
+<ul>
+<li>风阻系数每降低 0.01，高速续航可能多几公里到十几公里。</li>
+<li>车重每增加 100kg，电耗通常增加约 2%–5%。</li>
+<li>SUV 比轿车风阻大，同等电池下高速续航更短。</li>
+</ul></div>
+<div class="keep"><h3>7.5 热管理：冬天续航差多少，主要看这个</h3>
+<ul>
+<li><strong>热泵空调</strong>比 PTC 加热更省电，北方用户优先选。</li>
+<li><strong>电池预热</strong>能改善低温充电速度。</li>
+<li><strong>热失控防护</strong>：看电池包结构、气凝胶、泄压设计，不只看电芯品牌。</li>
+</ul></div>
+<div class="keep"><h3>7.6 智驾：算力、激光雷达、数据，三者缺一不可</h3>
+<ul>
+<li>算力决定上限，算法决定体验，数据决定迭代速度。</li>
+<li>激光雷达提升感知冗余，但不是“有雷达就一定好用”。</li>
+<li>城市 NOA 要看 <strong>可用城市数量、接管率、极端场景表现</strong>。</li>
+<li>L2 仍是辅助驾驶，驾驶员必须随时接管。</li>
+</ul></div>
+<div class="keep"><h3>7.7 电子电气架构：800V、SiC、OTA</h3>
+<ul>
+<li><strong>800V + SiC</strong>：充电更快、高速电耗更低，但依赖高功率桩。</li>
+<li><strong>域控制器</strong>：决定 OTA 能升级到什么程度。</li>
+<li><strong>OTA 节奏</strong>：买车前看品牌过去一年的更新频率和内容。</li>
+</ul></div>
+<div class="keep"><h3>7.8 保值率、保险与维修</h3>
+<ul>
+<li>电车三年保值率整体低于油车，技术迭代快、价格战是主因。</li>
+<li>一体化压铸、电池包维修成本高，保险费用通常高于同价油车。</li>
+<li>买爆款、买电池健康度可查的车，二手残值更稳。</li>
+</ul></div>
+<hr />
+<h2><span class="n">08 / 12</span>油车指标再往下拆：6 个关键点</h2>
+<div class="keep"><h3>8.1 发动机：不只看排量</h3>
+<ul>
+<li><strong>涡轮增压</strong>：低扭好、高速有劲，但保养更贵、可能烧机油。</li>
+<li><strong>自然吸气</strong>：平顺、结构简单、保养便宜，但动力偏弱。</li>
+<li><strong>米勒/阿特金森循环</strong>：省油，常见于混动专用发动机。</li>
+<li><strong>缸内直喷</strong>：效率高，但进气门积碳风险更高。</li>
+<li><strong>GPF 颗粒捕捉器</strong>：满足国六 b，但长期低速可能堵塞。</li>
+</ul></div>
+<div class="keep"><h3>8.2 变速箱：AT、CVT、DCT 怎么选</h3>
+<table>
+<thead>
+<tr>
+<th>类型</th>
+<th>优点</th>
+<th>缺点</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>AT</td>
+<td>平顺、可靠、耐造</td>
+<td>成本高、油耗略高</td>
+</tr>
+<tr>
+<td>CVT</td>
+<td>平顺、省油、结构简单</td>
+<td>大扭矩承受能力弱、驾驶感平淡</td>
+</tr>
+<tr>
+<td>DCT</td>
+<td>换挡快、传动效率高</td>
+<td>干式低速顿挫、拥堵路况发热</td>
+</tr>
+<tr>
+<td>MT</td>
+<td>便宜、耐造、驾驶参与感强</td>
+<td>城市拥堵累、受众小</td>
+</tr>
+</tbody>
+</table>
+<h3>8.3 底盘与 NVH</h3>
+<ul>
+<li>悬架形式：麦弗逊 + 多连杆是主流；双叉臂更高级。</li>
+<li>调校比结构更重要：同样结构，不同品牌差距很大。</li>
+<li>NVH 看风噪、胎噪、发动机噪音，试驾时关掉音乐听。</li>
+</ul></div>
+<div class="keep"><h3>8.4 油耗：WLTC 与真实差距</h3>
+<ul>
+<li>WLTC 比 NEDC 更接近真实，但仍偏乐观。</li>
+<li>市区拥堵、开空调、满载，油耗可能比标称高 20%–40%。</li>
+<li>加 92 还是 95，看油箱盖和说明书，不要盲目加高标号。</li>
+</ul></div>
+<div class="keep"><h3>8.5 保养：涡轮直喷车要注意什么</h3>
+<ul>
+<li>机油品质、保养周期、积碳清洗。</li>
+<li>干式双离合避免长时间半联动。</li>
+<li>GPF 车型避免长期短途低速行驶。</li>
+</ul></div>
+<div class="keep"><h3>8.6 保值率：品牌、保有量、颜色、配置</h3>
+<ul>
+<li>主流合资/自主爆款保值率更高。</li>
+<li>冷门颜色、顶配、选装多的车，二手折价更狠。</li>
+<li>换代前的老款，保值率会明显下滑。</li>
+</ul></div>
+<hr />
+<h2><span class="n">09 / 12</span>试驾与购车避坑清单</h2>
+<h3>9.1 试驾必做 10 件事</h3>
+<ol>
+<li>低速跟车，感受油门/刹车线性度。</li>
+<li>进地库，感受转弯半径和视野。</li>
+<li>过减速带，听底盘有没有异响。</li>
+<li>高速并线，感受车身稳定性和风噪。</li>
+<li>急刹，感受刹车脚感和点头幅度。</li>
+<li>用一次车机导航、语音、空调。</li>
+<li>试一次泊车/辅助驾驶（注意安全）。</li>
+<li>坐后排，看腿部空间、坐垫长度、靠背角度。</li>
+<li>打开后备箱，看开口高度和容积。</li>
+<li>如果是电车，试一次快充/慢充。</li>
+</ol>
+<div class="keep"><h3>9.2 合同与交付避坑</h3>
+<ul>
+<li>合同写清 <strong>裸车价、落地价、保险、上牌、金融方案、赠品、交付时间</strong>。</li>
+<li>分清“定金”和“订金”，前者通常不可退。</li>
+<li>金融方案问清 <strong>利率、手续费、提前还款违约金</strong>。</li>
+<li>赠品写进合同，不要只听口头承诺。</li>
+<li>交付时检查 <strong>VIN、生产日期、里程、轮胎、漆面、玻璃</strong>。</li>
+<li>库存车、展车、运损车要提前确认并写进合同。</li>
+</ul></div>
+<div class="keep"><h3>9.3 终身质保的常见限制</h3>
+<ul>
+<li>通常限 <strong>首任车主</strong>。</li>
+<li>要求在 <strong>4S 店全程保养</strong>。</li>
+<li>事故车、营运车、改装车可能失效。</li>
+<li>易损件（轮胎、刹车片、雨刮）通常不在范围内。</li>
+</ul></div>
+<div class="keep"><h3>9.4 智驾订阅与换电权益</h3>
+<ul>
+<li>智驾是 <strong>买断还是订阅</strong>，二手转让是否保留。</li>
+<li>换电车型问清 <strong>月费、次数、电池买断/租电</strong> 的差异。</li>
+<li>家充桩问清 <strong>小区电容、物业同意、安装费、峰谷电价</strong>。</li>
+</ul></div>
+<div class="keep"><h3>9.5 保险怎么买</h3>
+<ul>
+<li>交强险 + 三者险（建议 200 万以上）+ 车损险 + 座位险。</li>
+<li>新能源车关注 <strong>电池、电机、电控</strong> 是否在保障范围。</li>
+<li>医保外用药责任险，建议加上。</li>
+</ul></div>
+<hr />
+<h2><span class="n">10 / 12</span>2026 年趋势判断（仅供参考）</h2>
+<ol>
+<li><strong>新能源渗透率继续过半</strong>，燃油车进入存量竞争。</li>
+<li><strong>价格战不会立刻结束</strong>，但会从“明降”转向“配置战/金融战”。</li>
+<li><strong>800V + 5C 快充下探</strong>到 15–20 万区间。</li>
+<li><strong>增程大电池</strong>：纯电续航 300–400km 的增程车会更多。</li>
+<li><strong>智驾平权</strong>：10–15 万车型开始普及高速 NOA，城市 NOA 继续下探。</li>
+<li><strong>半固态电池</strong>小规模量产，先上高端车型，成本仍是瓶颈。</li>
+<li><strong>合资反攻</strong>：大众、丰田、日产等会推出更多本土化电动产品。</li>
+<li><strong>出口与本地化</strong>：欧盟关税、东南亚/拉美建厂，决定车企第二增长曲线。</li>
+<li><strong>行业整合加速</strong>：弱势品牌退出或被并购，头部集中度继续提升。</li>
+</ol>
+<blockquote>
+<p>以上为基于 2025 年数据的趋势判断，不构成购车或投资建议。</p>
+</blockquote>
+<hr />
+<h2><span class="n">11 / 12</span>一句话总结</h2>
+<ul>
+<li><strong>要省心</strong>：丰田混动、大众燃油、比亚迪 DM-i。</li>
+<li><strong>要智能</strong>：问界、小鹏、小米、理想。</li>
+<li><strong>要性价比</strong>：比亚迪、零跑、吉利银河、奇瑞。</li>
+<li><strong>要越野</strong>：坦克、方程豹、长城炮。</li>
+<li><strong>要豪华</strong>：问界 M9、理想 L9、蔚来 ES8、仰望 U8。</li>
+<li><strong>要出海/全球品牌</strong>：MG、奇瑞、比亚迪、长城。</li>
+</ul>
+<p><strong>没有最好的车，只有最适合你的场景。</strong></p>
+<hr />
+<h2 class="page-start"><span class="n">12 / 12</span>数据来源</h2>
+<ul>
+<li><a href="https://www.gov.cn/yaowen/liebiao/202601/content_7054738.htm">中国政府网：2025 年我国新能源汽车产销量双超 1600 万辆</a></li>
+<li><a href="https://wap.miit.gov.cn/jgsj/zbys/qcgy/art/2026/art_4c5ed7009d21485da32b2a01abcf2819.html">工信部：2025 年 12 月汽车工业经济运行情况</a></li>
+<li><a href="http://www.caam.org.cn/chn/3/cate_38/con_5237000.html">中汽协：2025 年 12 月汽车工业产销情况</a></li>
+<li><a href="https://cif.mofcom.gov.cn/cif/html/mobile_data/market/sell/qcxsqk/2026/1/1768439584405.html">商务部：汽车流通行业主要指标（2025 年 12 月）</a></li>
+<li><a href="https://www.xiaopeng.com/news/company_news/5546.html">小鹏汽车：2025 年第四季度及全年财报</a></li>
+<li><a href="https://xpenginc.gcs-web.com/news-releases/news-release-details/xpeng-announces-vehicle-delivery-results-december-and-full-year">小鹏汽车：2025 年 12 月及全年交付数据</a></li>
+<li><a href="https://www.nio.cn/news/20260101001">蔚来：2025 年 12 月交付数据</a></li>
+<li><a href="https://www.seres.cn/company-news/1383.html">赛力斯：2025 年报</a></li>
+<li><a href="https://m.thepaper.cn/newsDetail_forward_32300543">澎湃新闻：新势力年终交卷，零跑近 60 万辆夺冠</a></li>
+<li><a href="https://www.yicai.com/">第一财经：造车新势力，仅 3 家完成年度目标</a></li>
+<li>主报告中的 25 条来源同样适用于本篇。</li>
+</ul>
+<hr />
+<blockquote>
+<p>本文为学习与横向比较用途，不构成购车或投资建议。市场价格、配置与权益随时变化，购车前请以官方和当地经销商最新信息为准。</p>
+</blockquote>
+</main>
+</body>
+</html>
