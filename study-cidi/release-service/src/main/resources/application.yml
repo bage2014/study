@@ -1,0 +1,58 @@
+server:
+  port: 8090
+  servlet:
+    session:
+      timeout: 8h
+      cookie:
+        name: CIDI_SESSION
+        http-only: true
+        same-site: lax
+
+spring:
+  application:
+    name: cidi-release-service
+  datasource:
+    url: jdbc:h2:file:${CIDI_DATA_DIR:./data}/db/release;DB_CLOSE_ON_EXIT=FALSE
+    username: sa
+    password: ""
+    driver-class-name: org.h2.Driver
+  jpa:
+    hibernate:
+      ddl-auto: update
+    open-in-view: false
+  jackson:
+    time-zone: Asia/Shanghai
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info
+
+release:
+  # 平台自身读写的数据目录
+  data-dir: ${CIDI_DATA_DIR:./data}
+  # 宿主机上的数据目录（docker 挂载源），Windows/macOS 与容器内路径可以不同
+  host-data-dir: ${CIDI_HOST_DATA_DIR:${CIDI_DATA_DIR:./data}}
+  # 嵌套容器（maven）内的数据目录，必须是 POSIX 绝对路径
+  container-data-dir: ${CIDI_CONTAINER_DATA_DIR:${CIDI_DATA_DIR:./data}}
+  workspace-root: ${CIDI_DATA_DIR:./data}/workspace
+  stack-root: ${CIDI_DATA_DIR:./data}/stacks
+  log-root: ${CIDI_DATA_DIR:./data}/logs
+  template-dir: ${CIDI_TEMPLATE_DIR:../config/templates}
+  # 发布后冒烟访问地址：容器内为宿主机，本地运行时为 127.0.0.1
+  host-address: ${CIDI_HOST_ADDRESS:127.0.0.1}
+  admin-username: ${CIDI_ADMIN_USERNAME:admin}
+  admin-password: ${CIDI_ADMIN_PASSWORD:admin12345}
+  task-thread-count: ${CIDI_TASK_THREADS:2}
+  maven:
+    image: ${CIDI_MAVEN_IMAGE:maven:3.9-eclipse-temurin-17}
+    repo-volume: ${CIDI_M2_VOLUME:cidi-m2-cache}
+  git:
+    command: git
+    clone-depth: 1
+
+logging:
+  level:
+    root: INFO
+    com.example.cidi.release: INFO

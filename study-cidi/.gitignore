@@ -1,0 +1,17 @@
+# 构建产物
+target/
+.m2/
+*.class
+
+# 运行态文件（部署机上生成，禁止入库）
+platform/.env
+platform/data/
+release-service/.env
+release-service/data/
+
+# IDE / 系统
+.idea/
+*.iml
+.vscode/
+.DS_Store
+*.log

@@ -1,0 +1,12 @@
+# 统一使用 LF：脚本与配置在 Linux 上直接可用（避免 CRLF 导致 bash 报错）
+* text=auto eol=lf
+
+*.sh text eol=lf
+*.conf text eol=lf
+*.yml text eol=lf
+*.yaml text eol=lf
+*.example text eol=lf
+*.java text eol=lf
+*.xml text eol=lf
+*.md text eol=lf
+*.json text eol=lf

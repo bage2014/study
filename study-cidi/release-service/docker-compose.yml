@@ -1,0 +1,49 @@
+name: cidi-release
+
+# 发布平台自身：只依赖宿主机 docker，业务项目的构建/部署全部以容器方式执行
+services:
+  release-service:
+    build:
+      context: .
+    image: cidi/release-service:0.1.0
+    container_name: cidi-release-service
+    restart: unless-stopped
+    ports:
+      - "${RELEASE_PORT:-8090}:8090"
+    environment:
+      TZ: Asia/Shanghai
+      # 平台容器内读写路径
+      CIDI_DATA_DIR: ${CIDI_CONTAINER_DATA_DIR:-/srv/cidi-data}
+      # 嵌套容器（maven）内的路径
+      CIDI_CONTAINER_DATA_DIR: ${CIDI_CONTAINER_DATA_DIR:-/srv/cidi-data}
+      # 宿主机上的真实路径：Linux 与容器内相同，Windows/macOS 由启动脚本或 .env 指定
+      CIDI_HOST_DATA_DIR: ${CIDI_HOST_DATA_DIR:-/srv/cidi-data}
+      CIDI_TEMPLATE_DIR: /app/config/templates
+      CIDI_HOST_ADDRESS: ${CIDI_HOST_ADDRESS:-host.docker.internal}
+      CIDI_ADMIN_USERNAME: ${CIDI_ADMIN_USERNAME:-admin}
+      CIDI_ADMIN_PASSWORD: ${CIDI_ADMIN_PASSWORD:-admin12345}
+      CIDI_TASK_THREADS: ${CIDI_TASK_THREADS:-2}
+      CIDI_MAVEN_IMAGE: ${CIDI_MAVEN_IMAGE:-maven:3.9-eclipse-temurin-17}
+      CIDI_M2_VOLUME: ${CIDI_M2_VOLUME:-cidi-m2-cache}
+    volumes:
+      # 平台通过 docker.sock 构建镜像、拉起项目运行栈
+      - /var/run/docker.sock:/var/run/docker.sock
+      # 宿主机数据目录挂到容器内固定路径；Windows/macOS 也走这条规则
+      - ${CIDI_HOST_DATA_DIR:-/srv/cidi-data}:${CIDI_CONTAINER_DATA_DIR:-/srv/cidi-data}
+      # 辅助配置：compose 与 nginx 模板
+      - ../config:/app/config:ro
+    extra_hosts:
+      - "host.docker.internal:host-gateway"
+      # 平台容器内能解析 GitLab 域名（Linux 下尤其需要）
+      - "${GITLAB_HOST:-gitlab.local}:host-gateway"
+    healthcheck:
+      test: ["CMD", "wget", "-qO-", "http://127.0.0.1:8090/api/health"]
+      interval: 15s
+      timeout: 3s
+      retries: 3
+      start_period: 40s
+    logging:
+      driver: json-file
+      options:
+        max-size: "100m"
+        max-file: "3"

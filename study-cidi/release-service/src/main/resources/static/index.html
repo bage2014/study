@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CIDI 发布平台</title>
+    <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+
+<div id="login-view" class="login-wrap" hidden>
+    <form id="login-form" class="login-card">
+        <h1>CIDI 发布平台</h1>
+        <p class="muted">登录后即可在页面上完成编译、测试、打包、发布、灰度与回滚。</p>
+        <label>用户名<input id="login-username" autocomplete="username" required></label>
+        <label>密码<input id="login-password" type="password" autocomplete="current-password" required></label>
+        <button type="submit" class="primary">登录</button>
+        <p id="login-error" class="error" hidden></p>
+    </form>
+</div>
+
+<div id="app-view" hidden>
+    <header class="topbar">
+        <div class="brand">CIDI 发布平台</div>
+        <div class="topbar-right">
+            <span id="user-name" class="muted"></span>
+            <button id="logout-btn" class="ghost">退出</button>
+        </div>
+    </header>
+
+    <div class="layout">
+        <aside class="sidebar">
+            <section class="panel">
+                <div class="panel-head">
+                    <h2>GitLab 配置</h2>
+                    <button id="show-config-form" class="link">新增</button>
+                </div>
+                <div id="configs-list" class="list"></div>
+                <form id="config-form" class="stack" hidden>
+                    <label>名称<input id="cfg-name" placeholder="如：公司 GitLab" required></label>
+                    <label>地址<input id="cfg-base-url" placeholder="http://gitlab.local" required></label>
+                    <label>访问令牌<input id="cfg-token" type="password" placeholder="Personal Access Token" required></label>
+                    <div class="row">
+                        <button type="submit" class="primary small">保存</button>
+                        <button type="button" id="cancel-config" class="ghost small">取消</button>
+                    </div>
+                </form>
+            </section>
+
+            <section class="panel">
+                <div class="panel-head">
+                    <h2>发布项目</h2>
+                    <button id="open-project-modal" class="link">新建</button>
+                </div>
+                <div id="projects-list" class="list"></div>
+            </section>
+        </aside>
+
+        <main class="content">
+            <div id="main-empty" class="empty">
+                <h2>还没有选择项目</h2>
+                <p class="muted">先在左侧配置 GitLab，再新建发布项目，然后就可以在页面上执行发布操作。</p>
+            </div>
+
+            <div id="project-detail" hidden>
+                <div class="detail-head">
+                    <div>
+                        <h2 id="pj-title"></h2>
+                        <p id="pj-sub" class="muted"></p>
+                    </div>
+                    <button id="delete-project" class="danger ghost">删除项目</button>
+                </div>
+
+                <div class="chips">
+                    <div class="chip"><span>稳定槽</span><strong id="st-active">-</strong></div>
+                    <div class="chip"><span>blue 版本</span><strong id="st-blue">-</strong></div>
+                    <div class="chip"><span>green 版本</span><strong id="st-green">-</strong></div>
+                    <div class="chip"><span>灰度比例</span><strong id="st-canary">-</strong></div>
+                    <div class="chip"><span>对外端口</span><strong id="st-port">-</strong></div>
+                    <div class="chip"><span>镜像</span><strong id="st-image">-</strong></div>
+                </div>
+
+                <section class="panel">
+                    <h3>操作</h3>
+                    <div class="op-grid">
+                        <label>源码分支 / 标签<input id="op-ref" placeholder="main"></label>
+                        <label>版本号（镜像 tag）<input id="op-tag" placeholder="v0.1.0"></label>
+                        <label>灰度比例（%）<input id="op-pct" type="number" min="0" max="100" value="5"></label>
+                    </div>
+                    <div class="actions">
+                        <button data-action="COMPILE" class="ghost">编译</button>
+                        <button data-action="TEST" class="ghost">单元测试</button>
+                        <button data-action="PACKAGE" class="ghost">打包</button>
+                        <button data-action="DEPLOY" class="primary">发布</button>
+                        <button data-action="DEPLOY" data-canary="true" class="ghost">灰度发布</button>
+                        <button data-action="CANARY" class="ghost">调整灰度</button>
+                        <button data-action="SWITCH" class="ghost">固化</button>
+                        <button data-action="ROLLBACK" class="ghost">回滚</button>
+                        <button data-action="SMOKE" class="ghost">冒烟</button>
+                    </div>
+                    <p class="hint">发布与打包必须填写版本号；回滚留空版本号时自动回到上一版本；固化默认切到非活跃槽。</p>
+                </section>
+
+                <section class="panel">
+                    <div class="panel-head">
+                        <h3>任务记录</h3>
+                        <span id="task-status" class="muted"></span>
+                    </div>
+                    <table class="table">
+                        <thead>
+                        <tr><th>#</th><th>类型</th><th>状态</th><th>版本</th><th>操作人</th><th>开始时间</th><th>说明</th></tr>
+                        </thead>
+                        <tbody id="tasks-body"></tbody>
+                    </table>
+                </section>
+
+                <section class="panel">
+                    <h3 id="task-log-title">任务日志</h3>
+                    <pre id="task-log" class="log">点击任务记录查看日志</pre>
+                </section>
+
+                <section class="panel">
+                    <h3>发布历史</h3>
+                    <table class="table">
+                        <thead>
+                        <tr><th>版本</th><th>槽位</th><th>上一版本</th><th>结果</th><th>操作人</th><th>时间</th><th>说明</th></tr>
+                        </thead>
+                        <tbody id="releases-body"></tbody>
+                    </table>
+                </section>
+            </div>
+        </main>
+    </div>
+</div>
+
+<div id="project-modal" class="modal" hidden>
+    <div class="modal-card">
+        <h2>新建发布项目</h2>
+        <div class="form-grid">
+            <label>项目名称<input id="pj-name" placeholder="如：订单服务"></label>
+            <label>GitLab 配置<select id="pj-config"></select></label>
+            <label class="span-2">搜索远程项目
+                <span class="inline">
+                    <input id="pj-search" placeholder="输入关键字后加载">
+                    <button type="button" id="pj-load" class="ghost small">加载</button>
+                </span>
+            </label>
+            <label class="span-2">GitLab 项目<select id="pj-remote"></select></label>
+            <label>构建目录<input id="pj-builddir" value="." placeholder="如：app"></label>
+            <label>默认分支<input id="pj-branch" value="main"></label>
+            <label class="span-2">仓库地址<input id="pj-repo" placeholder="选择远程项目后自动填充"></label>
+            <label>镜像名<input id="pj-image" placeholder="如：order-api"></label>
+            <label>镜像仓库<input id="pj-registry" placeholder="如：gitlab.local:5050/study，可留空"></label>
+            <label>对外端口<input id="pj-port" type="number" min="1" max="65535" value="8080"></label>
+            <label>环境名<input id="pj-env" value="prod"></label>
+            <label>Dockerfile<input id="pj-dockerfile" value="Dockerfile"></label>
+            <label>冒烟路径<input id="pj-smoke" value="/api/version"></label>
+            <label class="checkbox"><input id="pj-push" type="checkbox"> 打包后推送镜像到仓库</label>
+        </div>
+        <div class="row end">
+            <button type="button" id="pj-cancel" class="ghost">取消</button>
+            <button type="button" id="pj-save" class="primary">保存</button>
+        </div>
+    </div>
+</div>
+
+<div id="toast" class="toast" hidden></div>
+
+<script src="/app.js"></script>
+</body>
+</html>

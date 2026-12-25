@@ -1,0 +1,50 @@
+name: cidi-platform
+
+# 环境依赖：GitLab CE（含内置 Container Registry）
+# 构建与部署由 release-service 执行，不需要 GitLab Runner
+services:
+  gitlab:
+    image: gitlab/gitlab-ce:17.6.0-ce.0
+    hostname: ${GITLAB_HOST:-gitlab.local}
+    restart: unless-stopped
+    shm_size: 256m
+    ports:
+      # external_url 带端口时 GitLab 内部也监听该端口，因此保持宿主机与容器一致
+      - "${GITLAB_HTTP_PORT:-80}:${GITLAB_HTTP_PORT:-80}"
+      - "${GITLAB_HTTPS_PORT:-443}:443"
+      - "${GITLAB_SSH_PORT:-2222}:22"
+      - "${GITLAB_REGISTRY_PORT:-5050}:5050"
+    environment:
+      GITLAB_ROOT_PASSWORD: ${GITLAB_ROOT_PASSWORD:-change-me-please}
+      GITLAB_OMNIBUS_CONFIG: |
+        external_url '${GITLAB_EXTERNAL_URL:-http://gitlab.local}'
+        gitlab_rails['gitlab_shell_ssh_port'] = ${GITLAB_SSH_PORT:-2222}
+        # 内置镜像仓库（HTTP 内网使用，docker 需配置 insecure-registries）
+        registry_external_url '${GITLAB_REGISTRY_URL:-http://gitlab.local:5050}'
+        registry_nginx['listen_port'] = 5050
+        # 4C8G 规格下的省内存配置
+        puma['worker_processes'] = 2
+        sidekiq['max_concurrency'] = 8
+        prometheus_monitoring['enable'] = false
+        gitlab_rails['backup_keep_time'] = 604800
+    volumes:
+      - ./data/gitlab/config:/etc/gitlab
+      - ./data/gitlab/logs:/var/log/gitlab
+      - ./data/gitlab/data:/var/opt/gitlab
+    healthcheck:
+      test: ["CMD-SHELL", "gitlab-ctl status >/dev/null"]
+      interval: 30s
+      timeout: 10s
+      retries: 20
+      start_period: 180s
+    logging:
+      driver: json-file
+      options:
+        max-size: "100m"
+        max-file: "3"
+    networks:
+      - platform
+
+networks:
+  platform:
+    driver: bridge
