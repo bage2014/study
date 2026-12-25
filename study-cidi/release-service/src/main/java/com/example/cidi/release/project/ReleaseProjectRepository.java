@@ -6,6 +6,8 @@ public interface ReleaseProjectRepository extends JpaRepository<ReleaseProject, 
 
     boolean existsByGitlabConfigId(Long gitlabConfigId);
 
+    boolean existsByRegistryConfigId(Long registryConfigId);
+
     boolean existsByName(String name);
 
     boolean existsByEdgePort(Integer edgePort);

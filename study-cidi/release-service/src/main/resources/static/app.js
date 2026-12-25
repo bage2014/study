@@ -1,5 +1,6 @@
 const state = {
     configs: [],
+    registries: [],
     projects: [],
     project: null,
     tasks: [],
@@ -69,7 +70,7 @@ async function enterApp() {
     $('app-view').hidden = false;
     const me = await api('/api/auth/me');
     $('user-name').textContent = me.username;
-    await Promise.all([loadConfigs(), loadProjects()]);
+    await Promise.all([loadConfigs(), loadRegistries(), loadProjects()]);
 }
 
 $('login-form').addEventListener('submit', async (event) => {
@@ -161,6 +162,73 @@ $('config-form').addEventListener('submit', async (event) => {
         $('config-form').hidden = true;
         await loadConfigs();
         toast('GitLab 配置已保存');
+    } catch (e) {
+        toast(e.message, true);
+    }
+});
+
+/* ---------------- 镜像仓库配置 ---------------- */
+
+async function loadRegistries() {
+    state.registries = await api('/api/registry-configs');
+    renderRegistries();
+}
+
+function renderRegistries() {
+    const list = $('registries-list');
+    if (!state.registries.length) {
+        list.innerHTML = '<p class="muted small">还没有镜像仓库配置</p>';
+        return;
+    }
+    list.innerHTML = state.registries.map((registry) => `
+        <div class="list-item">
+            <div>
+                <div class="item-title">${esc(registry.name)}</div>
+                <div class="muted small">${esc(registry.url)} · ${esc(registry.username)}</div>
+            </div>
+            <button class="link danger" data-del-registry="${registry.id}">删除</button>
+        </div>
+    `).join('');
+    list.querySelectorAll('[data-del-registry]').forEach((btn) => {
+        btn.addEventListener('click', async () => {
+            if (!confirm('确认删除该镜像仓库配置？')) {
+                return;
+            }
+            try {
+                await api('/api/registry-configs/' + btn.dataset.delRegistry, {method: 'DELETE'});
+                await loadRegistries();
+            } catch (e) {
+                toast(e.message, true);
+            }
+        });
+    });
+}
+
+$('show-registry-form').addEventListener('click', () => {
+    $('registry-form').hidden = false;
+});
+
+$('cancel-registry').addEventListener('click', () => {
+    $('registry-form').hidden = true;
+    $('registry-form').reset();
+});
+
+$('registry-form').addEventListener('submit', async (event) => {
+    event.preventDefault();
+    try {
+        await api('/api/registry-configs', {
+            method: 'POST',
+            body: JSON.stringify({
+                name: $('reg-name').value.trim(),
+                url: $('reg-url').value.trim(),
+                username: $('reg-username').value.trim(),
+                password: $('reg-password').value
+            })
+        });
+        $('registry-form').reset();
+        $('registry-form').hidden = true;
+        await loadRegistries();
+        toast('镜像仓库配置已保存');
     } catch (e) {
         toast(e.message, true);
     }
@@ -303,7 +371,21 @@ $('open-project-modal').addEventListener('click', () => {
         .join('');
     $('pj-remote').innerHTML = '';
     $('pj-search').value = '';
+    $('pj-registry-config').innerHTML = '<option value="">手动填写 / 不推送</option>'
+        + state.registries.map((registry) => `<option value="${registry.id}" data-url="${esc(registry.url)}">${esc(registry.name)}（${esc(registry.url)}）</option>`).join('');
+    $('pj-registry-config').value = '';
+    $('pj-registry').readOnly = false;
     $('project-modal').hidden = false;
+});
+
+$('pj-registry-config').addEventListener('change', () => {
+    const option = $('pj-registry-config').selectedOptions[0];
+    if (option && option.dataset.url) {
+        $('pj-registry').value = option.dataset.url;
+        $('pj-registry').readOnly = true;
+    } else {
+        $('pj-registry').readOnly = false;
+    }
 });
 
 $('pj-cancel').addEventListener('click', () => {
@@ -318,7 +400,7 @@ $('pj-load').addEventListener('click', async () => {
     try {
         const projects = await api(`/api/gitlab-configs/${configId}/projects?search=${encodeURIComponent($('pj-search').value.trim())}`);
         $('pj-remote').innerHTML = projects
-            .map((p) => `<option value="${p.id}" data-repo="${esc(p.httpUrlToRepo)}" data-branch="${esc(p.defaultBranch || 'main')}" data-path="${esc(p.pathWithNamespace)}" data-name="${esc(p.name)}">${esc(p.pathWithNamespace)}</option>`)
+            .map((p) => `<option value="${p.id}" data-repo="${esc(p.http_url_to_repo)}" data-branch="${esc(p.default_branch || 'main')}" data-path="${esc(p.path_with_namespace)}" data-name="${esc(p.name)}">${esc(p.path_with_namespace)}</option>`)
             .join('');
         fillFromRemote();
         if (!projects.length) {
@@ -364,6 +446,7 @@ $('pj-save').addEventListener('click', async () => {
         buildDir: $('pj-builddir').value.trim(),
         dockerfile: $('pj-dockerfile').value.trim(),
         registry: $('pj-registry').value.trim(),
+        registryConfigId: $('pj-registry-config').value ? Number($('pj-registry-config').value) : null,
         imageName: $('pj-image').value.trim(),
         envName: $('pj-env').value.trim(),
         edgePort: Number($('pj-port').value),

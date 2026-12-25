@@ -52,12 +52,14 @@ public class ProjectService {
         }
         project.setName(patch.getName());
         project.setGitlabConfigId(patch.getGitlabConfigId());
+        project.setGitlabProjectId(patch.getGitlabProjectId());
         project.setProjectPath(patch.getProjectPath());
         project.setRepoUrl(patch.getRepoUrl());
         project.setDefaultBranch(patch.getDefaultBranch());
         project.setBuildDir(patch.getBuildDir());
         project.setDockerfile(patch.getDockerfile());
         project.setRegistry(patch.getRegistry());
+        project.setRegistryConfigId(patch.getRegistryConfigId());
         project.setImageName(patch.getImageName());
         project.setEnvName(patch.getEnvName());
         project.setEdgePort(patch.getEdgePort());

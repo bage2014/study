@@ -44,6 +44,9 @@ public class ReleaseProject {
     @Column(length = 255)
     private String registry;
 
+    /** 镜像仓库配置 ID；为空时使用手填的 registry 地址 */
+    private Long registryConfigId;
+
     @Column(nullable = false, length = 128)
     private String imageName;
 
@@ -143,6 +146,14 @@ public class ReleaseProject {
 
     public void setRegistry(String registry) {
         this.registry = registry;
+    }
+
+    public Long getRegistryConfigId() {
+        return registryConfigId;
+    }
+
+    public void setRegistryConfigId(Long registryConfigId) {
+        this.registryConfigId = registryConfigId;
     }
 
     public String getImageName() {

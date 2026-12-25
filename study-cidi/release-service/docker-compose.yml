@@ -23,7 +23,7 @@ services:
       CIDI_ADMIN_USERNAME: ${CIDI_ADMIN_USERNAME:-admin}
       CIDI_ADMIN_PASSWORD: ${CIDI_ADMIN_PASSWORD:-admin12345}
       CIDI_TASK_THREADS: ${CIDI_TASK_THREADS:-2}
-      CIDI_MAVEN_IMAGE: ${CIDI_MAVEN_IMAGE:-maven:3.9-eclipse-temurin-17}
+      CIDI_MAVEN_IMAGE: ${CIDI_MAVEN_IMAGE:-maven:3.9.9-eclipse-temurin-21}
       CIDI_M2_VOLUME: ${CIDI_M2_VOLUME:-cidi-m2-cache}
     volumes:
       # 平台通过 docker.sock 构建镜像、拉起项目运行栈

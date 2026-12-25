@@ -22,15 +22,20 @@ services:
         # 内置镜像仓库（HTTP 内网使用，docker 需配置 insecure-registries）
         registry_external_url '${GITLAB_REGISTRY_URL:-http://gitlab.local:5050}'
         registry_nginx['listen_port'] = 5050
-        # 4C8G 规格下的省内存配置
-        puma['worker_processes'] = 2
-        sidekiq['max_concurrency'] = 8
+        # 低内存配置：2GB 级 Docker VM 也能启动（推荐 VM 至少 6–8GB）
+        puma['worker_processes'] = 1
+        puma['min_threads'] = 1
+        puma['max_threads'] = 4
+        sidekiq['max_concurrency'] = 4
+        gitlab_kas['enable'] = false
+        gitlab_pages['enable'] = false
         prometheus_monitoring['enable'] = false
         gitlab_rails['backup_keep_time'] = 604800
     volumes:
-      - ./data/gitlab/config:/etc/gitlab
-      - ./data/gitlab/logs:/var/log/gitlab
-      - ./data/gitlab/data:/var/opt/gitlab
+      # GitLab 需要 Unix socket、符号链接和 POSIX 权限，不能放在 Windows/macOS 绑定目录
+      - gitlab-config:/etc/gitlab
+      - gitlab-logs:/var/log/gitlab
+      - gitlab-data:/var/opt/gitlab
     healthcheck:
       test: ["CMD-SHELL", "gitlab-ctl status >/dev/null"]
       interval: 30s
@@ -48,3 +53,8 @@ services:
 networks:
   platform:
     driver: bridge
+
+volumes:
+  gitlab-config:
+  gitlab-logs:
+  gitlab-data:

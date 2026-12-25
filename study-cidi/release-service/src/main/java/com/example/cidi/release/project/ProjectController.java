@@ -1,6 +1,8 @@
 package com.example.cidi.release.project;
 
 import com.example.cidi.release.deploy.DeployService;
+import com.example.cidi.release.registry.RegistryConfig;
+import com.example.cidi.release.registry.RegistryConfigRepository;
 import jakarta.validation.Valid;
 import jakarta.validation.constraints.NotBlank;
 import jakarta.validation.constraints.NotNull;
@@ -25,15 +27,18 @@ public class ProjectController {
     private final ReleaseEnvRepository envRepository;
     private final ReleaseRecordRepository recordRepository;
     private final DeployService deployService;
+    private final RegistryConfigRepository registryConfigRepository;
 
     public ProjectController(ProjectService projectService,
                              ReleaseEnvRepository envRepository,
                              ReleaseRecordRepository recordRepository,
-                             DeployService deployService) {
+                             DeployService deployService,
+                             RegistryConfigRepository registryConfigRepository) {
         this.projectService = projectService;
         this.envRepository = envRepository;
         this.recordRepository = recordRepository;
         this.deployService = deployService;
+        this.registryConfigRepository = registryConfigRepository;
     }
 
     public record ProjectRequest(@NotBlank String name,
@@ -45,6 +50,7 @@ public class ProjectController {
                                  String buildDir,
                                  String dockerfile,
                                  String registry,
+                                 Long registryConfigId,
                                  @NotBlank String imageName,
                                  String envName,
                                  @NotNull Integer edgePort,
@@ -54,7 +60,7 @@ public class ProjectController {
 
     public record ProjectView(Long id, String name, Long gitlabConfigId, Long gitlabProjectId,
                               String projectPath, String repoUrl, String defaultBranch, String buildDir,
-                              String dockerfile, String registry, String imageName, String envName,
+                              String dockerfile, String registry, Long registryConfigId, String imageName, String envName,
                               Integer edgePort, boolean pushImage, String smokePath,
                               String image, String activeSlot, String tagBlue, String tagGreen,
                               Integer canaryPct, Instant updatedAt) {
@@ -112,7 +118,14 @@ public class ProjectController {
         project.setDefaultBranch(request.defaultBranch());
         project.setBuildDir(request.buildDir());
         project.setDockerfile(request.dockerfile());
-        project.setRegistry(request.registry());
+        project.setRegistryConfigId(request.registryConfigId());
+        if (request.registryConfigId() == null) {
+            project.setRegistry(request.registry());
+        } else {
+            RegistryConfig registryConfig = registryConfigRepository.findById(request.registryConfigId())
+                    .orElseThrow(() -> new IllegalArgumentException("镜像仓库配置不存在"));
+            project.setRegistry(registryConfig.getUrl());
+        }
         project.setImageName(request.imageName());
         project.setEnvName(request.envName());
         project.setEdgePort(request.edgePort());
@@ -129,7 +142,7 @@ public class ProjectController {
         return new ProjectView(project.getId(), project.getName(), project.getGitlabConfigId(),
                 project.getGitlabProjectId(), project.getProjectPath(), project.getRepoUrl(),
                 project.getDefaultBranch(), project.getBuildDir(), project.getDockerfile(),
-                project.getRegistry(), project.getImageName(), project.getEnvName(),
+                project.getRegistry(), project.getRegistryConfigId(), project.getImageName(), project.getEnvName(),
                 project.getEdgePort(), project.isPushImage(), project.getSmokePath(),
                 registry + project.getImageName(),
                 env == null ? "未初始化" : env.getActiveSlot(),

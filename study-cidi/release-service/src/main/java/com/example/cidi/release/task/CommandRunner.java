@@ -5,6 +5,7 @@ import org.springframework.stereotype.Component;
 import java.io.BufferedReader;
 import java.io.IOException;
 import java.io.InputStreamReader;
+import java.io.OutputStream;
 import java.nio.charset.StandardCharsets;
 import java.nio.file.Path;
 import java.util.List;
@@ -18,6 +19,28 @@ public class CommandRunner {
 
     public int run(List<String> command, Path workDir, TaskLog log, String... secrets)
             throws IOException, InterruptedException {
+        return execute(command, workDir, log, null, secrets);
+    }
+
+    /**
+     * 向命令标准输入写入内容（如 docker login --password-stdin），避免密码出现在命令行参数中。
+     */
+    public int runWithInput(List<String> command, Path workDir, TaskLog log, String input, String... secrets)
+            throws IOException, InterruptedException {
+        return execute(command, workDir, log, input, secrets);
+    }
+
+    public int runWithInputOrFail(List<String> command, Path workDir, TaskLog log, String input, String... secrets)
+            throws IOException, InterruptedException {
+        int exit = runWithInput(command, workDir, log, input, secrets);
+        if (exit != 0) {
+            throw new CommandFailedException("命令执行失败（exit " + exit + "）：" + command.get(0), exit);
+        }
+        return exit;
+    }
+
+    private int execute(List<String> command, Path workDir, TaskLog log, String input, String... secrets)
+            throws IOException, InterruptedException {
         log.line("$ " + redact(String.join(" ", command), secrets));
         ProcessBuilder builder = new ProcessBuilder(command);
         builder.redirectErrorStream(true);
@@ -25,6 +48,12 @@ public class CommandRunner {
             builder.directory(workDir.toFile());
         }
         Process process = builder.start();
+        if (input != null) {
+            try (OutputStream stdin = process.getOutputStream()) {
+                stdin.write(input.getBytes(StandardCharsets.UTF_8));
+                stdin.flush();
+            }
+        }
         try (BufferedReader reader = new BufferedReader(
                 new InputStreamReader(process.getInputStream(), StandardCharsets.UTF_8))) {
             String line;

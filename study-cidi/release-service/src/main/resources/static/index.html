@@ -49,6 +49,24 @@
 
             <section class="panel">
                 <div class="panel-head">
+                    <h2>镜像仓库</h2>
+                    <button id="show-registry-form" class="link">新增</button>
+                </div>
+                <div id="registries-list" class="list"></div>
+                <form id="registry-form" class="stack" hidden>
+                    <label>名称<input id="reg-name" placeholder="如：公司 Nexus" required></label>
+                    <label>地址<input id="reg-url" placeholder="nexus.company.com:5000，不含 http://" required></label>
+                    <label>用户名<input id="reg-username" autocomplete="off" required></label>
+                    <label>密码<input id="reg-password" type="password" autocomplete="new-password" required></label>
+                    <div class="row">
+                        <button type="submit" class="primary small">保存</button>
+                        <button type="button" id="cancel-registry" class="ghost small">取消</button>
+                    </div>
+                </form>
+            </section>
+
+            <section class="panel">
+                <div class="panel-head">
                     <h2>发布项目</h2>
                     <button id="open-project-modal" class="link">新建</button>
                 </div>
@@ -149,8 +167,9 @@
             <label>构建目录<input id="pj-builddir" value="." placeholder="如：app"></label>
             <label>默认分支<input id="pj-branch" value="main"></label>
             <label class="span-2">仓库地址<input id="pj-repo" placeholder="选择远程项目后自动填充"></label>
+            <label class="span-2">镜像仓库配置<select id="pj-registry-config"></select></label>
             <label>镜像名<input id="pj-image" placeholder="如：order-api"></label>
-            <label>镜像仓库<input id="pj-registry" placeholder="如：gitlab.local:5050/study，可留空"></label>
+            <label>镜像仓库<input id="pj-registry" placeholder="选择配置后自动填充，也可手填"></label>
             <label>对外端口<input id="pj-port" type="number" min="1" max="65535" value="8080"></label>
             <label>环境名<input id="pj-env" value="prod"></label>
             <label>Dockerfile<input id="pj-dockerfile" value="Dockerfile"></label>
@@ -166,6 +185,6 @@
 
 <div id="toast" class="toast" hidden></div>
 
-<script src="/app.js"></script>
+<script src="/app.js?v=3"></script>
 </body>
 </html>

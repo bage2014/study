@@ -122,7 +122,7 @@ public class ReleaseConfig {
     }
 
     public static class Maven {
-        private String image = "maven:3.9-eclipse-temurin-17";
+        private String image = "maven:3.9.9-eclipse-temurin-21";
         private String repoVolume = "cidi-m2-cache";
 
         public String getImage() {
