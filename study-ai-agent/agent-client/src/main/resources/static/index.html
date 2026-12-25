@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8"/>
+    <title>Agent 调用方测试台</title>
+    <style>
+        body { font-family: -apple-system, "Segoe UI", "Microsoft YaHei", sans-serif; margin: 32px; max-width: 900px; }
+        textarea { width: 100%; height: 80px; }
+        input { width: 320px; }
+        button { margin-right: 8px; padding: 6px 16px; }
+        pre { background: #f6f8fa; padding: 12px; white-space: pre-wrap; word-break: break-all; }
+        .row { margin-bottom: 12px; }
+        .hint { color: #666; font-size: 13px; }
+    </style>
+</head>
+<body>
+<h2>Agent 调用方测试台</h2>
+<p class="hint">本页由 agent-client（8081）提供，实际请求经它转发到 agent-server（8080）。</p>
+
+<div class="row">
+    <label>会话 ID：<input id="conversationId" value="conv-demo-001"/></label>
+</div>
+<div class="row">
+    <label>用户 ID：<input id="userId" value="u-1001"/></label>
+</div>
+<div class="row">
+    <textarea id="message">帮我查一下订单 ORD-1001 的状态</textarea>
+</div>
+<div class="row">
+    <button onclick="callSync()">同步调用</button>
+    <button onclick="callStream()">流式调用（SSE）</button>
+    <button onclick="loadTools()">查看工具</button>
+</div>
+<div class="row">
+    <div>输出：</div>
+    <pre id="output">（尚未调用）</pre>
+</div>
+
+<script>
+    const output = document.getElementById('output');
+
+    function body() {
+        return JSON.stringify({
+            conversationId: document.getElementById('conversationId').value,
+            userId: document.getElementById('userId').value,
+            message: document.getElementById('message').value
+        });
+    }
+
+    function print(text) {
+        output.textContent = text;
+    }
+
+    async function callSync() {
+        print('调用中...');
+        const started = Date.now();
+        try {
+            const response = await fetch('/api/v1/chat', {
+                method: 'POST',
+                headers: {'Content-Type': 'application/json'},
+                body: body()
+            });
+            const data = await response.json();
+            print('状态: ' + response.status + '，耗时 ' + (Date.now() - started) + 'ms\n\n'
+                + JSON.stringify(data, null, 2));
+        } catch (e) {
+            print('调用失败: ' + e);
+        }
+    }
+
+    async function callStream() {
+        print('');
+        const response = await fetch('/api/v1/chat/stream', {
+            method: 'POST',
+            headers: {'Content-Type': 'application/json'},
+            body: body()
+        });
+        if (!response.ok) {
+            print('调用失败: ' + response.status + ' ' + await response.text());
+            return;
+        }
+        const reader = response.body.getReader();
+        const decoder = new TextDecoder('utf-8');
+        let buffer = '';
+        while (true) {
+            const {value, done} = await reader.read();
+            if (done) {
+                break;
+            }
+            buffer += decoder.decode(value, {stream: true});
+            let index;
+            while ((index = buffer.indexOf('\n\n')) >= 0) {
+                const frame = buffer.slice(0, index);
+                buffer = buffer.slice(index + 2);
+                renderFrame(frame);
+            }
+        }
+    }
+
+    function renderFrame(frame) {
+        let event = 'message';
+        let data = '';
+        for (const line of frame.split('\n')) {
+            if (line.startsWith('event:')) {
+                event = line.slice(6).trim();
+            } else if (line.startsWith('data:')) {
+                // 按 SSE 规范：多行 data 之间用换行拼接，并去掉行首的一个空格
+                let value = line.slice(5);
+                if (value.startsWith(' ')) {
+                    value = value.slice(1);
+                }
+                data += (data.length > 0 ? '\n' : '') + value;
+            }
+        }
+        if (event === 'delta') {
+            output.textContent += data;
+        } else if (event === 'started') {
+            output.textContent += '[runId=' + data + ']\n';
+        } else if (event === 'completed') {
+            output.textContent += '\n\n[完成] ' + data;
+        } else if (event === 'failed') {
+            output.textContent += '\n\n[失败] ' + data;
+        }
+    }
+
+    async function loadTools() {
+        print('加载中...');
+        const response = await fetch('/api/v1/tools');
+        print(JSON.stringify(await response.json(), null, 2));
+    }
+</script>
+</body>
+</html>

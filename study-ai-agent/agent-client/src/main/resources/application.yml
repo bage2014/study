@@ -1,0 +1,22 @@
+server:
+  port: 8081
+
+spring:
+  application:
+    name: agent-client
+
+agent:
+  client:
+    base-url: ${AGENT_BASE_URL:http://localhost:8080}
+    read-timeout: 60s
+    stream-timeout: 300s
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info
+
+logging:
+  level:
+    com.example.agentclient: DEBUG

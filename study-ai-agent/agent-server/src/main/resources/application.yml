@@ -1,0 +1,64 @@
+server:
+  port: 8080
+
+spring:
+  application:
+    name: agent-server
+  datasource:
+    url: jdbc:h2:mem:agentdb;DB_CLOSE_DELAY=-1
+    driver-class-name: org.h2.Driver
+    username: sa
+    password: ""
+  sql:
+    init:
+      mode: always
+  ai:
+    openai:
+      # 未配置真实 key 时仍可启动；此时请把 agent.llm.mode 保持为 echo
+      api-key: ${OPENAI_API_KEY:sk-local-placeholder}
+      base-url: ${OPENAI_BASE_URL:https://api.openai.com}
+      # 使用 DeepSeek 等 OpenAI 兼容端点时，按当前 Spring AI 版本的属性键补充模型名，例如：
+      # chat:
+      #   model: deepseek-chat
+
+agent:
+  llm:
+    # echo：离线可跑的演示网关；spring-ai：走真实模型（需 API Key）
+    mode: ${AGENT_LLM_MODE:echo}
+    model: ${AGENT_MODEL_NAME:deepseek-chat}
+    temperature: 0.2
+  loop:
+    max-rounds: 8
+    max-duration: 120s
+  budget:
+    max-input-tokens: 32000
+    max-output-tokens: 8000
+    max-cost: 0.50
+  context:
+    instruction-ratio: 0.10
+    retrieval-ratio: 0.30
+    history-ratio: 0.40
+    reserved-ratio: 0.20
+  memory:
+    max-messages: 50
+  tool:
+    max-exposed: 20
+    execution-timeout: 15s
+  prompt:
+    system-location: classpath:prompts/system.md
+    version: v1
+  stream:
+    timeout: 300s
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info,metrics
+  endpoint:
+    health:
+      show-details: always
+
+logging:
+  level:
+    com.example.agent: DEBUG

@@ -1,0 +1,633 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>研发项目管理看板 · 薄层</title>
+  <script src="/vendor/vue.global.prod.js"></script>
+  <style>
+    :root {
+      --bg: #f5f7fb;
+      --card: #ffffff;
+      --border: #e3e8f0;
+      --text: #1f2b3d;
+      --muted: #7b8798;
+      --primary: #2f6fed;
+      --danger: #d64545;
+      --warn: #d98b17;
+      --ok: #2f9e63;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--text);
+      font-family: "Microsoft YaHei", "PingFang SC", "Helvetica Neue", Arial, sans-serif;
+      font-size: 14px;
+    }
+    [v-cloak] { display: none; }
+    .app { max-width: 1360px; margin: 0 auto; padding: 20px 24px 48px; }
+    header.top { display: flex; align-items: center; justify-content: space-between; gap: 16px; flex-wrap: wrap; }
+    .title h1 { font-size: 20px; margin: 0 0 4px; }
+    .title p { margin: 0; color: var(--muted); font-size: 12px; }
+    .top-actions { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+    .tag { display: inline-block; padding: 2px 8px; border-radius: 10px; font-size: 12px; background: #eaf0fd; color: var(--primary); }
+    button {
+      border: 1px solid var(--border); background: var(--card); color: var(--text);
+      padding: 7px 14px; border-radius: 6px; cursor: pointer; font-size: 13px;
+    }
+    button.primary { background: var(--primary); border-color: var(--primary); color: #fff; }
+    button:disabled { opacity: .55; cursor: not-allowed; }
+    .tabs { display: flex; gap: 6px; margin: 18px 0 14px; border-bottom: 1px solid var(--border); }
+    .tabs button {
+      border: none; background: transparent; padding: 10px 16px; border-radius: 0;
+      border-bottom: 2px solid transparent; color: var(--muted); font-size: 14px;
+    }
+    .tabs button.active { color: var(--primary); border-bottom-color: var(--primary); font-weight: 600; }
+    .card { background: var(--card); border: 1px solid var(--border); border-radius: 10px; padding: 16px; margin-bottom: 16px; }
+    .card h3 { margin: 0 0 12px; font-size: 15px; }
+    .filters { display: flex; gap: 10px; flex-wrap: wrap; align-items: center; margin-bottom: 14px; }
+    input[type="text"], select { padding: 7px 10px; border: 1px solid var(--border); border-radius: 6px; font-size: 13px; background: #fff; }
+    table { width: 100%; border-collapse: collapse; font-size: 13px; }
+    th, td { padding: 9px 10px; border-bottom: 1px solid var(--border); text-align: left; vertical-align: middle; }
+    th { color: var(--muted); font-weight: 600; background: #fafbfe; white-space: nowrap; }
+    tbody tr:hover { background: #f7f9ff; cursor: pointer; }
+    tbody tr.plain:hover { background: transparent; cursor: default; }
+    .num { font-variant-numeric: tabular-nums; white-space: nowrap; }
+    .bar { height: 7px; background: #eef1f6; border-radius: 4px; overflow: hidden; min-width: 70px; }
+    .bar > span { display: block; height: 100%; background: var(--primary); }
+    .bar.warn > span { background: var(--warn); }
+    .bar.danger > span { background: var(--danger); }
+    .progress-cell { display: flex; align-items: center; gap: 8px; min-width: 120px; }
+    .badge { padding: 2px 8px; border-radius: 10px; font-size: 12px; display: inline-block; white-space: nowrap; }
+    .badge.risk-high { background: #fdeaea; color: var(--danger); }
+    .badge.risk-mid { background: #fff4e5; color: var(--warn); }
+    .badge.risk-ok { background: #e8f6ee; color: var(--ok); }
+    .badge.status { background: #eef1f6; color: #4b5a6d; }
+    .load-over { background: #fdeaea; color: var(--danger); font-weight: 600; }
+    .load-busy { background: #fff4e5; color: var(--warn); font-weight: 600; }
+    .load-ok { background: #eef7f1; color: var(--ok); }
+    .load-idle { color: var(--muted); }
+    .kpi-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: 12px; }
+    .kpi { background: var(--card); border: 1px solid var(--border); border-radius: 10px; padding: 14px 16px; }
+    .kpi .label { color: var(--muted); font-size: 12px; }
+    .kpi .value { font-size: 22px; font-weight: 700; margin-top: 6px; }
+    .kpi .value small { font-size: 12px; font-weight: 400; color: var(--muted); margin-left: 4px; }
+    .two-col { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+    @media (max-width: 900px) { .two-col { grid-template-columns: 1fr; } }
+    .dist-item { display: grid; grid-template-columns: 90px 1fr 40px; gap: 10px; align-items: center; margin-bottom: 8px; font-size: 13px; }
+    .weekly { display: flex; align-items: flex-end; gap: 18px; height: 130px; padding: 6px 4px 0; }
+    .weekly .col { flex: 1; text-align: center; display: flex; flex-direction: column; justify-content: flex-end; height: 100%; }
+    .weekly .col .box { background: #dbe6ff; border-radius: 4px 4px 0 0; min-height: 2px; }
+    .weekly .col .val { font-size: 12px; color: var(--muted); margin-bottom: 4px; }
+    .weekly .col .lbl { font-size: 11px; color: var(--muted); margin-top: 6px; }
+    .list-row { display: flex; justify-content: space-between; align-items: center; padding: 8px 0; border-bottom: 1px dashed var(--border); font-size: 13px; }
+    .list-row:last-child { border-bottom: none; }
+    .muted { color: var(--muted); }
+    .empty { text-align: center; color: var(--muted); padding: 28px 0; }
+    .error { background: #fdeaea; color: var(--danger); border: 1px solid #f3c9c9; border-radius: 8px; padding: 10px 14px; margin-bottom: 14px; }
+    .notice { background: #eaf0fd; color: #23478f; border: 1px solid #cfdcf8; border-radius: 8px; padding: 10px 14px; margin-bottom: 14px; }
+    .week-nav { display: flex; align-items: center; gap: 8px; }
+    .legend { display: flex; gap: 14px; flex-wrap: wrap; font-size: 12px; color: var(--muted); margin-top: 10px; }
+    .legend span::before { content: "■"; margin-right: 4px; }
+    .legend .c-over::before { color: var(--danger); }
+    .legend .c-busy::before { color: var(--warn); }
+    .legend .c-ok::before { color: var(--ok); }
+    .cell-detail { font-size: 11px; color: var(--muted); display: block; }
+    .import-box { border: 1px dashed #c8d3e6; border-radius: 10px; padding: 20px; text-align: center; }
+    .import-box input[type="file"] { margin-bottom: 12px; }
+    .kpi .value.danger { color: var(--danger); }
+    .kpi .value.warn { color: var(--warn); }
+  </style>
+</head>
+<body>
+<div id="app" class="app" v-cloak>
+  <header class="top">
+    <div class="title">
+      <h1>研发项目管理看板</h1>
+      <p>基于 OpenProject 开源底座的薄层：项目汇总 · 概览统计 · 人员负载 · Excel 台账导入</p>
+    </div>
+    <div class="top-actions">
+      <span class="tag">
+        数据源：OpenProject（{{ syncInfo.baseUrl || '未配置' }}）
+      </span>
+      <span class="muted" v-if="syncInfo.projectCount !== undefined">
+        本地快照：项目 {{ syncInfo.projectCount }} · 工作项 {{ syncInfo.workPackageCount }} · 工时 {{ syncInfo.timeEntryCount }} · 成员 {{ syncInfo.memberCount }}
+      </span>
+      <button @click="syncNow" :disabled="loading">同步底座数据</button>
+      <button class="primary" @click="loadAll" :disabled="loading">刷新</button>
+    </div>
+  </header>
+
+  <div class="error" v-if="error">{{ error }}</div>
+  <div class="notice" v-if="message">{{ message }}</div>
+
+  <nav class="tabs">
+    <button :class="{ active: activeTab === 'summary' }" @click="activeTab = 'summary'">项目汇总</button>
+    <button :class="{ active: activeTab === 'stat' }" @click="switchTab('stat')">概览统计</button>
+    <button :class="{ active: activeTab === 'workload' }" @click="switchTab('workload')">人员负载</button>
+    <button :class="{ active: activeTab === 'import' }" @click="activeTab = 'import'">数据导入</button>
+  </nav>
+
+  <!-- 项目汇总 -->
+  <section v-show="activeTab === 'summary'">
+    <div class="card">
+      <div class="filters">
+        <input type="text" v-model="filters.keyword" placeholder="搜索项目编号 / 名称 / 负责人 / 成员" style="width: 280px" @keyup.enter="loadSummary">
+        <select v-model="filters.status" @change="loadSummary">
+          <option value="">全部状态</option>
+          <option v-for="s in statusOptions" :key="s" :value="s">{{ s }}</option>
+        </select>
+        <select v-model="filters.owner" @change="loadSummary">
+          <option value="">全部负责人</option>
+          <option v-for="o in ownerOptions" :key="o" :value="o">{{ o }}</option>
+        </select>
+        <button @click="loadSummary">查询</button>
+        <button @click="resetFilters">重置</button>
+        <span class="muted">共 {{ projects.length }} 个项目，点击行查看项目概览</span>
+      </div>
+      <table>
+        <thead>
+        <tr>
+          <th>项目编号</th>
+          <th>项目名称</th>
+          <th>类型</th>
+          <th>负责人</th>
+          <th>阶段</th>
+          <th>状态</th>
+          <th>计划周期</th>
+          <th>任务进度</th>
+          <th>工时（已登记/预估）</th>
+          <th>风险</th>
+        </tr>
+        </thead>
+        <tbody>
+        <tr v-for="p in projects" :key="p.code" @click="openOverview(p.code)">
+          <td class="num">{{ p.code }}</td>
+          <td>{{ p.name }}</td>
+          <td>{{ p.projectType || '-' }}</td>
+          <td>{{ p.owner || '-' }}</td>
+          <td>{{ p.stage || '-' }}</td>
+          <td><span class="badge status">{{ p.status }}</span></td>
+          <td class="num">{{ p.planStart || '-' }} ~ {{ p.planEnd || '-' }}</td>
+          <td>
+            <div class="progress-cell">
+              <div class="bar" :class="progressClass(p.progressPercent)">
+                <span :style="{ width: Math.min(p.progressPercent, 100) + '%' }"></span>
+              </div>
+              <span class="num">{{ p.progressPercent }}%（{{ p.closedTasks }}/{{ p.totalTasks }}）</span>
+            </div>
+          </td>
+          <td class="num">{{ p.loggedHours }} / {{ p.estimateHours }}</td>
+          <td>
+            <span class="badge" :class="riskClass(p.riskLevel)">{{ p.riskLevel }}</span>
+            <span class="cell-detail">{{ p.riskReason }}</span>
+          </td>
+        </tr>
+        <tr v-if="!projects.length">
+          <td colspan="10" class="empty">暂无数据，请先同步底座数据或在「数据导入」中导入项目台账</td>
+        </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="card" v-if="overview">
+      <h3>项目概览 · {{ overview.project.name }}（{{ overview.project.code }}）</h3>
+      <div class="kpi-grid" style="margin-bottom: 16px">
+        <div class="kpi"><div class="label">任务进度</div><div class="value">{{ overview.project.progressPercent }}<small>%</small></div></div>
+        <div class="kpi"><div class="label">任务总数 / 已完成</div><div class="value">{{ overview.project.totalTasks }}<small>/ {{ overview.project.closedTasks }}</small></div></div>
+        <div class="kpi"><div class="label">已登记工时</div><div class="value">{{ overview.project.loggedHours }}<small>h</small></div></div>
+        <div class="kpi"><div class="label">预估工时</div><div class="value">{{ overview.project.estimateHours }}<small>h</small></div></div>
+        <div class="kpi"><div class="label">逾期工作项</div><div class="value" :class="{ danger: overview.project.overdueTasks > 0 }">{{ overview.project.overdueTasks }}</div></div>
+        <div class="kpi"><div class="label">风险等级</div><div class="value" style="font-size: 18px">{{ overview.project.riskLevel }}</div></div>
+      </div>
+      <div class="two-col">
+        <div>
+          <h3>工作项状态分布</h3>
+          <div class="dist-item" v-for="item in overview.statusDistribution" :key="item.name">
+            <span>{{ item.name }}</span>
+            <div class="bar"><span :style="{ width: barWidth(item.count, overview.project.totalTasks) }"></span></div>
+            <span class="num">{{ item.count }}</span>
+          </div>
+          <h3 style="margin-top: 18px">近 4 周工时</h3>
+          <div class="weekly">
+            <div class="col" v-for="w in overview.weeklyHours" :key="w.label">
+              <span class="val">{{ w.hours }}</span>
+              <div class="box" :style="{ height: barHeight(w.hours, overview.weeklyHours) }"></div>
+              <span class="lbl">{{ w.label }}</span>
+            </div>
+          </div>
+        </div>
+        <div>
+          <h3>成员工时</h3>
+          <table>
+            <thead><tr><th>成员</th><th>已登记(h)</th><th>剩余预估(h)</th><th>在办任务</th></tr></thead>
+            <tbody>
+            <tr class="plain" v-for="m in overview.members" :key="m.name">
+              <td>{{ m.name }}</td>
+              <td class="num">{{ m.loggedHours }}</td>
+              <td class="num">{{ m.remainingHours }}</td>
+              <td class="num">{{ m.openTasks }}</td>
+            </tr>
+            <tr v-if="!overview.members.length"><td colspan="4" class="empty">暂无工时记录</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+      <h3 style="margin-top: 18px">工作项清单</h3>
+      <table>
+        <thead><tr><th>编号</th><th>标题</th><th>负责人</th><th>类型</th><th>状态</th><th>截止日期</th><th>预估(h)</th><th>已登记(h)</th><th>剩余(h)</th></tr></thead>
+        <tbody>
+        <tr class="plain" v-for="wp in overview.workPackages" :key="wp.externalId" :style="wp.overdue ? 'background:#fdf6f6' : ''">
+          <td class="num">{{ wp.externalId }}</td>
+          <td>{{ wp.subject }} <span class="badge risk-high" v-if="wp.overdue">逾期</span></td>
+          <td>{{ wp.assignee || '-' }}</td>
+          <td>{{ wp.type }}</td>
+          <td>{{ wp.status }}</td>
+          <td class="num">{{ wp.dueDate || '-' }}</td>
+          <td class="num">{{ wp.estimatedHours }}</td>
+          <td class="num">{{ wp.loggedHours }}</td>
+          <td class="num">{{ wp.remainingHours }}</td>
+        </tr>
+        <tr v-if="!overview.workPackages.length"><td colspan="9" class="empty">该项目暂无工作项（台账项目仅维护汇总字段）</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <!-- 概览统计 -->
+  <section v-show="activeTab === 'stat'">
+    <template v-if="stat">
+      <div class="kpi-grid" style="margin-bottom: 16px">
+        <div class="kpi"><div class="label">项目总数</div><div class="value">{{ stat.projectCount }}</div></div>
+        <div class="kpi"><div class="label">整体任务进度</div><div class="value">{{ stat.overallProgressPercent }}<small>%</small></div></div>
+        <div class="kpi"><div class="label">预估工时合计</div><div class="value">{{ stat.totalEstimateHours }}<small>h</small></div></div>
+        <div class="kpi"><div class="label">已登记工时合计</div><div class="value">{{ stat.totalLoggedHours }}<small>h</small></div></div>
+        <div class="kpi"><div class="label">逾期项目</div><div class="value" :class="{ danger: stat.overdueProjectCount > 0 }">{{ stat.overdueProjectCount }}</div></div>
+        <div class="kpi"><div class="label">风险项目</div><div class="value" :class="{ warn: stat.riskyProjectCount > 0 }">{{ stat.riskyProjectCount }}</div></div>
+      </div>
+      <div class="two-col">
+        <div class="card">
+          <h3>项目状态分布</h3>
+          <div class="dist-item" v-for="item in stat.byStatus" :key="'s' + item.name">
+            <span>{{ item.name }}</span>
+            <div class="bar"><span :style="{ width: barWidth(item.count, stat.projectCount) }"></span></div>
+            <span class="num">{{ item.count }}</span>
+          </div>
+          <h3 style="margin-top: 16px">项目阶段分布</h3>
+          <div class="dist-item" v-for="item in stat.byStage" :key="'g' + item.name">
+            <span>{{ item.name }}</span>
+            <div class="bar"><span :style="{ width: barWidth(item.count, stat.projectCount) }"></span></div>
+            <span class="num">{{ item.count }}</span>
+          </div>
+          <h3 style="margin-top: 16px">项目类型分布</h3>
+          <div class="dist-item" v-for="item in stat.byType" :key="'t' + item.name">
+            <span>{{ item.name }}</span>
+            <div class="bar"><span :style="{ width: barWidth(item.count, stat.projectCount) }"></span></div>
+            <span class="num">{{ item.count }}</span>
+          </div>
+        </div>
+        <div class="card">
+          <h3>近 4 周工时投入</h3>
+          <div class="weekly">
+            <div class="col" v-for="w in stat.weeklyHours" :key="w.label">
+              <span class="val">{{ w.hours }}</span>
+              <div class="box" :style="{ height: barHeight(w.hours, stat.weeklyHours) }"></div>
+              <span class="lbl">{{ w.label }}</span>
+            </div>
+          </div>
+          <h3 style="margin-top: 18px">本周负载 TOP5</h3>
+          <div class="list-row" v-for="item in stat.topLoads" :key="item.memberName">
+            <span>{{ item.memberName }}</span>
+            <span class="num">
+              <span class="badge" :class="loadBadge(item.level)">{{ item.loadPercent }}%</span>
+              <span class="muted">（{{ item.hours }}h）</span>
+            </span>
+          </div>
+          <div v-if="!stat.topLoads.length" class="empty">暂无负载数据</div>
+        </div>
+      </div>
+      <div class="card">
+        <h3>需要关注的项目</h3>
+        <table>
+          <thead><tr><th>项目编号</th><th>项目名称</th><th>负责人</th><th>状态</th><th>任务进度</th><th>风险</th><th>原因</th></tr></thead>
+          <tbody>
+          <tr v-for="p in stat.attentionProjects" :key="p.code" @click="openOverview(p.code)">
+            <td class="num">{{ p.code }}</td>
+            <td>{{ p.name }}</td>
+            <td>{{ p.owner || '-' }}</td>
+            <td>{{ p.status }}</td>
+            <td class="num">{{ p.progressPercent }}%</td>
+            <td><span class="badge" :class="riskClass(p.riskLevel)">{{ p.riskLevel }}</span></td>
+            <td class="muted">{{ p.riskReason }}</td>
+          </tr>
+          <tr v-if="!stat.attentionProjects.length"><td colspan="7" class="empty">所有项目均在计划内</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </template>
+    <div class="card" v-else><div class="empty">加载中…</div></div>
+  </section>
+
+  <!-- 人员负载 -->
+  <section v-show="activeTab === 'workload'">
+    <div class="card">
+      <div class="filters">
+        <div class="week-nav">
+          <button @click="shiftWeek(-1)">上一周</button>
+          <strong>{{ workload ? workload.weekInfos[0].label : '-' }}</strong>
+          <button @click="shiftWeek(1)">下一周</button>
+          <button @click="resetWeek">回到本周</button>
+        </div>
+        <select v-model.number="workloadWeeks" @change="loadWorkload">
+          <option :value="2">2 周</option>
+          <option :value="4">4 周</option>
+          <option :value="6">6 周</option>
+          <option :value="8">8 周</option>
+        </select>
+        <span class="muted">负载率 =（当周已登记工时 + 当周到期未完成工作项剩余预估）/ 成员周可用工时</span>
+      </div>
+      <table v-if="workload">
+        <thead>
+        <tr>
+          <th>成员</th>
+          <th>角色</th>
+          <th>周容量(h)</th>
+          <th v-for="w in workload.weekInfos" :key="w.label">
+            {{ w.label }}<span v-if="w.current" class="tag" style="margin-left:6px">本周</span>
+          </th>
+          <th>窗口平均负载</th>
+        </tr>
+        </thead>
+        <tbody>
+        <tr class="plain" v-for="row in workload.rows" :key="row.memberName">
+          <td>{{ row.memberName }}</td>
+          <td class="muted">{{ row.role || '-' }}</td>
+          <td class="num">{{ row.capacityHours }}</td>
+          <td v-for="cell in row.cells" :key="cell.weekLabel" :class="loadCellClass(cell.level)">
+            <span class="num">{{ cell.loadPercent }}%</span>
+            <span class="cell-detail">登记 {{ cell.loggedHours }}h / 计划 {{ cell.plannedHours }}h</span>
+          </td>
+          <td><span class="badge" :class="loadBadge(row.level)">{{ row.avgLoadPercent }}% · {{ row.level }}</span></td>
+        </tr>
+        <tr v-if="!workload.rows.length"><td :colspan="4 + workload.weekInfos.length" class="empty">暂无成员数据</td></tr>
+        </tbody>
+      </table>
+      <div class="legend">
+        <span class="c-over">超载（≥100%）</span>
+        <span class="c-busy">饱和（80%~99%）</span>
+        <span class="c-ok">正常（&lt;80%）</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- 数据导入 -->
+  <section v-show="activeTab === 'import'">
+    <div class="card">
+      <h3>Excel 项目台账导入</h3>
+      <p class="muted" style="margin-top: 0">
+        以「项目编号」为唯一键幂等导入：已存在则更新，内容无变化则跳过，重复导入不会产生重复项目。
+        工作项与工时来自底座同步，Excel 只维护项目台账字段。
+      </p>
+      <div class="import-box">
+        <div style="margin-bottom: 12px">
+          <button @click="downloadTemplate">下载导入模板</button>
+        </div>
+        <input type="file" accept=".xlsx,.xls" @change="chooseFile">
+        <div class="muted" v-if="importFile">已选择：{{ importFile.name }}</div>
+        <div style="margin-top: 12px">
+          <button class="primary" @click="doImport" :disabled="!importFile || importing">
+            {{ importing ? '导入中…' : '开始导入' }}
+          </button>
+        </div>
+      </div>
+      <template v-if="importResult">
+        <h3 style="margin-top: 18px">导入结果</h3>
+        <div class="kpi-grid">
+          <div class="kpi"><div class="label">数据行数</div><div class="value">{{ importResult.totalRows }}</div></div>
+          <div class="kpi"><div class="label">新增</div><div class="value">{{ importResult.created }}</div></div>
+          <div class="kpi"><div class="label">更新</div><div class="value">{{ importResult.updated }}</div></div>
+          <div class="kpi"><div class="label">无变化跳过</div><div class="value">{{ importResult.skipped }}</div></div>
+          <div class="kpi"><div class="label">失败</div><div class="value" :class="{ danger: importResult.failed.length > 0 }">{{ importResult.failed.length }}</div></div>
+        </div>
+        <table style="margin-top: 14px" v-if="importResult.failed.length">
+          <thead><tr><th>行号</th><th>项目编号</th><th>失败原因</th></tr></thead>
+          <tbody>
+          <tr class="plain" v-for="(item, index) in importResult.failed" :key="index">
+            <td class="num">{{ item.row }}</td>
+            <td>{{ item.projectCode || '-' }}</td>
+            <td class="muted">{{ item.message }}</td>
+          </tr>
+          </tbody>
+        </table>
+      </template>
+    </div>
+  </section>
+</div>
+
+<script>
+  const { createApp } = Vue;
+
+  function mondayOf(date) {
+    const d = new Date(date.getFullYear(), date.getMonth(), date.getDate());
+    const day = (d.getDay() + 6) % 7;
+    d.setDate(d.getDate() - day);
+    return d;
+  }
+
+  function toIsoDate(date) {
+    const m = String(date.getMonth() + 1).padStart(2, '0');
+    const d = String(date.getDate()).padStart(2, '0');
+    return date.getFullYear() + '-' + m + '-' + d;
+  }
+
+  createApp({
+    data() {
+      return {
+        activeTab: 'summary',
+        loading: false,
+        error: '',
+        message: '',
+        syncInfo: {},
+        filters: { keyword: '', status: '', owner: '' },
+        projects: [],
+        overview: null,
+        stat: null,
+        workload: null,
+        workloadWeeks: 4,
+        weekOffset: 0,
+        importFile: null,
+        importResult: null,
+        importing: false
+      };
+    },
+    computed: {
+      statusOptions() {
+        return ['进行中', '有风险', '已延期', '已完成', '已暂停'];
+      },
+      ownerOptions() {
+        const owners = new Set();
+        this.projects.forEach(p => { if (p.owner) owners.add(p.owner); });
+        return Array.from(owners).sort();
+      }
+    },
+    mounted() {
+      this.loadAll();
+    },
+    methods: {
+      async request(url, options) {
+        const response = await fetch(url, options);
+        if (!response.ok) {
+          let message = '请求失败：' + response.status;
+          try {
+            const body = await response.json();
+            if (body && body.message) message = body.message;
+          } catch (e) { /* 忽略非 JSON 响应 */ }
+          throw new Error(message);
+        }
+        const type = response.headers.get('content-type') || '';
+        return type.includes('application/json') ? response.json() : response;
+      },
+      async loadAll() {
+        this.error = '';
+        this.loading = true;
+        try {
+          await Promise.all([this.loadSummary(), this.loadSyncInfo()]);
+          if (this.activeTab === 'stat') await this.loadStat();
+          if (this.activeTab === 'workload') await this.loadWorkload();
+        } catch (e) {
+          this.error = e.message;
+        } finally {
+          this.loading = false;
+        }
+      },
+      async loadSyncInfo() {
+        try {
+          this.syncInfo = await this.request('/api/sync/status');
+        } catch (e) { /* 状态查询失败不阻断主流程 */ }
+      },
+      async loadSummary() {
+        const params = new URLSearchParams();
+        if (this.filters.keyword) params.append('keyword', this.filters.keyword.trim());
+        if (this.filters.status) params.append('status', this.filters.status);
+        if (this.filters.owner) params.append('owner', this.filters.owner);
+        this.projects = await this.request('/api/projects/summary?' + params.toString());
+      },
+      async loadStat() {
+        this.stat = await this.request('/api/overview/stat');
+      },
+      async loadWorkload() {
+        const start = mondayOf(new Date());
+        start.setDate(start.getDate() + this.weekOffset * 7);
+        this.workload = await this.request('/api/workload?weekStart=' + toIsoDate(start) + '&weeks=' + this.workloadWeeks);
+      },
+      async openOverview(code) {
+        this.error = '';
+        try {
+          this.overview = await this.request('/api/projects/' + encodeURIComponent(code) + '/overview');
+          this.activeTab = 'summary';
+          this.$nextTick(() => {
+            const cards = document.querySelectorAll('section')[0].querySelectorAll('.card');
+            if (cards.length > 1) cards[cards.length - 1].scrollIntoView({ behavior: 'smooth', block: 'start' });
+          });
+        } catch (e) {
+          this.error = e.message;
+        }
+      },
+      async switchTab(tab) {
+        this.activeTab = tab;
+        this.error = '';
+        try {
+          if (tab === 'stat') await this.loadStat();
+          if (tab === 'workload') await this.loadWorkload();
+        } catch (e) {
+          this.error = e.message;
+        }
+      },
+      async syncNow() {
+        this.loading = true;
+        this.error = '';
+        this.message = '';
+        try {
+          const result = await this.request('/api/sync/openproject', { method: 'POST' });
+          this.message = '同步完成（' + result.mode + '）：项目 ' + result.projectCount + ' 个，工作项 '
+            + result.workPackageCount + ' 个，工时 ' + result.timeEntryCount + ' 条';
+          await this.loadAll();
+          if (this.activeTab === 'stat') await this.loadStat();
+        } catch (e) {
+          this.error = e.message;
+        } finally {
+          this.loading = false;
+        }
+      },
+      shiftWeek(offset) {
+        this.weekOffset += offset;
+        this.loadWorkload().catch(e => { this.error = e.message; });
+      },
+      resetWeek() {
+        this.weekOffset = 0;
+        this.loadWorkload().catch(e => { this.error = e.message; });
+      },
+      resetFilters() {
+        this.filters = { keyword: '', status: '', owner: '' };
+        this.loadSummary().catch(e => { this.error = e.message; });
+      },
+      chooseFile(event) {
+        this.importFile = event.target.files.length ? event.target.files[0] : null;
+        this.importResult = null;
+      },
+      async doImport() {
+        if (!this.importFile) return;
+        this.importing = true;
+        this.error = '';
+        this.message = '';
+        try {
+          const formData = new FormData();
+          formData.append('file', this.importFile);
+          this.importResult = await this.request('/api/import/excel', { method: 'POST', body: formData });
+          this.message = '导入完成：新增 ' + this.importResult.created + '，更新 ' + this.importResult.updated
+            + '，跳过 ' + this.importResult.skipped + '，失败 ' + this.importResult.failed.length;
+          await this.loadSummary();
+          await this.loadSyncInfo();
+        } catch (e) {
+          this.error = e.message;
+        } finally {
+          this.importing = false;
+        }
+      },
+      downloadTemplate() {
+        window.location.href = '/api/import/template';
+      },
+      progressClass(percent) {
+        if (percent >= 80) return '';
+        return percent >= 40 ? 'warn' : 'danger';
+      },
+      riskClass(level) {
+        if (level === '高') return 'risk-high';
+        if (level === '中') return 'risk-mid';
+        return 'risk-ok';
+      },
+      loadCellClass(level) {
+        if (level === '超载') return 'load-over';
+        if (level === '饱和') return 'load-busy';
+        if (level === '正常') return 'load-ok';
+        return 'load-idle';
+      },
+      loadBadge(level) {
+        if (level === '超载') return 'risk-high';
+        if (level === '饱和') return 'risk-mid';
+        return 'risk-ok';
+      },
+      barWidth(count, total) {
+        if (!total) return '0%';
+        return Math.round((count / total) * 100) + '%';
+      },
+      barHeight(hours, series) {
+        const max = Math.max.apply(null, series.map(item => item.hours).concat([1]));
+        return Math.max(Math.round((hours / max) * 100), 2) + '%';
+      }
+    }
+  }).mount('#app');
+</script>
+</body>
+</html>

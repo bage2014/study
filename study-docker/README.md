@@ -1,13 +1,15 @@
-# study-docker #
+# study-docker
+
 docker 学习笔记
 
-## 环境搭建 ##
+## 环境搭建
 
-### 参考链接 ###
+### 参考链接
+
 - Docker 官网 [https://docs.docker.com/](https://docs.docker.com/ "Docker 官网")
 - CentOS安装 [https://docs.docker.com/install/linux/docker-ce/centos/#install-using-the-convenience-scripthttps://docs.docker.com/install/linux/docker-ce/centos/#install-using-the-convenience-script "CentOS安装")
 
-### 安装 ###
+### 安装
 
 https://docs.docker.com/engine/install/centos/
 
@@ -24,24 +26,28 @@ Most users set up Docker’s repositories and install from them, for ease of ins
       yum-config-manager --add-repo https://download.docker.com/linux/centos/docker-ce.repo    
 
 安装Docker 
+
 > yum install docker-ce
 
 启动
+
 > systemctl start docker
 
 运行hello world
+
 > docker run hello-world
 
 非root管理docker
+
 > \# usermod -aG docker $USER
 
 非root运行hello-world
+
 > $ docker run hello-world
 
 配置开机启动
+
 > systemctl enable docker 
-
-
 
 docker hub 设置国内镜像地址
 
@@ -64,8 +70,6 @@ https://www.csdn.net/tags/NtzaMgzsNDA4Ni1ibG9n.html
 ```
 docker info
 ```
-
-
 
 添加当前用户
 
@@ -105,96 +109,116 @@ $ docker run hello-world
 
 This command downloads a test image and runs it in a container. When the container runs, it prints a message and exits.
 
+## 常用命令
 
+### Docker
 
-## 常用命令 ##
-
-### Docker ###
     docker –version
     docker info
     docker run hello-world
     docker image ls
     docker container ls --all
-### List Docker CLI commands ###
+
+### List Docker CLI commands
+
     docker
     docker container --help
 
-### Display Docker version and info ###
+### Display Docker version and info
+
     docker --version
     docker version
     docker info
 
-### Execute Docker image ###
+### Execute Docker image
+
     docker run hello-world
 
-### List Docker images ###
+### List Docker images
+
     docker image ls
 
-### List Docker containers (running, all, all in quiet mode) ###
+### List Docker containers (running, all, all in quiet mode)
+
     docker container ls
     docker container ls --all
     docker container ls –aq
 
-### 查看docker 信息 ###
+### 查看docker 信息
+
     docker inspect ${containerId}
 
+### 进入容器
 
-### 进入容器 ###
     docker exec -it ${containerID} /bin/bash
 
-### 删除image ###
+### 删除image
+
     docker rmi ${iamge:v}
 
-### 宿主机拷贝到容器 ###
+### 宿主机拷贝到容器
+
     docker cp sourcePath ${containerId}:destinationPath
 
-### 容器拷贝到宿主机 ###
+### 容器拷贝到宿主机
+
     docker cp ${containerId}:destinationPath sourcePath 
 
-### 保存一个congtainer到 image ###
+### 保存一个congtainer到 image
+
     docker commit ${containerId} image:v 
 
 docker  23c18d958279 bigdata:v0.2
 
-### 保存一个image ###
+### 保存一个image
+
     docker save -o ./workspace/docker/tomcat0.1.tar tomcat:0.1 
     docker save -o destinationPath imageName
 
-### 加载一个文件到image ###
+### 加载一个文件到image
+
     docker load -i sourcePath
 
-## docker hub & 常用环境 ##
+## docker hub & 常用环境
+
 官方镜像 [https://hub.docker.com/explore/](https://hub.docker.com/explore/ "官方镜像")
 
-### 安装配置Tomcat ###	
+### 安装配置Tomcat
+
 参考链接：[https://hub.docker.com/_/tomcat/](https://hub.docker.com/_/tomcat/ "安装配置Tomcat")
 
 Docker Pull Command
 
     $ docker pull tomcat
+
 启动
 
     $ docker run -it --rm -p 8888:8080 tomcat
+
 启动带挂载目录
 
     $ docker run -v ${HOME}/mnt-tomcat:/mnt -it --rm -p 8888:8080 tomcat
 
-
 ​    
-### 安装配置CentOS [未验证] ###
+
+### 安装配置CentOS [未验证]
+
 参考链接：[https://hub.docker.com/_/centos/](https://hub.docker.com/_/centos/ "安装配置CentOS")
 
 Docker Pull Command
 
     $ docker pull centos
+
 运行
 
     docker run centos
+
 查看ID
 
     docker container ls
 
-### 安装配置MySQL ###
+### 安装配置MySQL
+
 [https://hub.docker.com/_/mysql](https://hub.docker.com/_/mysql)
 	
 下载
@@ -211,7 +235,6 @@ Using default tag: latest
 latest: Pulling from library/mysql
 
 no matching manifest for linux/arm64/v8 in the manifest list entries
-
 ```
 
 解决方案
@@ -219,8 +242,6 @@ no matching manifest for linux/arm64/v8 in the manifest list entries
 ```
 docker pull mysql/mysql-server
 ```
-
-
 
 Start a mysql server instance
 
@@ -231,28 +252,30 @@ Start a mysql server instance
     
     docker run --name bage-mysql --add-host=host.docker.internal:host-gateway -v ${HOME}/bage/docker-data/mysql:/var/lib/mysql -e MYSQL_ROOT_PASSWORD=bage -p 3306:3306 -d mysql/mysql-server
 
-
-
 其中
 
-	--name 起名 bage-mysql 
-	-v 挂载目录 ${HOME}/data/mysql:/var/lib/mysql 
-	-e 设置root密码 MYSQL_ROOT_PASSWORD=bage 
-	-p 映射端口 3306:3306 
-	-d bage-mysql
+    --name 起名 bage-mysql 
+    -v 挂载目录 ${HOME}/data/mysql:/var/lib/mysql 
+    -e 设置root密码 MYSQL_ROOT_PASSWORD=bage 
+    -p 映射端口 3306:3306 
+    -d bage-mysql
 
 进入mysql容器
 
     docker exec -it bage-mysql /bin/bash
+
 在容器内部进行登录
 
     mysql -u root -p
+
 创建数据库
 
     Create database mydb;
+
 创建用户
 
     CREATE USER 'bage'@'%' IDENTIFIED BY 'bage';
+
 授权
 
     grant all privileges on mydb.* to 'bage'@'%';
@@ -267,19 +290,14 @@ Start a mysql server instance
 更新密码
 
     ALTER user 'bage'@'%' IDENTIFIED WITH mysql_native_password BY 'bage';
+
 刷新
 
     FLUSH PRIVILEGES;
 
-
-
-
-
 ### 安装配置signoz
 
 https://signoz.io/docs/install/docker/
-
-
 
 ### 安装配置Postgres
 
@@ -288,15 +306,19 @@ https://signoz.io/docs/install/docker/
 Docker Pull Command
 
     docker pull postgres
+
 start a postgres instance 方式1
 
     docker run -it -p 5432:5432 --name bage-postgres  -e POSTGRES_PASSWORD=postgres -d postgres
+
 start a postgres instance 方式2
 
     docker run --name bage-postgres -e POSTGRES_PASSWORD=postgres -d postgres
+
 connect to it from an application
 
     docker run -it --rm --link bage-postgres:postgres postgres psql -h postgres -U postgres
+
 创建数据库：
 
     CREATE TABLE weather (
@@ -307,13 +329,14 @@ connect to it from an application
        datedate
     );
 
-### 安装配置Nginx ###
+### 安装配置Nginx
 
 https://hub.docker.com/_/nginx
 
 下载安装：
 
     docker pull nginx
+
 启动：
 
     docker run -p 80:80 --name tmp-nginx-container -d nginx
@@ -330,9 +353,11 @@ host.docker.internal
 进入容器：
 
     docker exec -it tmp-nginx-container /bin/bash
+
 默认配置文件位置：
 
     /etc/nginx/nginx.conf 
+
 和
 
     /etc/nginx/conf.d/default.conf
@@ -340,9 +365,11 @@ host.docker.internal
 新建一个临时编辑目录：
 
     mkdir -p ${HOME}/workspace/docker/docker/
+
 拷贝配置文件出来进行编辑:
 
     docker cp tmp-nginx-container:/etc/nginx/conf.d/default.conf ${HOME}/workspace/docker/docker/
+
 编辑修改后进行返回：
 
     docker cp ${HOME}/workspace/docker/docker/ tmp-nginx-container:/etc/nginx/nginx.conf
@@ -352,41 +379,52 @@ host.docker.internal
 - 参考链接
   - Nginx的一些基本功能 [https://www.cnblogs.com/jimmy-muyuan/p/5424329.html](https://www.cnblogs.com/jimmy-muyuan/p/5424329.html "Nginx的一些基本功能")
   - Nginx详解-服务器集群 [https://www.cnblogs.com/jiekzou/p/4486447.html](https://www.cnblogs.com/jiekzou/p/4486447.html "Nginx详解-服务器集群")
-#### 实例 ####
 
-##### 静态HTTP服务器(配置和代码)  #####
+#### 实例
+
+##### 静态HTTP服务器(配置和代码)
+
     study-linux/src/main/resources/nginx-http-static
 
-##### 代理服务器(配置和代码)  #####
+##### 代理服务器(配置和代码)
+
     study-linux/src/main/resources/nginx-proxy
 
-##### 负载均衡(简单轮询)  #####
+##### 负载均衡(简单轮询)
+
     study-linux/src/main/resources/nginx-upstream
 
+### 安装配置Nexus[非官方]
 
-### 安装配置Nexus[非官方] ###
 下载
 
     docker pull sonatype/nexus3
+
 To run, binding the exposed port 8081 to the host.
 
     $ docker run -d -p 8081:8081 --name nexus sonatype/nexus3
+
 To test:
 
     $ curl -u admin:admin123 http://localhost:8081/service/metrics/ping
 
 如不能访问，先在web进行访问http://localhost:8081进行登录，后再次验证
-### 安装配置Redis ###
+
+### 安装配置Redis
+
 参考链接：[https://hub.docker.com/_/redis/](https://hub.docker.com/_/redis/ "安装配置Redis")
 Docker Pull Command
 
     docker pull redis
+
 start a redis instance
 
     $ docker run -p 6379:6379 --name bage-redis -d redis --requirepass "bage"
+
 connect to it from an application
 
     $ docker run --name some-app --link bage-redis:redis -d application-that-uses-redis
+
 ... or via redis-cli
 
     $ docker run -it --link bage-redis:redis --rm redis redis-cli -h redis -p 6379
@@ -398,14 +436,11 @@ connect to it from an application
     Mac 
     docker run -p 6379:6379 --name bage-redis  --add-host=host.docker.internal:host-gateway  -d redis --requirepass "bage"
 
-
 ​    
 
  自定义配置文件启动
 
-	docker run -p 8379:6379 -v ${HOME}/conf/redis.conf:/usr/local/etc/redis/redis.conf --name redis -d redis redis-server /usr/local/etc/redis/redis.conf  --requirepass "bage.redis"
-
-
+    docker run -p 8379:6379 -v ${HOME}/conf/redis.conf:/usr/local/etc/redis/redis.conf --name redis -d redis redis-server /usr/local/etc/redis/redis.conf  --requirepass "bage.redis"
 
 登陆
 
@@ -424,9 +459,7 @@ https://redis.io/docs/ui/cli/
 redis-cli -a mypassword PING
 ```
 
-
-
-### 安装配置RabbitMQ ###
+### 安装配置RabbitMQ
 
 参考链接：[https://hub.docker.com/_/rabbitmq](https://hub.docker.com/_/rabbitmq "安装配置RabbitMQ")
 
@@ -436,7 +469,8 @@ Docker Pull Command
 
 启动
 
-	docker run -d --hostname bage-rabbit --name bage-rabbit -p 15672:15672 -p 5672:5672 -e RABBITMQ_DEFAULT_USER=bage -e RABBITMQ_DEFAULT_PASS=bage rabbitmq:3-management
+    docker run -d --hostname bage-rabbit --name bage-rabbit -p 15672:15672 -p 5672:5672 -e RABBITMQ_DEFAULT_USER=bage -e RABBITMQ_DEFAULT_PASS=bage rabbitmq:3-management
+
 启动过程中会进行下载 rabbitmq:3-management
 
     Unable to find image 'rabbitmq:3-management' locally 
@@ -462,12 +496,9 @@ Visit
 [http://{ip}:15672/]
 
 http://127.0.0.1:15672/
-
 ```
 
-
-
-### 安装配置shipyard ###
+### 安装配置shipyard
 
 参考链接：[https://hub.docker.com/r/shipyard/shipyard](https://hub.docker.com/r/shipyard/shipyard "安装配置shipyard")
 
@@ -475,8 +506,7 @@ Docker Pull Command
 
     docker pull shipyard/shipyard
 
-
-### 安装部署zookeeper  ###
+### 安装部署zookeeper
 
 参考链接：[https://hub.docker.com/_/zookeeper](https://hub.docker.com/_/zookeeper)
 
@@ -494,8 +524,6 @@ Docker Pull Command
     -e JVMFLAGS="-Xmx1024m"
     docker run --network bage-net --name bage-zookeeper -v ${HOME}/bage/docker-data/zookeeper:/data -p 2181:2181 -d zookeeper
 
-
-
 Connect to Zookeeper from the Zookeeper command line client
 
 ```console
@@ -508,9 +536,7 @@ docker run -it --rm --link bage-zookeeper:zookeeper zookeeper zkCli.sh -server z
 $ bin/zkCli.sh -server 127.0.0.1:2181
 ```
 
-
-
-### 安装部署portainer  ###
+### 安装部署portainer
 
 参考链接: [https://hub.docker.com/r/portainer/portainer]()、[https://portainer.readthedocs.io/en/latest/deployment.html](https://portainer.readthedocs.io/en/latest/deployment.html)
 
@@ -522,8 +548,8 @@ Docker Pull Command
 
     docker run -d -p 9000:9000 --name portainer --restart always -v /var/run/docker.sock:/var/run/docker.sock -v ${HOME}/data/portainer:/data portainer/portainer
 
+### 安装部署 jenkins
 
-### 安装部署 jenkins  ###
 参考链接 [https://hub.docker.com/_/jenkins](https://hub.docker.com/_/jenkins)
 
 Docker Pull Command
@@ -538,10 +564,10 @@ Docker Pull Command
 
     http://{ip}:8080  
 
-### 安装部署 elasticsearch  ###
+### 安装部署 elasticsearch
+
 参考链接 [https://www.elastic.co/guide/en/elasticsearch/reference/6.7/docker.html](https://www.elastic.co/guide/en/elasticsearch/reference/6.7/docker.html)、[https://hub.docker.com/_/elasticsearch](https://hub.docker.com/_/elasticsearch)
 版本匹配 [https://www.elastic.co/cn/support/matrix#matrix_compatibility](https://www.elastic.co/cn/support/matrix#matrix_compatibility) 
-
 
 Docker Pull Command
 
@@ -549,7 +575,6 @@ Docker Pull Command
     
     Mac M1
     docker pull elasticsearch:7.16.2
-
 
 ​    
 
@@ -560,26 +585,6 @@ Docker Pull Command
     Mac
     docker run --network myapp --name elasticsearch -p 9092:9200 -p 8093:9300 -e "discovery.type=single-node" elasticsearch:7.11.1
 
- 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
 基本访问
 
 ```
@@ -589,29 +594,6 @@ http://localhost:9092/
 curl -X GET "localhost:9092/persons/_doc/1711947442539?pretty"
 ```
 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
 访问
 
     http://{ip}:9092/_cat/health  
@@ -619,8 +601,8 @@ curl -X GET "localhost:9092/persons/_doc/1711947442539?pretty"
     http://127.0.0.1:9092/_cat/health
     http://127.0.0.1:8093/_cat/health
 
+### 安装部署 zipkin
 
-### 安装部署 zipkin  ###
 参考链接 [https://hub.docker.com/r/openzipkin/zipkin](https://hub.docker.com/r/openzipkin/zipkin)
 
 Docker Pull Command
@@ -631,9 +613,8 @@ Docker Pull Command
 
     docker run --name bage-zipkin --network myapp -d -p 9411:9411 openzipkin/zipkin
 
+### 安装部署 FastDFS
 
-
-### 安装部署 FastDFS  ###
 参考链接 [https://hub.docker.com/r/season/fastdfs](https://hub.docker.com/r/season/fastdfs)
 
 Docker Pull Command
@@ -644,8 +625,8 @@ Docker Pull Command
 
     docker run -ti --name storage -v ~/storage_data:/fastdfs/storage/data -v ~/store_path:/fastdfs/store_path --net=host -e TRACKER_SERVER:192.168.1.2:22122 season/fastdfs storage
 
+### 安装部署 Vue
 
-### 安装部署 Vue  ###
 打包 vue 项目
 
     npm run build
@@ -653,70 +634,66 @@ Docker Pull Command
 创建 config 配置文件
 在项目根目录下创建nginx文件夹，该文件夹下新建文件default.conf
 
-	server {
-	    listen       80;
-	    server_name  localhost;
-	
-	    access_log  /var/log/nginx/host.access.log  main;
-	    error_log  /var/log/nginx/error.log  error;
-	
-	    location / {
-	        root   /usr/share/nginx/html;
-	        index  index.html index.htm;
-	        try_files $uri $uri/ /index.html;
-	    }
-	
-	    #error_page  404              /404.html;
-	
-	    # redirect server error pages to the static page /50x.html
-	    #
-	    error_page   500 502 503 504  /50x.html;
-	    location = /50x.html {
-	        root   /usr/share/nginx/html;
-	    }
-	}
+    server {
+        listen       80;
+        server_name  localhost;
+    
+        access_log  /var/log/nginx/host.access.log  main;
+        error_log  /var/log/nginx/error.log  error;
+    
+        location / {
+            root   /usr/share/nginx/html;
+            index  index.html index.htm;
+            try_files $uri $uri/ /index.html;
+        }
+    
+        #error_page  404              /404.html;
+    
+        # redirect server error pages to the static page /50x.html
+        #
+        error_page   500 502 503 504  /50x.html;
+        location = /50x.html {
+            root   /usr/share/nginx/html;
+        }
+    }
 
 Dockerfile 文件
 
-
-	FROM nginx
-	
-	MAINTAINER lrh
-	
-	COPY dist/  /usr/share/nginx/html/
-	
-	COPY nginx/default.conf /etc/nginx/conf.d/default.conf
+    FROM nginx
+    
+    MAINTAINER lrh
+    
+    COPY dist/  /usr/share/nginx/html/
+    
+    COPY nginx/default.conf /etc/nginx/conf.d/default.conf
 
 构建vue镜像
 
-	docker build -t my-app-ui .
+    docker build -t my-app-ui .
 
 启动
 
-	docker run --name my-app-ui -p 8080:80 my-app-ui
-
+    docker run --name my-app-ui -p 8080:80 my-app-ui
 
 启动
 
-	docker run -p 8080:8080 my-app-ui .
+    docker run -p 8080:8080 my-app-ui .
 
+### 安装部署 Ceph[待验证]
 
-
-### 安装部署 Ceph[待验证]  ###
 参考链接 [https://hub.docker.com/r/ceph/daemon](https://hub.docker.com/r/ceph/daemon)、[http://docs.ceph.org.cn/](http://docs.ceph.org.cn/)、[http://docs.ceph.org.cn/radosgw/s3/java/](http://docs.ceph.org.cn/radosgw/s3/java/)、
 
 [https://blog.csdn.net/don_chiang709/article/details/91511828](https://blog.csdn.net/don_chiang709/article/details/91511828)
 
-
 查看CIDR 和 IP 和 设备
 
-	ifconfig ==> got ip == 192.168.96.132
-	ip addr ==> got CEPH_PUBLIC_NETWORK == 192.168.96.132/24
-	lsblk ==> got OSD_DEVICE == /dev/sda
+    ifconfig ==> got ip == 192.168.96.132
+    ip addr ==> got CEPH_PUBLIC_NETWORK == 192.168.96.132/24
+    lsblk ==> got OSD_DEVICE == /dev/sda
 
 Docker Pull Command
 
-	docker pull ceph/daemon
+    docker pull ceph/daemon
 
 创建目录
 	
@@ -725,142 +702,130 @@ Docker Pull Command
 
 If SELinux is enabled, run the following commands:
 
-	sudo chcon -Rt svirt_sandbox_file_t ${HOME}/data/ceph/etc
-	sudo chcon -Rt svirt_sandbox_file_t ${HOME}/data/ceph/lib
+    sudo chcon -Rt svirt_sandbox_file_t ${HOME}/data/ceph/etc
+    sudo chcon -Rt svirt_sandbox_file_t ${HOME}/data/ceph/lib
 
 Deploy a monitor
 
-	docker run -d --net=host --name=ceph-mon \
-	-v ${HOME}/data/ceph/etc:/etc/ceph \
-	-v ${HOME}/data/ceph/lib:/var/lib/ceph/ \
-	-e MON_IP=192.168.96.132 \
-	-e CEPH_PUBLIC_NETWORK=192.168.96.132/24 \
-	ceph/daemon mon
+    docker run -d --net=host --name=ceph-mon \
+    -v ${HOME}/data/ceph/etc:/etc/ceph \
+    -v ${HOME}/data/ceph/lib:/var/lib/ceph/ \
+    -e MON_IP=192.168.96.132 \
+    -e CEPH_PUBLIC_NETWORK=192.168.96.132/24 \
+    ceph/daemon mon
 
 查看状态
 
-	docker exec ceph-mon ceph -s
+    docker exec ceph-mon ceph -s
 
 Deploy a Manager daemon
 
-	docker run -d --net=host --name=ceph-mgr \
-	-v ${HOME}/data/ceph/etc:/etc/ceph \
-	-v ${HOME}/data/ceph/lib:/var/lib/ceph/ \
-	ceph/daemon mgr
+    docker run -d --net=host --name=ceph-mgr \
+    -v ${HOME}/data/ceph/etc:/etc/ceph \
+    -v ${HOME}/data/ceph/lib:/var/lib/ceph/ \
+    ceph/daemon mgr
 
 查看状态
 
-	docker exec ceph-mon ceph -s
-
+    docker exec ceph-mon ceph -s
 
 exported keyring for client.bootstrap-osd
 
-	docker exec ceph-mon \
-	ceph auth get client.bootstrap-osd \
-	-o /var/lib/ceph/bootstrap-osd/ceph.keyring
-
+    docker exec ceph-mon \
+    ceph auth get client.bootstrap-osd \
+    -o /var/lib/ceph/bootstrap-osd/ceph.keyring
 
 chmod ceph.client.admin.keyring
 
-	chmod +r ${HOME}/data/ceph/etc/ceph.client.admin.keyring
-
-
+    chmod +r ${HOME}/data/ceph/etc/ceph.client.admin.keyring
 
 Deploy an OSD
 
-	docker run -d --net=host --name=ceph-osd \
-	--pid=host \
-	--privileged=true \
-	-v ${HOME}/data/ceph/etc:/etc/ceph \
-	-v ${HOME}/data/ceph/lib:/var/lib/ceph/ \
-	-v /dev:/dev/ \
-	-e OSD_DEVICE=/dev/sda \
-	ceph/daemon osd_directory
+    docker run -d --net=host --name=ceph-osd \
+    --pid=host \
+    --privileged=true \
+    -v ${HOME}/data/ceph/etc:/etc/ceph \
+    -v ${HOME}/data/ceph/lib:/var/lib/ceph/ \
+    -v /dev:/dev/ \
+    -e OSD_DEVICE=/dev/sda \
+    ceph/daemon osd_directory
 
 查看状态
 
-	docker exec ceph-mon ceph -s
+    docker exec ceph-mon ceph -s
 
 osd_ceph_disk 启动 报错[待处理]
 
-
-	docker run -d --net=host --name=ceph-osd \
-	--pid=host \
-	--privileged=true \
-	-v ${HOME}/data/ceph/etc:/etc/ceph \
-	-v ${HOME}/data/ceph/lib:/var/lib/ceph/ \
-	-v /dev:/dev/ \
-	-e OSD_DEVICE=/dev/sda \
-	ceph/daemon osd_ceph_disk
-	
-	docker: Error response from daemon: OCI runtime create failed: container_linux.go:345: starting container process caused "setup user: no such file or directory": unknown.
-
+    docker run -d --net=host --name=ceph-osd \
+    --pid=host \
+    --privileged=true \
+    -v ${HOME}/data/ceph/etc:/etc/ceph \
+    -v ${HOME}/data/ceph/lib:/var/lib/ceph/ \
+    -v /dev:/dev/ \
+    -e OSD_DEVICE=/dev/sda \
+    ceph/daemon osd_ceph_disk
+    
+    docker: Error response from daemon: OCI runtime create failed: container_linux.go:345: starting container process caused "setup user: no such file or directory": unknown.
 
 Deploy a MDS
 
-	docker run -d --net=host --name=ceph-mds \
-	-v ${HOME}/data/ceph/etc:/etc/ceph \
-	-v ${HOME}/data/ceph/lib:/var/lib/ceph/ \
-	-e CEPHFS_CREATE=1 \
-	ceph/daemon mds
+    docker run -d --net=host --name=ceph-mds \
+    -v ${HOME}/data/ceph/etc:/etc/ceph \
+    -v ${HOME}/data/ceph/lib:/var/lib/ceph/ \
+    -e CEPHFS_CREATE=1 \
+    ceph/daemon mds
 
 查看状态
 
-	docker exec ceph-mon ceph -s
-
+    docker exec ceph-mon ceph -s
 
 ​	
 exported keyring for client.bootstrap-rgw
 
-	docker exec ceph-mon \
-	ceph auth get client.bootstrap-rgw \
-	-o /var/lib/ceph/bootstrap-rgw/ceph.keyring
+    docker exec ceph-mon \
+    ceph auth get client.bootstrap-rgw \
+    -o /var/lib/ceph/bootstrap-rgw/ceph.keyring
 
 修改存储池副本size
 	ceph osd pool set data size 1
 
 Deploy a Rados Gateway 
 
-	docker run -d --net=host --name=ceph-rgw \
-	-v ${HOME}/data/ceph/etc:/etc/ceph \
-	-v ${HOME}/data/ceph/lib:/var/lib/ceph/ \
-	ceph/daemon rgw
-
+    docker run -d --net=host --name=ceph-rgw \
+    -v ${HOME}/data/ceph/etc:/etc/ceph \
+    -v ${HOME}/data/ceph/lib:/var/lib/ceph/ \
+    ceph/daemon rgw
 
 查看状态
 
-	docker exec ceph-mon ceph -s
-
+    docker exec ceph-mon ceph -s
 
 Administration via radosgw-admin ??
 
-	docker run -d --name ceph-rgw \
-	-v ${HOME}/data/ceph/etc:/etc/ceph \
-	-v /ho${HOME}ta/ceph/lib:/var/lib/ceph \
-	-e CEPH_DAEMON=RGW -e RGW_NAME=myrgw -p 9000:9000 \
-	-e RGW_REMOTE_CGI=1 -e RGW_REMOTE_CGI_HOST=192.168.96.132 \
-	-e RGW_REMOTE_CGI_PORT=9000 ceph/daemon
-
+    docker run -d --name ceph-rgw \
+    -v ${HOME}/data/ceph/etc:/etc/ceph \
+    -v /ho${HOME}ta/ceph/lib:/var/lib/ceph \
+    -e CEPH_DAEMON=RGW -e RGW_NAME=myrgw -p 9000:9000 \
+    -e RGW_REMOTE_CGI=1 -e RGW_REMOTE_CGI_HOST=192.168.96.132 \
+    -e RGW_REMOTE_CGI_PORT=9000 ceph/daemon
 
 ​	
 Deploy a REST API [起不来]
 
-	docker run -d --net=host --name ceph-restapi \
-	-e KV_TYPE=etcd \
-	-e KV_IP=192.168.96.132 \
-	ceph/daemon restapi
+    docker run -d --net=host --name ceph-restapi \
+    -e KV_TYPE=etcd \
+    -e KV_IP=192.168.96.132 \
+    ceph/daemon restapi
 
 Deploy a RBD mirror
 
-	docker run -d --net=host --name ceph-rbd_mirror \
-	-e KV_IP=192.168.96.132 \
-	ceph/daemon rbd_mirror
-
+    docker run -d --net=host --name ceph-rbd_mirror \
+    -e KV_IP=192.168.96.132 \
+    ceph/daemon rbd_mirror
 
 api java 
 
 [https://docs.ceph.com/docs/master/radosgw/s3/java/](https://docs.ceph.com/docs/master/radosgw/s3/java/)
-
 
 https://docs.ceph.com/docs/infernalis/man/8/radosgw-admin/
 
@@ -877,102 +842,50 @@ radosgw-admin user create --display-name="johnny rotten" --uid=johnny \
           "secret_key": "tfm9aHMI8X76L3UdgE+ZQaJag1vJQmE6HDb5Lbrz"}], \
   "swift_keys": []} \
 
+### 安装配置xxl-job
 
-### 安装配置xxl-job ###
 参考链接：https://hub.docker.com/r/xuxueli/xxl-job-admin/
 
 Docker Pull Command
 
-	docker pull xuxueli/xxl-job-admin:2.4.1
+    docker pull xuxueli/xxl-job-admin:2.4.1
 
 start a instance
 
-	docker run -e PARAMS="--spring.datasource.url=jdbc:mysql://localhost:3306/xxl_job?Unicode=true&characterEncoding=UTF-8 --spring.datasource.username=xxljob --spring.datasource.password=xxljob" -p 8808:8080 --name xxl-job-admin  -d xuxueli/xxl-job-admin:2.4.1
-
+    docker run -e PARAMS="--spring.datasource.url=jdbc:mysql://localhost:3306/xxl_job?Unicode=true&characterEncoding=UTF-8 --spring.datasource.username=xxljob --spring.datasource.password=xxljob" -p 8808:8080 --name xxl-job-admin  -d xuxueli/xxl-job-admin:2.4.1
 
 访问
 	
 	http://localhost:8808/xxl-job-admin
 
- 
+### 安装配置 logstash
 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-### 安装配置 logstash ###
 版本匹配 https://www.elastic.co/cn/support/matrix#matrix_compatibility 
 参考链接：[https://www.elastic.co/guide/en/logstash/current/docker.html](https://www.elastic.co/guide/en/logstash/current/docker.html)、[https://hub.docker.com/_/logstash?tab=description](https://hub.docker.com/_/logstash?tab=description)、[https://www.elastic.co/guide/en/logstash/current/docker-config.html](https://www.elastic.co/guide/en/logstash/current/docker-config.html)
             https://www.elastic.co/guide/en/logstash/current/docker.html
 Docker Pull Command
 
-	docker pull logstash:7.5.1
-	
-	Mac M1
-	docker pull logstash:7.16.2
+    docker pull logstash:7.5.1
+    
+    Mac M1
+    docker pull logstash:7.16.2
 
 start a instance[not enough space]
 
-	docker run --name logstash --rm -it -v ${HOME}/data/pipeline/:/usr/share/logstash/pipeline/ logstash:7.5.1
+    docker run --name logstash --rm -it -v ${HOME}/data/pipeline/:/usr/share/logstash/pipeline/ logstash:7.5.1
 
-### 安装配置 elk ###
+### 安装配置 elk
 
 参考链接[https://hub.docker.com/r/sebp/elk](https://hub.docker.com/r/sebp/elk)、[https://elk-docker.readthedocs.io/](https://elk-docker.readthedocs.io/)、[https://www.elastic.co/guide/en/elasticsearch/reference/5.0/vm-max-map-count.html#vm-max-map-count](https://www.elastic.co/guide/en/elasticsearch/reference/5.0/vm-max-map-count.html#vm-max-map-count)
 ELK 环境搭建 [https://blog.51cto.com/daisywei/2126523](https://blog.51cto.com/daisywei/2126523)
 [https://segmentfault.com/a/1190000020653301](https://segmentfault.com/a/1190000020653301)
 Docker Pull Command
 
-	docker pull sebp/elk:700
-
+    docker pull sebp/elk:700
 
 setting max_map_count
 
-	sudo  sysctl -w vm.max_map_count=262144
+    sudo  sysctl -w vm.max_map_count=262144
 
 vi ${HOME}/data/logstash/file-beats.conf
 
@@ -996,47 +909,44 @@ output {
 }
 ```
 
-
-
-
 start a instance
 
-	docker run -v ${HOME}/data/logstash/file-beats.conf:/etc/logstash/conf.d/02-beats-input.conf -p 8056:5601 -p 8092:9200 -p 8044:5044 -it --name elk sebp/elk:700
-	
-	Mac: 
-	docker run -v /Users/bage/bage/docker-data/elk/logstash/beats-input.conf:/etc/logstash/conf.d/02-beats-input.conf -p 8056:5601 -p 8092:9200 -p 8044:5044 -it --name elk sebp/elk:700
-	
-	Mac[多目录挂载问题]: 
-	docker run -e MAX_MAP_COUNT="262144" -v /Users/bage/bage/docker-data/elk/es:/var/lib/elasticsearch -v /Users/bage/bage/docker-data/elk/logstash/beats-input.conf:/etc/logstash/conf.d/02-beats-input.conf -p 8056:5601 -p 8092:9200 -p 8044:5044 -it --name elk sebp/elk:700
+    docker run -v ${HOME}/data/logstash/file-beats.conf:/etc/logstash/conf.d/02-beats-input.conf -p 8056:5601 -p 8092:9200 -p 8044:5044 -it --name elk sebp/elk:700
+    
+    Mac: 
+    docker run -v /Users/bage/bage/docker-data/elk/logstash/beats-input.conf:/etc/logstash/conf.d/02-beats-input.conf -p 8056:5601 -p 8092:9200 -p 8044:5044 -it --name elk sebp/elk:700
+    
+    Mac[多目录挂载问题]: 
+    docker run -e MAX_MAP_COUNT="262144" -v /Users/bage/bage/docker-data/elk/es:/var/lib/elasticsearch -v /Users/bage/bage/docker-data/elk/logstash/beats-input.conf:/etc/logstash/conf.d/02-beats-input.conf -p 8056:5601 -p 8092:9200 -p 8044:5044 -it --name elk sebp/elk:700
 
 访问
 	
 ES 
 
-	http://192.168.146.133:8092/
-	http://192.168.146.133:8092/_search?pretty
+    http://192.168.146.133:8092/
+    http://192.168.146.133:8092/_search?pretty
 
 kibana 
 
-	http://192.168.146.133:8056
+    http://192.168.146.133:8056
 
 项目实践链接 [https://github.com/bage2014/study-micro-services/tree/master/study-micro-services-sleuth](https://github.com/bage2014/study-micro-services/tree/master/study-micro-services-sleuth)
 
-### 安装配置 kibana ###
+### 安装配置 kibana
+
 参考链接：[https://hub.docker.com/_/kibana](https://hub.docker.com/_/kibana)
 版本匹配 https://www.elastic.co/cn/support/matrix#matrix_compatibility 
 
 Docker Pull Command
 
-	docker pull kibana:7.5.1
-	
-	Mac
-	docker pull kibana:7.16.2
-
+    docker pull kibana:7.5.1
+    
+    Mac
+    docker pull kibana:7.16.2
 
 start a instance
 
-	docker run --network myapp -it -d -e ELASTICSEARCH_URL=http://elasticsearch:9092/ --name kibana -p 9056:5601 kibana:7.5.1
+    docker run --network myapp -it -d -e ELASTICSEARCH_URL=http://elasticsearch:9092/ --name kibana -p 9056:5601 kibana:7.5.1
 
 自定义配置文件
 
@@ -1044,24 +954,21 @@ start a instance
 
 visit
 
-	http://192.168.146.133:5601/app/kibana
+    http://192.168.146.133:5601/app/kibana
 
 Kibana server is not ready yet 处理
 部署ES；
 docker run -p 8092:9200 -p 8093:9300 -e "discovery.type=single-node" docker.elastic.co/elasticsearch/elasticsearch:6.7.2
 
+### 安装配置 mongo
 
-### 安装配置 mongo ###
 参考链接: https://hub.docker.com/_/mongo
 
 【成功案例】https://www.linode.com/docs/guides/set-up-mongodb-on-docker/
 
-
-
 Docker Pull Command
 
-	docker pull mongo
-
+    docker pull mongo
 
 mkdir
 
@@ -1082,49 +989,48 @@ vi /Users/bage/bage/docker-conf/mongodb/mongodb.conf
 
 content 	
 
-	# mongod.conf
-	
-	# for documentation of all options, see:
-	#   http://docs.mongodb.org/manual/reference/configuration-options/
-	
-	# Where and how to store data.
-	storage:
-	  dbPath: /var/lib/mongodb
-	  journal:
-	    enabled: true
-	#  engine:
-	#  mmapv1:
-	#  wiredTiger:
-	
-	# where to write logging data.
-	systemLog:
-	  destination: file
-	  logAppend: true
-	  path: /var/log/mongodb/mongod.log
-	
-	# network interfaces
-	net:
-	  port: 27017
-	  bindIp: 0.0.0.0
-	
-	# how the process runs
-	processManagement:
-	  timeZoneInfo: /usr/share/zoneinfo
-	
-	#security:
-	
-	#operationProfiling:
-	
-	#replication:
-	
-	#sharding:
-	
-	## Enterprise-Only Options:
-	
-	#auditLog:
-	
-	#snmp:
-
+    # mongod.conf
+    
+    # for documentation of all options, see:
+    #   http://docs.mongodb.org/manual/reference/configuration-options/
+    
+    # Where and how to store data.
+    storage:
+      dbPath: /var/lib/mongodb
+      journal:
+        enabled: true
+    #  engine:
+    #  mmapv1:
+    #  wiredTiger:
+    
+    # where to write logging data.
+    systemLog:
+      destination: file
+      logAppend: true
+      path: /var/log/mongodb/mongod.log
+    
+    # network interfaces
+    net:
+      port: 27017
+      bindIp: 0.0.0.0
+    
+    # how the process runs
+    processManagement:
+      timeZoneInfo: /usr/share/zoneinfo
+    
+    #security:
+    
+    #operationProfiling:
+    
+    #replication:
+    
+    #sharding:
+    
+    ## Enterprise-Only Options:
+    
+    #auditLog:
+    
+    #snmp:
 
 start a instance
 		
@@ -1138,12 +1044,9 @@ start a instance
 	指定配置文件？
 	docker run --network bage-net --name bage-mongo -p 27017:27017 -v /home/bage/data/mongodb:/data/db -d mongo --config "/Users/bage/bage/docker-conf/mongodb/mongodb.conf" --auth
 
-
 ​	
 
-
 ​	
-
 
 visit	
 	
@@ -1151,10 +1054,7 @@ visit
 	
 	docker exec -it bage-mongo mongo admin
 
-
 ​	
-
-
 
 Auth
 
@@ -1168,10 +1068,7 @@ db.auth('admin', 'bage')
 mongo admin -u admin -p bage
 
 mongo 127.0.0.1:27017 -u "admin" -p "bage" --authenticationDatabase "admin"
-
 ```
-
-
 
 create user 
 
@@ -1179,27 +1076,21 @@ create user
 db.createUser({ user:'bage',pwd:'bage',roles:[ { role:'userAdminAnyDatabase', db: 'admin'}]});
 ```
 
-   	
-
-	db.auth('admin', 'bage.mongodb')
-	
-	db.createUser({ user:'bage',pwd:'lulu1234',roles:[ { role:'userAdminAnyDatabase', db: 'admin'}]});
-	
-	db.createUser({ user: 'test', pwd: 'bagetest', roles: [{ role: "readWrite", db: "bagedb" }] });
-	
-	Mac: 
-	db.createUser({ user:'bage',pwd:'bage',roles:[ { role:'userAdminAnyDatabase', db: 'admin'}]});
-	db.auth('bage', 'bage')
-
+    db.auth('admin', 'bage.mongodb')
+    
+    db.createUser({ user:'bage',pwd:'lulu1234',roles:[ { role:'userAdminAnyDatabase', db: 'admin'}]});
+    
+    db.createUser({ user: 'test', pwd: 'bagetest', roles: [{ role: "readWrite", db: "bagedb" }] });
+    
+    Mac: 
+    db.createUser({ user:'bage',pwd:'bage',roles:[ { role:'userAdminAnyDatabase', db: 'admin'}]});
+    db.auth('bage', 'bage')
 
 ​	
 ​	db.createUser({ user:'bage',pwd:'bagedb',roles:[ { role:'userAdminAnyDatabase', db: 'bagedb'}]});
 ​	db.auth('bage', 'bagedb')
 
-
 ​	
-
-
 
 **CRUD**
 
@@ -1208,18 +1099,12 @@ https://www.mongodb.com/docs/manual/crud/
 create user 
 
 ```
-
 db.inventory.insertOne(
    { item: "canvas", qty: 100, tags: ["cotton"], size: { h: 28, w: 35.5, uom: "cm" } }
 );
 
 db.inventory.find( { item: "canvas" } );
-
 ```
-
-   
-
-
 
 #### 社区版本
 
@@ -1231,15 +1116,9 @@ download
 
 ```
 docker pull mongodb/mongodb-community-server
-
 ```
 
-
-
-
-
-
-### 安装配置 prometheus ###
+### 安装配置 prometheus
 
 参考链接：https://hub.docker.com/r/prom/prometheus
 
@@ -1249,56 +1128,49 @@ https://prometheus.io/download/
 
 Docker Pull Command
 
-	docker pull prom/prometheus
+    docker pull prom/prometheus
 
 start a instance
 
-	docker run --name prometheus -p 9090:9090 prom/prometheus
-	
-	docker run -d --name bage-prometheus -p 9090:9090 prom/prometheus
+    docker run --name prometheus -p 9090:9090 prom/prometheus
+    
+    docker run -d --name bage-prometheus -p 9090:9090 prom/prometheus
 
 start a instance
 
-	docker run --name prometheus -p 9090:9090 -v /home/bage/data/prometheus/prometheus.yml:/etc/prometheus/prometheus.yml prom/prometheus
-	
-	Mac 
-	docker run -d --name bage-prometheus  --add-host=host.docker.internal:host-gateway  -p 9090:9090 -v /Users/bage/bage/docker-data/prometheus:/prometheus/data -v /Users/bage/bage/docker-conf/prometheus/prometheus.yml:/etc/prometheus/prometheus.yml prom/prometheus
-
+    docker run --name prometheus -p 9090:9090 -v /home/bage/data/prometheus/prometheus.yml:/etc/prometheus/prometheus.yml prom/prometheus
+    
+    Mac 
+    docker run -d --name bage-prometheus  --add-host=host.docker.internal:host-gateway  -p 9090:9090 -v /Users/bage/bage/docker-data/prometheus:/prometheus/data -v /Users/bage/bage/docker-conf/prometheus/prometheus.yml:/etc/prometheus/prometheus.yml prom/prometheus
 
 ​	
 
-
 visit
 
-	http://192.168.146.139:9090/metrics
+    http://192.168.146.139:9090/metrics
 
-
-
-### 安装配置 grafana ###
+### 安装配置 grafana
 
 参考链接：https://hub.docker.com/r/grafana/grafana
 
 Docker Pull Command
 
-	docker pull grafana/grafana
-	
-	docker pull grafana/grafana
+    docker pull grafana/grafana
+    
+    docker pull grafana/grafana
 
 start a instance
 
-	docker run -d --name=grafana -p 3000:3000 grafana/grafana
-	
-	Mac
-	docker run -d --name=bage-grafana  --add-host=host.docker.internal:host-gateway -p 3000:3000 -v /Users/bage/bage/docker-data/grafana:/var/lib/grafana grafana/grafana
-
+    docker run -d --name=grafana -p 3000:3000 grafana/grafana
+    
+    Mac
+    docker run -d --name=bage-grafana  --add-host=host.docker.internal:host-gateway -p 3000:3000 -v /Users/bage/bage/docker-data/grafana:/var/lib/grafana grafana/grafana
 
 visit
 
-	http://localhost:3000/
+    http://localhost:3000/
 
 Try it out, default admin user is admin/admin.
-
-
 
 #### 增加插件redis 看板
 
@@ -1306,30 +1178,26 @@ Try it out, default admin user is admin/admin.
 http://localhost:3000/admin/plugins/redis-datasource?page=overview
 ```
 
-
-
-### 安装配置 gluster[待验证] ###
+### 安装配置 gluster[待验证]
 
 参考链接：https://github.com/gluster/gluster-containers
 
 Docker Pull Command
 
-	docker pull gluster/gluster-centos
-
+    docker pull gluster/gluster-centos
 
 prepare 
 
-	mkdir -p /home/bage/gluster/etc/glusterfs 
-	mkdir -p /home/bage/gluster/lib/glusterd 
-	mkdir -p /home/bage/gluster/log/glusterfs
-	mkdir -p /home/bage/gluster/fs/cgroup
-	mkdir -p /home/bage/gluster/lib/glusterd
-	mkdir -p /home/bage/gluster/dev
+    mkdir -p /home/bage/gluster/etc/glusterfs 
+    mkdir -p /home/bage/gluster/lib/glusterd 
+    mkdir -p /home/bage/gluster/log/glusterfs
+    mkdir -p /home/bage/gluster/fs/cgroup
+    mkdir -p /home/bage/gluster/lib/glusterd
+    mkdir -p /home/bage/gluster/dev
 
 start a instance
 
-	docker run -v /home/bage/gluster/etc/glusterfs:/etc/glusterfs:z -v /home/bage/gluster/lib/glusterd:/var/lib/glusterd:z -v /home/bage/gluster/log/glusterfs:/var/log/glusterfs:z -v /home/bage/gluster/fs/cgroup:/sys/fs/cgroup:ro -d --privileged=true --net=host -v /home/bage/gluster/dev/:/dev gluster/gluster-centos
-
+    docker run -v /home/bage/gluster/etc/glusterfs:/etc/glusterfs:z -v /home/bage/gluster/lib/glusterd:/var/lib/glusterd:z -v /home/bage/gluster/log/glusterfs:/var/log/glusterfs:z -v /home/bage/gluster/fs/cgroup:/sys/fs/cgroup:ro -d --privileged=true --net=host -v /home/bage/gluster/dev/:/dev gluster/gluster-centos
 
 Docker Pull Command
 
@@ -1339,13 +1207,11 @@ docker pull gluster/gluster-s3
 
 prepare 
 
-	mkdir -p /home/bage/gluster/mnt/gluster-object
+    mkdir -p /home/bage/gluster/mnt/gluster-object
 
 start a instance
 
-	$ docker run -d --privileged  -v /home/bage/gluster/fs/cgroup:/sys/fs/cgroup/:ro -p 8080:8080 -v /home/bage/gluster/mnt/gluster-object:/mnt/gluster-object -e S3_ACCOUNT="tv1" -e S3_USER="admin" -e S3_PASSWORD="redhat" gluster/gluster-s3
-
-
+    $ docker run -d --privileged  -v /home/bage/gluster/fs/cgroup:/sys/fs/cgroup/:ro -p 8080:8080 -v /home/bage/gluster/mnt/gluster-object:/mnt/gluster-object -e S3_ACCOUNT="tv1" -e S3_USER="admin" -e S3_PASSWORD="redhat" gluster/gluster-s3
 
 ### 安装配置 Nacos
 
@@ -1368,10 +1234,6 @@ Docker Pull Command
 ```
 http:localhost:8849 
 ```
-
-
-
-
 
 ### docker 安装ELK 【Mac】
 
@@ -1399,15 +1261,12 @@ Docker Desktop 应用图标 -> Perferences，在左侧导航菜单选择 Docker 
 docker info
 ```
 
-
-
 ### 安装ES【Mac】
 
 Docker Pull Command
 
 ```
 docker pull elasticsearch:7.16.2
-
 ```
 
 创建基础目录 
@@ -1426,8 +1285,6 @@ config	data	nodes	plugins
 
 ```
 vi /Users/bage/bage/docker-data/es/config/elasticearch.yml
-
-
 ```
 
 启动 
@@ -1439,7 +1296,6 @@ docker run --network myapp --name bage-es -p 9092:9200 -p 8093:9300 \
 -v /Users/bage/bage/docker-data/es/data:/usr/share/elasticsearch/data \
 -v /Users/bage/bage/docker-data/es/plugins:/usr/share/elasticsearch/plugins \
 -d elasticsearch:7.16.2
-
 ```
 
  访问
@@ -1462,8 +1318,6 @@ https://skywalking.apache.org/docs/main/next/en/setup/backend/backend-docker/
 
 https://hub.docker.com/r/apache/skywalking-swck
 
-
-
 Docker Pull Command
 
 ```
@@ -1474,11 +1328,7 @@ docker pull apache/skywalking-ui
 docker pull apache/skywalking-swck
 ```
 
-
-
 Network？
-
-
 
 Start an instance 
 
@@ -1488,10 +1338,7 @@ $ docker run --name bage-skywalking-oap-server --restart always -d apache/skywal
 
 
 $ docker run --name oap-ui --restart always -d -e SW_OAP_ADDRESS=http://oap:12800 apache/skywalking-ui
-
 ```
-
-
 
 ### 安装kibana【Mac】
 
@@ -1499,7 +1346,6 @@ Docker Pull Command
 
 ```
 docker pull kibana:7.16.2
-
 ```
 
 创建基础目录 
@@ -1522,7 +1368,6 @@ config
 server.port: 8056
 server.host: "0.0.0.0"
 elasticsearch.url: "http://bage-es:9092"
-
 ```
 
 start a instance
@@ -1530,7 +1375,6 @@ start a instance
 ```
 docker run --network myapp -d --link bage-es:elasticsearch -p 9056:5601 --name bage-kibana \
 -d kibana:7.16.2
-
 ```
 
 visit
@@ -1547,11 +1391,7 @@ http://127.0.0.1:9056/app/kibana#/dev_tools/console
 
 可以直接搜索 index 找到 Create index pattern
 
-
-
 选择对应的索引
-
-
 
 Discover 里面创建 看板
 
@@ -1577,7 +1417,6 @@ bage % pwd
 
 bage % ls
 pipeline	config
-
 ```
 
 编辑文件
@@ -1590,10 +1429,7 @@ http.host: "0.0.0.0"
 monitoring.elasticsearch.hosts: ["http://bage-es:9092"]
 # path.config: /usr/share/logstash/config/conf.d/*.conf
 # path.logs: /usr/share/logstash/logs
-
 ```
-
-
 
 ```
 vi /Users/bage/bage/docker-data/logstash/pipeline/logstash.conf
@@ -1618,7 +1454,6 @@ output {
     #password => "changeme"
   }
 }
-
 ```
 
 start a instance
@@ -1635,8 +1470,6 @@ docker run --network myapp --name=bage-logstash \
 docker run --name bage-logstash --network myapp -p 8056:5601 --link bage-es:elasticsearch -d logstash:7.16.2
   
 ```
-
-
 
 ### 安装 OceanBase【Mac】
 
@@ -1666,14 +1499,7 @@ Connect 【todo】
 
 ```
 docker exec -it bage-oceanbase-ce ob-mysql sys # Connect to sys tenant
-
 ```
-
-
-
-
-
-
 
 ### 安装 Postgres
 
@@ -1701,8 +1527,6 @@ $ docker run -d \
 	postgres
 ```
 
-
-
 ### 安装 Jenkins【Mac,toCheck】
 
 参考链接 
@@ -1723,7 +1547,6 @@ Run
 docker run --name=bage-jenkins -p 8080:8080 jenkinsci/blueocean
 
 docker run --name=bage-jenkins -u root -p 8080:8080 -p 50000:50000 -v /var/run/docker.sock:/var/run/docker.sock jenkinsci/blueocean 
-
 ```
 
 To start an Jenkins instance, run this command:
@@ -1738,12 +1561,7 @@ docker run \
   -v jenkins-data:/var/jenkins_home \ 
   -v /var/run/docker.sock:/var/run/docker.sock \ 
   jenkinsci/blueocean 
-
-
-
 ```
-
-
 
 ### 安装 Redis-Stat 【Mac用不了】
 
@@ -1763,8 +1581,6 @@ Run
 docker run --name bage-redis-stat --link bage-redis:redis -p 8080:63790 -d insready/redis-stat --server redis
 ```
 
-
-
 ### 安装配置 Sentinel Dashboard
 
 how to download
@@ -1783,12 +1599,9 @@ how to visit
 
 ```
 http://localhost:8858/
-
 ```
 
 account and password: [sentinel/sentinel]
-
-
 
 ### 安装 mysqld_exporter
 
@@ -1802,13 +1615,11 @@ Docker Pull Command
 
 ```
 docker pull prom/mysqld-exporter
-
 ```
 
 Run 
 
 ```console
-
 docker run --name bage-mysqld-exporter --add-host=host.docker.internal:host-gateway  -d -p 9104:9104 -e DATA_SOURCE_NAME="bage:bage@(host.docker.internal:3306)/mydbpro" prom/mysqld-exporter
                    
 ```
@@ -1817,14 +1628,9 @@ docker run --name bage-mysqld-exporter --add-host=host.docker.internal:host-gate
 
 ```
 http://localhost:9104/metrics
-
 ```
 
-
-
 - **推荐图标ID：https://grafana.com/dashboards/7362**
-
-
 
 ### 安装 CK\clickhouse
 
@@ -1850,8 +1656,6 @@ Visit
 
 ```
 
-
-
 ### 安装 Vault
 
 参考链接 
@@ -1864,12 +1668,9 @@ https://developer.hashicorp.com/vault/docs/configuration
 
 https://developer.hashicorp.com/vault/tutorials/getting-started/getting-started-first-secret
 
-
-
 Docker Pull Command
 
 ```
-
 https://hub.docker.com/r/hashicorp/vault
 ```
 
@@ -1881,7 +1682,6 @@ docker run -p 8200:8200 -e 'VAULT_DEV_ROOT_TOKEN_ID=dev-only-token' --name=bage-
 docker run --cap-add=IPC_LOCK -e 'VAULT_DEV_ROOT_TOKEN_ID=mybageroot' -e 'VAULT_DEV_LISTEN_ADDRESS=0.0.0.0:8080' --name=bage-vault hashicorp/vault
 
 docker run --cap-add=IPC_LOCK -e 'VAULT_DEV_ROOT_TOKEN_ID=mybageroot' -e 'VAULT_DEV_LISTEN_ADDRESS=0.0.0.0:8080' --name=bage-vault -p 8200:8200 hashicorp/vault
-
 ```
 
 Config
@@ -1899,8 +1699,6 @@ vault kv put secret/github github.oauth2.key=foobar
 vault kv put -mount=secret hello foo=world excited=yes
 vault kv get -mount=secret hello
 ```
-
-
 
 ### 安装 Neo4j
 
@@ -1933,8 +1731,6 @@ http://localhost:7474/browser/
 
 By default, this requires you to login with `neo4j/neo4j` and change the password.
 
-
-
 ### 安装 TiDB
 
 参考链接 
@@ -1954,11 +1750,9 @@ docker pull pingcap/tidb
 Run 
 
 ```
-
 docker run --name tidb-server -d -v ${HOME}/bage/docker-data/tidb:/tmp/tidb -p 4000:4000 -p 10080:10080 pingcap/tidb
 
 docker run --name bage-tidb-server -d -v ${HOME}/bage/docker-data/tidb:/tmp/tidb -p 4000:4000 -p 10080:10080 pingcap/tidb:latest
-
 ```
 
 Visit
@@ -1967,8 +1761,6 @@ Visit
 # curl localhost:10080/status
 
 # mysql -h 127.0.0.1 -P 4000 -u root -D test
-
-
 ```
 
 ### 安装 Minio
@@ -2018,10 +1810,6 @@ http://127.0.0.1:9000
 http://127.0.0.1:9001 
 ```
 
-
-
-
-
 ### 安装 Zookeeper
 
 参考链接 
@@ -2034,25 +1822,19 @@ Docker Pull Command
 
 ```
 docker pull zookeeper
-
 ```
 
 Run 
 
 ```
 mkdir -p ~/bage/docker-data/zookeeper
-
-
 ```
 
 Visit
 
 ```
 // API: 
-
 ```
-
-
 
 ### 安装 Pulsar
 
@@ -2097,18 +1879,12 @@ docker run -it \
   apachepulsar/pulsar-manager
 ```
 
-
-
 Visit
 
 ```
 // Manager
 http://localhost:7750/
-
-
 ```
-
-
 
 ### 安装 Excalidraw
 
@@ -2130,14 +1906,12 @@ Run
 
 ```
 docker run --rm -dit --name bage-excalidraw -p 5000:80 excalidraw/excalidraw
-
 ```
 
 Visit
 
 ```
 http://localhost:5000/
-
 ```
 
 ### 安装 Loki
@@ -2160,7 +1934,6 @@ Run
 docker run --network bage-net -d --name=bage-loki -p 3100:3100 grafana/loki
 
 docker run --network bage-net --name=bage-loki -p 3100:3100 grafana/loki
-
 ```
 
 Visit
@@ -2170,8 +1943,6 @@ http://localhost:3100/ready
 
 http://localhost:3100/metrics
 ```
-
-
 
 ### 安装 KKFileViewer
 
@@ -2194,7 +1965,6 @@ Run
 
 ```
 docker run -it -p 8012:8012 keking/kkfileview:4.1.0
-
 ```
 
 Visit
@@ -2202,8 +1972,6 @@ Visit
 ```
 http://127.0.0.1:8012
 ```
-
-
 
 ### 安装 n8n
 
@@ -2217,14 +1985,12 @@ Docker Pull Command
 
 ```
 docker run -it --rm --name n8n -p 5678:5678 docker.n8n.io/n8n-io/n8n
-
 ```
 
 Run 
 
 ```
 docker run -it --rm --name n8n -p 5678:5678 docker.n8n.io/n8n-io/n8n
-
 ```
 
 Visit
@@ -2232,8 +1998,6 @@ Visit
 ```
  http://localhost:5678
 ```
-
-
 
 ### 安装 OpenHands
 
@@ -2280,8 +2044,6 @@ config
 // 待验证
 ```
 
-
-
 ### 安装 Canal【TODO】
 
 参考链接 
@@ -2292,12 +2054,9 @@ https://github.com/alibaba/canal/wiki/Docker-QuickStart
 
 联MySQL  https://developer.aliyun.com/article/1048093
 
-
-
 Docker Pull Command
 
 ```
-
 docker pull canal/canal-server
 ```
 
@@ -2326,13 +2085,11 @@ docker run --network bage-net --name bage-canal \
 -v ${HOME}/bage/docker-conf/canal/instance.properties:/home/admin/canal-server/conf/example/instance.properties \
 --link bage-mysq:bage-mysq \
 -id canal/canal-server
-
 ```
 
 MySQL
 
 ```
-
 docker run --network bage-net --name bage-mysql-for-canal -v ${HOME}/bage/docker-data/mysql:/var/lib/mysql -e MYSQL_ROOT_PASSWORD=bage -p 3306:3306 -d mysql/mysql-server mysqld \
   --datadir=/var/lib/mysql \
   --user=mysql \
@@ -2347,8 +2104,6 @@ config
 ```
 
 ```
-
-
 
 ### 安装 MetaGPT
 
@@ -2371,7 +2126,6 @@ mkdir -p ${HOME}/bage/docker-conf/metagpt/{config,workspace}
 
 mkdir ${HOME}/bage/docker-conf/metagpt/config
 mkdir ${HOME}/bage/docker-conf/metagpt/workspace
-
 ```
 
 Run 
@@ -2395,10 +2149,7 @@ Visit
 $ docker exec -it bage-metagpt /bin/bash
 
 $ metagpt "Write a cli snake game"
-
 ```
-
-
 
 ### 安装 Dify
 
@@ -2412,10 +2163,7 @@ cd ~/bage/github
 
 // 下载 
 git clone https://github.com/langgenius/dify.git --branch 0.15.3
-
 ```
-
-
 
 Build
 
@@ -2433,11 +2181,7 @@ docker compose up -d
 
 关闭
 docker compose down
-
-
 ```
-
-
 
 Start
 
@@ -2459,15 +2203,11 @@ http://localhost/install
 http://localhost
 ```
 
-
-
 Config with Deepseek
 
 ```
 https://docs.dify.ai/en/learn-more/use-cases/integrate-deepseek-to-build-an-ai-app
 ```
-
-
 
 ### 安装 Mermaid
 
@@ -2481,8 +2221,6 @@ Download
 
 ```
 
-
-
 Start
 
 ```
@@ -2493,10 +2231,6 @@ docker compose up -d
 http://localhost
 ```
 
-
-
-
-
 Visit
 
 ```
@@ -2506,8 +2240,6 @@ docker compose up -d
 // 访问
 http://localhost
 ```
-
-
 
 ### 安装 AppWrite
 
@@ -2533,11 +2265,7 @@ cd ${HOME}/bage/docker-conf/appwrite
 
 
 docker compose up -d --remove-orphans --renew-anon-volumes
-
-
 ```
-
-
 
 Visit
 
@@ -2575,11 +2303,7 @@ docker run -d -p 3001:3001 \
 -v ${STORAGE_LOCATION}/.env:/app/server/.env \
 -e STORAGE_DIR="/app/server/storage" \
 mintplexlabs/anythingllm
-
-
 ```
-
-
 
 Visit
 
@@ -2587,19 +2311,67 @@ Visit
 http://localhost:3001
 ```
 
+### 安装 Gitlab
+
+参考链接  
 
 
-### 网络连接 network ###
+
+Download
+
+```
+
+```
+
+Start
+
+```
+
+```
+
+Visit
+
+```
+
+```
+
+
+
+### 安装 XXX
+
+参考链接  
+
+Download
+
+```
+
+```
+
+Start
+
+```
+
+```
+
+Visit
+
+```
+
+```
+
+### 
+
+### 网络连接 network
 
 参考链接 [https://docs.docker.com/network/bridge/](https://docs.docker.com/network/bridge/)、[https://stackoverflow.com/questions/54901581/connect-to-mysql-server-running-in-docker-container-from-another-container](https://stackoverflow.com/questions/54901581/connect-to-mysql-server-running-in-docker-container-from-another-container)
 
 自定义 bright 网络，名字为 my-net
 
-	docker network create my-net
-	
-	docker network create bage-net
-	
-	docker network connect bage-net container-xxx
+    docker network create my-net
+    
+    docker network create bage-net
+    
+    docker network connect bage-net container-xxx
 
 在运行时候，添加参数，可以通过 myapp-xxx 别名访问
 
@@ -2610,7 +2382,7 @@ http://localhost:3001
       nginx:latest
 
 To connect a running container to an existing user-defined bridge,
-      
+
     docker network connect bage-net my-nginx
     
     docker network connect bage-net bage-mysql
@@ -2631,11 +2403,7 @@ https://docs.docker.com/desktop/networking/
 
 ```
 host.docker.internal
-
-
 ```
-
-
 
 ### 批量保存
 
@@ -2648,25 +2416,21 @@ IDS=$(docker images | awk '{if ($1 ~ /^(debian|centos)/) print $3}')
 docker save $IDS -o ~/bage/images/all.tar
 
 docker load -i /path/to/save/mydockersimages.tar
-
 ```
 
-
-
-### 常见错误 ###
+### 常见错误
 
 1、启动centos镜像报错
 
     $ docker run centos
     WARNING: IPv4 forwarding is disabled. Networking will not work.
+
 Redis启动后无法进行访问
 
 [https://blog.csdn.net/weixin_39800144/article/details/79235460](https://blog.csdn.net/weixin_39800144/article/details/79235460 "参考链接1")
 [https://blog.csdn.net/flymoringbird/article/details/80717700](https://blog.csdn.net/flymoringbird/article/details/80717700 "参考链接2")
 
-
 访问 io超时问题处理！！
-
 
 git remote set-url origin git@github.com:bage2014/simple-java-maven-app.git
 
@@ -2679,4 +2443,3 @@ docker: Error response from daemon: Get "https://registry-1.docker.io/v2/": net/
 
 See 'docker run --help'.
 ```
-

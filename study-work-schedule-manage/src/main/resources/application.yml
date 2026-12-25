@@ -1,0 +1,46 @@
+server:
+  port: 8080
+
+spring:
+  application:
+    name: study-work-schedule-manage
+  datasource:
+    # 演示默认内存库；内网长期运行改成 jdbc:h2:file:./data/wsm;AUTO_SERVER=TRUE 即可持久化
+    url: jdbc:h2:mem:wsm;DB_CLOSE_DELAY=-1;DB_CLOSE_ON_EXIT=FALSE
+    driver-class-name: org.h2.Driver
+    username: sa
+    password:
+  jpa:
+    hibernate:
+      ddl-auto: update
+    open-in-view: false
+  h2:
+    console:
+      enabled: true
+      path: /h2-console
+  servlet:
+    multipart:
+      max-file-size: 10MB
+      max-request-size: 10MB
+
+# 薄层业务配置（可按环境覆盖，后续可直接迁到 Nacos）
+app:
+  weekly-capacity-hours: 40
+  cors-allowed-origins: "*"
+  default-workload-weeks: 4
+  import-settings:
+    sheet-name: 项目台账
+    max-rows: 5000
+
+# OpenProject 底座配置（只对接真实 /api/v3）：base-url 为底座根地址，api-token 在「My account → Access tokens」生成
+op:
+  base-url: http://localhost:8081
+  api-token: "opapi-7cbaa80989a17d2ed8aa5a8a2508ff53ce30f6a30938398366d2032e36610d2c"
+  page-size: 200
+  sync-on-start: true
+  connect-timeout-seconds: 10
+  read-timeout-seconds: 60
+
+logging:
+  level:
+    com.study.wsm: INFO
