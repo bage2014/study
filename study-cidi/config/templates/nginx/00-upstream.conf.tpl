@@ -1,5 +1,5 @@
 # 由发布平台生成：两个槽的上游，靠 Docker 内置 DNS 解析
-resolver 127.0.0.11 valid=10s ipv6=off;
+resolver 127.0.0.11 valid=2s ipv6=off;
 
 upstream app_blue {
     zone app_blue 64k;

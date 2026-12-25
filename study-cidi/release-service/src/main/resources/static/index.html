@@ -173,7 +173,7 @@
             <label>对外端口<input id="pj-port" type="number" min="1" max="65535" value="8080"></label>
             <label>环境名<input id="pj-env" value="prod"></label>
             <label>Dockerfile<input id="pj-dockerfile" value="Dockerfile"></label>
-            <label>冒烟路径<input id="pj-smoke" value="/api/version"></label>
+            <label>冒烟路径<input id="pj-smoke" placeholder="如：/hello，必须返回 200"></label>
             <label class="checkbox"><input id="pj-push" type="checkbox"> 打包后推送镜像到仓库</label>
         </div>
         <div class="row end">
@@ -185,6 +185,6 @@
 
 <div id="toast" class="toast" hidden></div>
 
-<script src="/app.js?v=3"></script>
+<script src="/app.js?v=4"></script>
 </body>
 </html>

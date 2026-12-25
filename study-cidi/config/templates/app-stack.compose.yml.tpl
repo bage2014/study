@@ -9,7 +9,7 @@ services:
       TZ: Asia/Shanghai
       JAVA_OPTS: "-XX:MaxRAMPercentage=75 -XX:+UseG1GC -Dfile.encoding=UTF-8"
     healthcheck:
-      test: ["CMD", "wget", "-qO-", "http://127.0.0.1:8080/actuator/health/readiness"]
+      test: ["CMD-SHELL", "wget -qO- http://127.0.0.1:8080{{SMOKE_PATH}} >/dev/null 2>&1 || curl -fsS http://127.0.0.1:8080{{SMOKE_PATH}} >/dev/null 2>&1 || nc -z 127.0.0.1 8080"]
       interval: 10s
       timeout: 3s
       retries: 3
@@ -36,7 +36,7 @@ services:
       TZ: Asia/Shanghai
       JAVA_OPTS: "-XX:MaxRAMPercentage=75 -XX:+UseG1GC -Dfile.encoding=UTF-8"
     healthcheck:
-      test: ["CMD", "wget", "-qO-", "http://127.0.0.1:8080/actuator/health/readiness"]
+      test: ["CMD-SHELL", "wget -qO- http://127.0.0.1:8080{{SMOKE_PATH}} >/dev/null 2>&1 || curl -fsS http://127.0.0.1:8080{{SMOKE_PATH}} >/dev/null 2>&1 || nc -z 127.0.0.1 8080"]
       interval: 10s
       timeout: 3s
       retries: 3

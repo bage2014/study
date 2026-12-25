@@ -76,6 +76,7 @@ public class DeployService {
             setTag(env, target, tag);
             env.setUpdatedAt(Instant.now());
             envRepository.save(env);
+            renderStatic(project);
             renderCompose(project, env);
 
             log.section("启动 " + target + " 槽，镜像 " + image);
@@ -104,7 +105,7 @@ public class DeployService {
                 reloadNginx(project, log);
                 log.line("流量已切到 " + target + " 槽（" + tag + "）");
                 try {
-                    smoke(project, log);
+                    smokeWithRetry(project, log);
                 } catch (RuntimeException e) {
                     env.setActiveSlot(active);
                     env.setCanaryPct(0);
@@ -234,6 +235,31 @@ public class DeployService {
     }
 
     /**
+     * 槽位容器重建后 Docker DNS 可能短暂保留旧 IP，给 Nginx 留出重新解析的时间再判定失败。
+     */
+    private void smokeWithRetry(ReleaseProject project, TaskLog log) {
+        RuntimeException last = null;
+        for (int attempt = 1; attempt <= 8; attempt++) {
+            try {
+                smoke(project, log);
+                return;
+            } catch (RuntimeException e) {
+                last = e;
+                if (attempt < 8) {
+                    log.line("冒烟暂未通过（" + attempt + "/8），等待 Nginx 上游刷新：" + e.getMessage());
+                    try {
+                        Thread.sleep(2000L);
+                    } catch (InterruptedException ie) {
+                        Thread.currentThread().interrupt();
+                        throw new IllegalStateException("冒烟等待被中断", ie);
+                    }
+                }
+            }
+        }
+        throw last == null ? new IllegalStateException("冒烟失败") : last;
+    }
+
+    /**
      * 删除项目时尽力清理运行栈，失败不影响数据库清理。
      */
     public void destroy(ReleaseProject project) {
@@ -316,6 +342,7 @@ public class DeployService {
                     "TAG_GREEN", nullToEmpty(env.getTagGreen()),
                     "ENV", project.getEnvName(),
                     "EDGE_PORT", String.valueOf(project.getEdgePort()),
+                    "SMOKE_PATH", smokePath(project),
                     "HOST_STACK_DIR", hostStackDir(project)));
             Files.writeString(composeFile(project), content, StandardCharsets.UTF_8);
         } catch (IOException e) {
@@ -407,6 +434,17 @@ public class DeployService {
                 "-f", composeFile(project).toString()));
         command.addAll(Arrays.asList(args));
         return command;
+    }
+
+    /**
+     * 容器健康检查与发布后冒烟共用该路径；为空时只检查根路径。
+     */
+    private String smokePath(ReleaseProject project) {
+        String path = project.getSmokePath();
+        if (path == null || path.isBlank()) {
+            return "/";
+        }
+        return path.startsWith("/") ? path : "/" + path;
     }
 
     /**
