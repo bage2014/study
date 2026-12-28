@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>登录 · 服务管理台</title>
+    <style>
+        :root {
+            --bg: #f5f6f8;
+            --panel: #ffffff;
+            --line: #e4e7ec;
+            --line-strong: #d0d5dd;
+            --text: #1f2937;
+            --muted: #6b7280;
+            --accent: #2563eb;
+            --bad: #b91c1c;
+            --ok: #15803d;
+        }
+
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            min-height: 100vh;
+            display: grid;
+            place-items: center;
+            background: var(--bg);
+            color: var(--text);
+            font-family: "Segoe UI", "Microsoft YaHei", system-ui, -apple-system, sans-serif;
+            font-size: 14px;
+        }
+
+        .card {
+            width: 350px;
+            padding: 30px 28px 26px;
+            background: var(--panel);
+            border: 1px solid var(--line);
+            border-radius: 10px;
+            box-shadow: 0 6px 24px rgba(16, 24, 40, .06);
+        }
+
+        .logo {
+            width: 34px;
+            height: 34px;
+            display: grid;
+            place-items: center;
+            border-radius: 8px;
+            border: 1px solid var(--line-strong);
+            color: var(--accent);
+            font-size: 16px;
+            font-weight: 600;
+            margin-bottom: 14px;
+        }
+
+        h1 {
+            margin: 0;
+            font-size: 17px;
+            font-weight: 600;
+        }
+
+        .sub {
+            margin: 6px 0 22px;
+            font-size: 12.5px;
+            color: var(--muted);
+        }
+
+        label {
+            display: block;
+            font-size: 12px;
+            color: var(--muted);
+            margin-bottom: 6px;
+        }
+
+        input {
+            width: 100%;
+            padding: 9px 11px;
+            margin-bottom: 15px;
+            border-radius: 6px;
+            border: 1px solid var(--line-strong);
+            background: #fff;
+            color: var(--text);
+            font-size: 14px;
+            outline: none;
+        }
+
+        input:focus {
+            border-color: var(--accent);
+        }
+
+        button {
+            width: 100%;
+            padding: 10px;
+            margin-top: 4px;
+            border: 1px solid var(--accent);
+            border-radius: 6px;
+            background: var(--accent);
+            color: #fff;
+            font-size: 14px;
+            cursor: pointer;
+        }
+
+        button:hover {
+            background: #1d4ed8;
+        }
+
+        .msg {
+            display: none;
+            margin-top: 16px;
+            padding: 9px 12px;
+            border-radius: 6px;
+            font-size: 12.5px;
+        }
+
+        .msg.error {
+            display: block;
+            background: #fef2f2;
+            border: 1px solid #fecaca;
+            color: var(--bad);
+        }
+
+        .msg.ok {
+            display: block;
+            background: #f0fdf4;
+            border: 1px solid #bbf7d0;
+            color: var(--ok);
+        }
+    </style>
+</head>
+<body>
+<div class="card">
+    <div class="logo">服</div>
+    <h1>服务管理台</h1>
+    <p class="sub">请使用运维账号登录后执行服务启停操作</p>
+    <form method="post" action="/login">
+        <label for="username">账号</label>
+        <input id="username" name="username" autocomplete="username" autofocus required>
+        <label for="password">密码</label>
+        <input id="password" name="password" type="password" autocomplete="current-password" required>
+        <button type="submit">登 录</button>
+    </form>
+    <div class="msg" id="msg"></div>
+</div>
+<script>
+    (function () {
+        var params = new URLSearchParams(window.location.search);
+        var box = document.getElementById('msg');
+        if (params.has('error')) {
+            box.className = 'msg error';
+            box.textContent = '账号或密码不正确，请重新输入。';
+        } else if (params.has('logout')) {
+            box.className = 'msg ok';
+            box.textContent = '已安全退出登录。';
+        }
+    })();
+</script>
+</body>
+</html>

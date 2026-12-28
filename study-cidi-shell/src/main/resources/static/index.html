@@ -1,0 +1,959 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>服务管理台</title>
+    <style>
+        :root {
+            --bg: #f5f6f8;
+            --panel: #ffffff;
+            --line: #e4e7ec;
+            --line-strong: #d0d5dd;
+            --text: #1f2937;
+            --muted: #6b7280;
+            --accent: #2563eb;
+            --accent-soft: #eff6ff;
+            --ok: #15803d;
+            --ok-soft: #f0fdf4;
+            --bad: #b91c1c;
+            --bad-soft: #fef2f2;
+            --warn: #b45309;
+            --warn-soft: #fffbeb;
+        }
+
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            background: var(--bg);
+            color: var(--text);
+            font-family: "Segoe UI", "Microsoft YaHei", system-ui, -apple-system, sans-serif;
+            font-size: 14px;
+        }
+
+        [v-cloak] {
+            display: none;
+        }
+
+        button, select, input {
+            font-family: inherit;
+        }
+
+        .topbar {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 20px;
+            flex-wrap: wrap;
+            padding: 12px 24px;
+            background: var(--panel);
+            border-bottom: 1px solid var(--line);
+        }
+
+        .brand {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .logo {
+            width: 30px;
+            height: 30px;
+            display: grid;
+            place-items: center;
+            border-radius: 8px;
+            border: 1px solid var(--line-strong);
+            background: var(--panel);
+            color: var(--accent);
+            font-size: 15px;
+            font-weight: 600;
+        }
+
+        .brand h1 {
+            margin: 0;
+            font-size: 15px;
+            font-weight: 600;
+        }
+
+        .brand p {
+            margin: 2px 0 0;
+            font-size: 12px;
+            color: var(--muted);
+        }
+
+        .toolbar {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            flex-wrap: wrap;
+        }
+
+        .toolbar label {
+            font-size: 12px;
+            color: var(--muted);
+        }
+
+        input[type="text"] {
+            width: 280px;
+            padding: 7px 10px;
+            border-radius: 6px;
+            border: 1px solid var(--line-strong);
+            background: var(--panel);
+            color: var(--text);
+            font-family: Consolas, "Courier New", monospace;
+            font-size: 13px;
+            outline: none;
+        }
+
+        select {
+            padding: 7px 8px;
+            border-radius: 6px;
+            border: 1px solid var(--line-strong);
+            background: var(--panel);
+            color: var(--text);
+            font-size: 13px;
+            outline: none;
+        }
+
+        input[type="text"]:focus, select:focus {
+            border-color: var(--accent);
+        }
+
+        .btn {
+            padding: 7px 14px;
+            border-radius: 6px;
+            border: 1px solid var(--line-strong);
+            background: var(--panel);
+            color: var(--text);
+            cursor: pointer;
+            font-size: 13px;
+            transition: .15s;
+        }
+
+        .btn:hover:not(:disabled) {
+            border-color: var(--accent);
+            color: var(--accent);
+        }
+
+        .btn:disabled {
+            opacity: .5;
+            cursor: not-allowed;
+        }
+
+        .btn.primary {
+            background: var(--accent);
+            border-color: var(--accent);
+            color: #fff;
+        }
+
+        .btn.primary:hover:not(:disabled) {
+            background: #1d4ed8;
+            color: #fff;
+        }
+
+        .btn.ghost {
+            border-color: transparent;
+            background: transparent;
+            color: var(--muted);
+        }
+
+        .btn.ghost:hover:not(:disabled) {
+            color: var(--accent);
+        }
+
+        .btn.tiny {
+            padding: 4px 10px;
+            font-size: 12px;
+        }
+
+        .btn.danger {
+            color: var(--bad);
+            border-color: #f0c9c9;
+        }
+
+        .btn.danger:hover:not(:disabled) {
+            background: var(--bad-soft);
+            border-color: var(--bad);
+            color: var(--bad);
+        }
+
+        .badge {
+            padding: 2px 8px;
+            border-radius: 4px;
+            font-size: 12px;
+            background: #f2f4f7;
+            color: var(--muted);
+            border: 1px solid var(--line);
+            white-space: nowrap;
+        }
+
+        .badge.ok {
+            color: var(--ok);
+            background: var(--ok-soft);
+            border-color: #bbf7d0;
+        }
+
+        .badge.bad {
+            color: var(--bad);
+            background: var(--bad-soft);
+            border-color: #fecaca;
+        }
+
+        .badge.idle {
+            color: var(--warn);
+            background: var(--warn-soft);
+            border-color: #fde68a;
+        }
+
+        .badge.env {
+            color: var(--accent);
+            background: var(--accent-soft);
+            border-color: #bfdbfe;
+        }
+
+        .user-chip {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            padding-left: 12px;
+            border-left: 1px solid var(--line);
+            font-size: 13px;
+            color: var(--muted);
+        }
+
+        .user-chip b {
+            color: var(--text);
+            font-weight: 600;
+        }
+
+        .workspace {
+            display: grid;
+            grid-template-columns: minmax(340px, 400px) 1fr;
+            gap: 16px;
+            padding: 16px 24px 24px;
+            height: calc(100vh - 61px);
+        }
+
+        .panel {
+            background: var(--panel);
+            border: 1px solid var(--line);
+            border-radius: 10px;
+            display: flex;
+            flex-direction: column;
+            min-height: 0;
+            overflow: hidden;
+        }
+
+        .panel-head {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 12px;
+            padding: 11px 16px;
+            border-bottom: 1px solid var(--line);
+        }
+
+        .panel-head h2 {
+            margin: 0;
+            font-size: 14px;
+            font-weight: 600;
+        }
+
+        .modules {
+            display: flex;
+            gap: 6px;
+            padding: 10px 12px;
+            overflow-x: auto;
+            border-bottom: 1px solid var(--line);
+            background: #fafbfc;
+        }
+
+        .module-tab {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            padding: 5px 12px;
+            border-radius: 6px;
+            border: 1px solid var(--line-strong);
+            background: var(--panel);
+            color: var(--muted);
+            font-size: 13px;
+            cursor: pointer;
+            white-space: nowrap;
+        }
+
+        .module-tab:hover {
+            color: var(--text);
+        }
+
+        .module-tab.active {
+            color: var(--accent);
+            border-color: var(--accent);
+            background: var(--accent-soft);
+        }
+
+        .module-tab .count {
+            font-size: 11px;
+            color: inherit;
+            opacity: .75;
+        }
+
+        .panel-body {
+            padding: 6px;
+            overflow: auto;
+            flex: 1;
+        }
+
+        .rows {
+            list-style: none;
+            margin: 0;
+            padding: 0;
+        }
+
+        .row {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            padding: 10px 12px;
+            border-radius: 6px;
+            cursor: pointer;
+            border: 1px solid transparent;
+        }
+
+        .row:hover {
+            background: #f8fafc;
+        }
+
+        .row.active {
+            background: var(--accent-soft);
+            border-color: #bfdbfe;
+        }
+
+        .row .meta {
+            flex: 1;
+            min-width: 0;
+        }
+
+        .row .name {
+            display: block;
+            font-size: 13px;
+            color: var(--text);
+            overflow: hidden;
+            text-overflow: ellipsis;
+            white-space: nowrap;
+        }
+
+        .row .sub {
+            display: block;
+            font-size: 11.5px;
+            color: var(--muted);
+            margin-top: 2px;
+        }
+
+        .chips {
+            display: flex;
+            align-items: center;
+            gap: 4px;
+            flex-shrink: 0;
+        }
+
+        .chip {
+            font-size: 11px;
+            padding: 1px 6px;
+            border-radius: 4px;
+            border: 1px solid var(--line);
+            color: #9aa4b2;
+        }
+
+        .chip.on {
+            color: var(--ok);
+            border-color: #bbf7d0;
+            background: var(--ok-soft);
+        }
+
+        .empty {
+            padding: 40px 12px;
+            text-align: center;
+            color: var(--muted);
+            font-size: 13px;
+        }
+
+        .detail-head-info .path {
+            font-family: Consolas, monospace;
+            font-size: 12px;
+            color: var(--muted);
+            margin: 4px 0 0;
+        }
+
+        .actions {
+            display: flex;
+            gap: 10px;
+            padding: 16px;
+            flex-wrap: wrap;
+            border-bottom: 1px solid var(--line);
+        }
+
+        .actions .btn {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .actions .script-name {
+            color: var(--muted);
+            font-size: 11.5px;
+            font-weight: 400;
+        }
+
+        .console-head {
+            display: flex;
+            gap: 16px;
+            align-items: center;
+            font-size: 12px;
+            color: var(--muted);
+            padding: 12px 16px 0;
+            font-family: Consolas, monospace;
+            flex-wrap: wrap;
+        }
+
+        .console {
+            margin: 10px 16px 16px;
+            background: #fafbfc;
+            border: 1px solid var(--line);
+            border-radius: 8px;
+            padding: 12px 14px;
+            font-family: Consolas, "Courier New", monospace;
+            font-size: 12.5px;
+            line-height: 1.65;
+            color: #374151;
+            white-space: pre-wrap;
+            word-break: break-all;
+            flex: 1;
+            min-height: 120px;
+            overflow: auto;
+        }
+
+        .toast {
+            position: fixed;
+            right: 22px;
+            bottom: 22px;
+            padding: 10px 16px;
+            border-radius: 8px;
+            background: var(--panel);
+            border: 1px solid var(--line-strong);
+            color: var(--text);
+            font-size: 13px;
+            box-shadow: 0 6px 20px rgba(16, 24, 40, .12);
+            max-width: 460px;
+            z-index: 20;
+        }
+
+        .toast.error {
+            border-color: #fecaca;
+            background: var(--bad-soft);
+            color: var(--bad);
+        }
+
+        .spinner {
+            display: inline-block;
+            width: 10px;
+            height: 10px;
+            border: 2px solid var(--accent);
+            border-top-color: transparent;
+            border-radius: 50%;
+            animation: spin .7s linear infinite;
+            margin-right: 6px;
+            vertical-align: -1px;
+        }
+
+        @keyframes spin {
+            to {
+                transform: rotate(360deg);
+            }
+        }
+
+        @media (max-width: 900px) {
+            .workspace {
+                grid-template-columns: 1fr;
+                height: auto;
+            }
+
+            .panel {
+                max-height: 70vh;
+            }
+
+            input[type="text"] {
+                width: 100%;
+            }
+
+            .topbar {
+                flex-direction: column;
+                align-items: stretch;
+            }
+        }
+    </style>
+</head>
+<body>
+<div id="app" v-cloak>
+    <header class="topbar">
+        <div class="brand">
+            <span class="logo">服</span>
+            <div>
+                <h1>服务管理台</h1>
+                <p>模块化管理 · 按环境执行启停脚本</p>
+            </div>
+        </div>
+        <div class="toolbar">
+            <label>根路径</label>
+            <input type="text" v-model="rootDraft" placeholder="例如 /opt/apps 或 ./services"
+                   @keyup.enter="saveRoot">
+            <button class="btn primary" :disabled="savingRoot" @click="saveRoot">
+                <span v-if="savingRoot" class="spinner"></span>保存并加载
+            </button>
+            <span class="badge" :class="rootExists ? 'ok' : 'bad'">
+                {{ rootExists ? '目录可用' : '目录不存在' }}
+            </span>
+            <label>执行环境</label>
+            <select v-model="platform" :disabled="savingPlatform" @change="savePlatform">
+                <option v-for="item in platforms" :key="item" :value="item">{{ platformLabel(item) }}</option>
+            </select>
+            <span class="user-chip">
+                <b>{{ username || '-' }}</b>
+                <button class="btn ghost tiny" @click="logout">退出</button>
+            </span>
+        </div>
+    </header>
+
+    <main class="workspace">
+        <section class="panel">
+            <div class="panel-head">
+                <h2>服务列表</h2>
+                <button class="btn ghost tiny" @click="refreshList">刷新</button>
+            </div>
+
+            <div class="modules">
+                <button class="module-tab"
+                        v-for="module in modules"
+                        :key="module.path"
+                        :class="{active: module.name === currentModule}"
+                        @click="loadModule(module.name)">
+                    {{ module.label }}
+                    <span class="count">{{ module.serviceCount }}</span>
+                </button>
+                <span class="empty" style="padding: 4px 8px;" v-if="!modules.length && !loadingModules">
+                    根路径下暂无模块目录
+                </span>
+            </div>
+
+            <div class="panel-body">
+                <div class="empty" v-if="loadingList"><span class="spinner"></span>加载中…</div>
+                <template v-else>
+                    <div class="empty" v-if="!dirs.length">当前模块下暂无服务</div>
+                    <ul class="rows">
+                        <li class="row"
+                            v-for="dir in dirs"
+                            :key="dir.path"
+                            :class="{active: detail && detail.path === dir.path}"
+                            @click="openDetail(dir)">
+                            <div class="meta">
+                                <span class="name">{{ dir.name }}</span>
+                                <span class="sub">{{ dir.fileCount }} 个文件</span>
+                            </div>
+                            <span class="chips">
+                                <span class="chip" v-for="action in actionList" :key="action.key"
+                                      :class="{on: !!dir.scripts[action.key]}"
+                                      :title="dir.scripts[action.key] || '当前环境缺少该脚本'">
+                                    {{ action.key }}
+                                </span>
+                            </span>
+                        </li>
+                    </ul>
+                </template>
+            </div>
+        </section>
+
+        <section class="panel" v-if="detail">
+            <div class="panel-head">
+                <div class="detail-head-info">
+                    <h2>{{ detail.name }}</h2>
+                    <p class="path">{{ detail.path }}</p>
+                </div>
+                <div class="chips">
+                    <span class="badge env">{{ platformLabel(detail.platform) }}</span>
+                    <span class="badge" :class="statusClass">
+                        <span v-if="busy" class="spinner"></span>{{ statusText }}
+                    </span>
+                </div>
+            </div>
+
+            <div class="actions">
+                <button class="btn"
+                        v-for="action in actionList"
+                        :key="action.key"
+                        :disabled="!!busy || !detail.scripts[action.key]"
+                        :title="detail.scripts[action.key] || '当前环境缺少该脚本'"
+                        @click="runAction(action.key)">
+                    {{ action.label }}
+                    <span class="script-name">{{ detail.scripts[action.key] || '无脚本' }}</span>
+                </button>
+                <button class="btn danger"
+                        :disabled="!!busy"
+                        :title="'删除匹配 ' + pidPatterns + ' 的文件（启停脚本不会被删除）'"
+                        @click="runAction('delete-pid')">
+                    删除PID
+                    <span class="script-name">{{ pidPatterns }}</span>
+                </button>
+            </div>
+
+            <div class="console-head" v-if="log">
+                <span>操作：{{ labelOf(log.action) }}</span>
+                <span>脚本/匹配：{{ log.script }}</span>
+                <span>环境：{{ platformLabel(log.platform) }}</span>
+                <span v-if="log.exitCode !== 0">退出码：{{ log.exitCode }}</span>
+                <span>耗时：{{ log.durationMs }} ms</span>
+                <span>时间：{{ log.time }}</span>
+            </div>
+            <div class="console">{{ log ? (log.output || '(没有输出)') : '执行操作后，脚本输出会显示在这里。' }}</div>
+        </section>
+
+        <section class="panel" v-else>
+            <div class="empty" style="flex: 1; display: grid; place-items: center;">
+                选择左侧服务，执行启动 / 停止 / 重启 / 删除PID
+            </div>
+        </section>
+    </main>
+
+    <div class="toast" :class="{error: toast && toast.error}" v-if="toast">{{ toast.text }}</div>
+</div>
+
+<script src="https://cdn.staticfile.net/vue/3.4.21/vue.global.prod.js"></script>
+<script>
+    window.Vue || document.write('<script src="https://cdn.jsdelivr.net/npm/vue@3.4.21/dist/vue.global.prod.js"><\/script>');
+</script>
+<script>
+    const ACTION_LABELS = {start: '启动', stop: '停止', restart: '重启', 'delete-pid': '删除PID'};
+    const PLATFORM_LABELS = {linux: 'Linux', windows: 'Windows', mac: 'macOS'};
+
+    const {createApp} = Vue;
+
+    createApp({
+        data() {
+            return {
+                rootDraft: '',
+                rootPath: '',
+                rootExists: true,
+                platform: 'linux',
+                platforms: ['linux', 'windows', 'mac'],
+                scripts: {},
+                moduleLabels: {},
+                pidFiles: [],
+                username: '',
+                savingRoot: false,
+                savingPlatform: false,
+                modules: [],
+                loadingModules: false,
+                currentModule: '',
+                currentPath: '',
+                dirs: [],
+                loadingList: false,
+                detail: null,
+                busy: '',
+                log: null,
+                toast: null,
+                toastTimer: null
+            };
+        },
+        computed: {
+            actionList() {
+                return Object.keys((this.scripts && this.scripts[this.platform]) || {}).map(key => ({
+                    key,
+                    label: ACTION_LABELS[key] || key
+                }));
+            },
+            pidPatterns() {
+                return this.pidFiles.length ? this.pidFiles.join(' / ') : '*.pid';
+            },
+            statusText() {
+                if (this.busy) {
+                    return '执行中：' + this.labelOf(this.busy);
+                }
+                if (!this.log) {
+                    return '未操作';
+                }
+                return this.log.success ? '上次执行成功' : '上次执行失败';
+            },
+            statusClass() {
+                if (this.busy) {
+                    return 'idle';
+                }
+                if (!this.log) {
+                    return '';
+                }
+                return this.log.success ? 'ok' : 'bad';
+            }
+        },
+        mounted() {
+            this.loadConfig();
+        },
+        methods: {
+            labelOf(action) {
+                return ACTION_LABELS[action] || action;
+            },
+            platformLabel(value) {
+                return PLATFORM_LABELS[value] || value;
+            },
+            readCookie(name) {
+                const prefix = name + '=';
+                const found = document.cookie.split(';').map(item => item.trim())
+                    .find(item => item.indexOf(prefix) === 0);
+                return found ? decodeURIComponent(found.substring(prefix.length)) : '';
+            },
+            async request(url, options) {
+                const settings = Object.assign({headers: {}}, options || {});
+                settings.headers['Content-Type'] = 'application/json';
+                const token = this.readCookie('XSRF-TOKEN');
+                if (token) {
+                    settings.headers['X-XSRF-TOKEN'] = token;
+                }
+                const response = await fetch(url, settings);
+                if (response.status === 401) {
+                    window.location.href = '/login.html';
+                    throw new Error('登录已失效，请重新登录');
+                }
+                let body = null;
+                try {
+                    body = await response.json();
+                } catch (e) {
+                    body = null;
+                }
+                if (!response.ok || !body || body.success === false) {
+                    throw new Error((body && body.message) || '请求失败（HTTP ' + response.status + '）');
+                }
+                return body.data;
+            },
+            notify(text, isError) {
+                this.toast = {text, error: !!isError};
+                clearTimeout(this.toastTimer);
+                this.toastTimer = setTimeout(() => (this.toast = null), isError ? 6000 : 2500);
+            },
+            async loadConfig() {
+                try {
+                    const data = await this.request('/api/config');
+                    this.applyConfig(data);
+                    if (data.exists) {
+                        await this.loadModules(true);
+                    }
+                } catch (e) {
+                    this.notify(e.message, true);
+                }
+            },
+            applyConfig(data) {
+                this.rootPath = data.rootPath;
+                this.rootDraft = data.rootPath;
+                this.rootExists = data.exists;
+                this.platform = data.platform;
+                this.platforms = data.platforms || ['linux', 'windows', 'mac'];
+                this.scripts = data.scripts || {};
+                this.moduleLabels = data.moduleLabels || {};
+                this.pidFiles = data.pidFiles || [];
+                this.username = data.username || '';
+            },
+            async saveRoot() {
+                if (!this.rootDraft.trim()) {
+                    this.notify('请填写根路径', true);
+                    return;
+                }
+                this.savingRoot = true;
+                try {
+                    const data = await this.request('/api/config', {
+                        method: 'PUT',
+                        body: JSON.stringify({rootPath: this.rootDraft.trim()})
+                    });
+                    this.applyConfig(data);
+                    this.detail = null;
+                    this.log = null;
+                    if (data.exists) {
+                        await this.loadModules(true);
+                        this.notify('根路径已切换：' + data.rootPath);
+                    } else {
+                        this.modules = [];
+                        this.dirs = [];
+                        this.currentModule = '';
+                        this.currentPath = '';
+                        this.notify('目录不存在：' + data.rootPath, true);
+                    }
+                } catch (e) {
+                    this.notify(e.message, true);
+                } finally {
+                    this.savingRoot = false;
+                }
+            },
+            async savePlatform() {
+                const previous = this.detail ? this.detail.platform : null;
+                this.savingPlatform = true;
+                try {
+                    const data = await this.request('/api/config', {
+                        method: 'PUT',
+                        body: JSON.stringify({platform: this.platform})
+                    });
+                    const target = this.platform;
+                    this.applyConfig(data);
+                    this.notify('执行环境已切换：' + this.platformLabel(target));
+                    this.log = null;
+                    if (this.currentModule) {
+                        await this.loadList(this.currentPath || this.currentModule);
+                    }
+                    if (this.detail) {
+                        const path = this.detail.path;
+                        this.detail = await this.request('/api/detail?path=' + encodeURIComponent(path));
+                    }
+                } catch (e) {
+                    this.platform = previous || this.platform;
+                    this.notify(e.message, true);
+                } finally {
+                    this.savingPlatform = false;
+                }
+            },
+            async loadModules(autoSelect) {
+                this.loadingModules = true;
+                try {
+                    this.modules = await this.request('/api/modules');
+                    this.rootExists = true;
+                    if (!this.modules.length) {
+                        this.currentModule = '';
+                        this.currentPath = '';
+                        this.dirs = [];
+                        this.detail = null;
+                        return;
+                    }
+                    const exists = this.modules.some(item => item.name === this.currentModule);
+                    const target = exists ? this.currentModule : (autoSelect || !this.currentModule
+                        ? this.modules[0].name : '');
+                    if (target) {
+                        this.detail = null;
+                        await this.loadModule(target);
+                    }
+                } catch (e) {
+                    this.notify(e.message, true);
+                } finally {
+                    this.loadingModules = false;
+                }
+            },
+            async loadModule(name) {
+                if (!name) {
+                    return;
+                }
+                this.currentModule = name;
+                this.detail = null;
+                this.log = null;
+                await this.loadList(name);
+            },
+            async loadList(path) {
+                this.loadingList = true;
+                try {
+                    const data = await this.request('/api/list?path=' + encodeURIComponent(path || ''));
+                    this.currentPath = data.path || '';
+                    this.dirs = data.dirs || [];
+                    if (this.currentPath) {
+                        this.currentModule = this.currentPath.split('/')[0];
+                    }
+                } catch (e) {
+                    this.notify(e.message, true);
+                } finally {
+                    this.loadingList = false;
+                }
+            },
+            async refreshList() {
+                if (this.currentModule) {
+                    await this.loadList(this.currentModule);
+                } else {
+                    await this.loadModules(false);
+                }
+            },
+            async openDetail(dir) {
+                this.busy = '';
+                this.log = null;
+                if (!dir || !dir.path) {
+                    return;
+                }
+                try {
+                    this.detail = await this.request('/api/detail?path=' + encodeURIComponent(dir.path));
+                } catch (e) {
+                    this.notify(e.message, true);
+                }
+            },
+            async runAction(action) {
+                if (!this.detail || this.busy) {
+                    return;
+                }
+                const label = this.labelOf(action);
+                const tip = action === 'delete-pid'
+                    ? '确认清理服务「' + this.detail.name + '」下的 ' + this.pidPatterns + ' 文件？'
+                    : '确认对服务「' + this.detail.name + '」执行' + label
+                    + '？执行环境：' + this.platformLabel(this.detail.platform);
+                if (!window.confirm(tip)) {
+                    return;
+                }
+                this.busy = action;
+                this.log = {
+                    action,
+                    script: '执行中…',
+                    platform: this.detail.platform,
+                    exitCode: 0,
+                    durationMs: 0,
+                    time: '-',
+                    success: true,
+                    output: '正在' + label + '，请稍候…'
+                };
+                const path = this.detail.path;
+                try {
+                    const data = await this.request('/api/action', {
+                        method: 'POST',
+                        body: JSON.stringify({path, action})
+                    });
+                    this.log = Object.assign({}, data, {time: this.now()});
+                    this.notify(label + (data.success ? '成功' : '失败'), !data.success);
+                    await this.loadList(this.currentModule);
+                    this.detail = await this.request('/api/detail?path=' + encodeURIComponent(path));
+                } catch (e) {
+                    this.log = {
+                        action,
+                        script: '-',
+                        platform: this.detail.platform,
+                        exitCode: -1,
+                        durationMs: 0,
+                        time: this.now(),
+                        success: false,
+                        output: e.message
+                    };
+                    this.notify(e.message, true);
+                } finally {
+                    this.busy = '';
+                }
+            },
+            async logout() {
+                const headers = {};
+                const token = this.readCookie('XSRF-TOKEN');
+                if (token) {
+                    headers['X-XSRF-TOKEN'] = token;
+                }
+                try {
+                    await fetch('/logout', {method: 'POST', headers});
+                } finally {
+                    window.location.href = '/login.html?logout';
+                }
+            },
+            now() {
+                const date = new Date();
+                const pad = value => String(value).padStart(2, '0');
+                return date.getFullYear() + '-' + pad(date.getMonth() + 1) + '-' + pad(date.getDate()) + ' '
+                    + pad(date.getHours()) + ':' + pad(date.getMinutes()) + ':' + pad(date.getSeconds());
+            }
+        }
+    }).mount('#app');
+</script>
+</body>
+</html>
