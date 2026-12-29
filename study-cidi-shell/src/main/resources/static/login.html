@@ -99,10 +99,16 @@
             color: #fff;
             font-size: 14px;
             cursor: pointer;
+            transition: .15s;
         }
 
-        button:hover {
+        button:hover:not(:disabled) {
             background: #1d4ed8;
+        }
+
+        button:disabled {
+            opacity: .65;
+            cursor: not-allowed;
         }
 
         .msg {
@@ -111,6 +117,7 @@
             padding: 9px 12px;
             border-radius: 6px;
             font-size: 12.5px;
+            line-height: 1.5;
         }
 
         .msg.error {
@@ -126,6 +133,24 @@
             border: 1px solid #bbf7d0;
             color: var(--ok);
         }
+
+        .spinner {
+            display: inline-block;
+            width: 10px;
+            height: 10px;
+            border: 2px solid #fff;
+            border-top-color: transparent;
+            border-radius: 50%;
+            animation: spin .7s linear infinite;
+            margin-right: 6px;
+            vertical-align: -1px;
+        }
+
+        @keyframes spin {
+            to {
+                transform: rotate(360deg);
+            }
+        }
     </style>
 </head>
 <body>
@@ -133,26 +158,80 @@
     <div class="logo">服</div>
     <h1>服务管理台</h1>
     <p class="sub">请使用运维账号登录后执行服务启停操作</p>
-    <form method="post" action="/login">
+    <form id="login-form" method="post" action="/login">
         <label for="username">账号</label>
         <input id="username" name="username" autocomplete="username" autofocus required>
         <label for="password">密码</label>
         <input id="password" name="password" type="password" autocomplete="current-password" required>
-        <button type="submit">登 录</button>
+        <button id="submit" type="submit">登 录</button>
     </form>
     <div class="msg" id="msg"></div>
 </div>
 <script>
     (function () {
-        var params = new URLSearchParams(window.location.search);
+        var form = document.getElementById('login-form');
         var box = document.getElementById('msg');
-        if (params.has('error')) {
-            box.className = 'msg error';
-            box.textContent = '账号或密码不正确，请重新输入。';
-        } else if (params.has('logout')) {
-            box.className = 'msg ok';
-            box.textContent = '已安全退出登录。';
+        var username = document.getElementById('username');
+        var password = document.getElementById('password');
+        var submit = document.getElementById('submit');
+        var params = new URLSearchParams(window.location.search);
+
+        function show(text, type) {
+            box.className = 'msg ' + type;
+            box.textContent = text;
         }
+
+        if (params.has('logout')) {
+            show('已安全退出登录。', 'ok');
+        } else if (params.has('expired')) {
+            show('登录状态已失效，请重新登录。', 'error');
+        }
+
+        form.addEventListener('submit', async function (event) {
+            event.preventDefault();
+            if (!username.value.trim() || !password.value) {
+                show('请填写账号和密码。', 'error');
+                (username.value.trim() ? password : username).focus();
+                return;
+            }
+            submit.disabled = true;
+            submit.innerHTML = '<span class="spinner"></span>登录中…';
+            try {
+                var response = await fetch('/login', {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/x-www-form-urlencoded',
+                        'X-Requested-With': 'XMLHttpRequest'
+                    },
+                    body: new URLSearchParams({
+                        username: username.value.trim(),
+                        password: password.value
+                    })
+                });
+                if (response.ok) {
+                    window.location.href = '/';
+                    return;
+                }
+                var message = '账号或密码不正确，请重新输入。';
+                try {
+                    var body = await response.json();
+                    if (body && body.message) {
+                        message = body.message;
+                    }
+                } catch (ignored) {
+                    // 非 JSON 响应时使用默认提示
+                }
+                show(message, 'error');
+                // 只清空密码并聚焦，账号保留，避免用户重新输入
+                password.value = '';
+                password.focus();
+            } catch (e) {
+                show('无法连接服务端，请稍后重试。', 'error');
+            } finally {
+                submit.disabled = false;
+                submit.textContent = '登 录';
+            }
+        });
     })();
 </script>
 </body>

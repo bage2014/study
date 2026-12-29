@@ -1,13 +1,14 @@
 package com.example.cidi.service;
 
+import com.example.cidi.config.ConfigStore;
 import com.example.cidi.config.ShellConfig;
 import com.example.cidi.support.OperationLogger;
 import com.example.cidi.web.ShellDtos;
 import org.springframework.stereotype.Service;
 
 import java.io.IOException;
-import java.nio.file.Files;
 import java.nio.file.FileSystems;
+import java.nio.file.Files;
 import java.nio.file.Path;
 import java.nio.file.Paths;
 import java.util.ArrayList;
@@ -21,8 +22,8 @@ import java.util.Set;
 import java.util.stream.Stream;
 
 /**
- * 服务目录的浏览、启停与 pid 清理，所有路径都是相对根路径的相对路径。
- * 目录约定：根路径/模块/服务/<start|stop|restart 脚本>。
+ * 应用目录的浏览、启停与 pid 清理，所有路径都是相对根路径的相对路径。
+ * 目录约定：根路径/应用/<start-service.sh|stop-service.sh>，pid 文件默认 <应用名>.pid。
  */
 @Service
 public class ServiceManager {
@@ -30,31 +31,43 @@ public class ServiceManager {
     private static final Set<String> SUPPORTED_PLATFORMS =
             new LinkedHashSet<>(List.of("linux", "windows", "mac"));
 
+    public static final String ACTION_START = "start";
+    public static final String ACTION_STOP = "stop";
+
     /** 页面上的"删除PID"操作标识，不对应脚本文件 */
     public static final String ACTION_DELETE_PID = "delete-pid";
 
+    /** pid 文件名配置里的应用名占位符 */
+    private static final String APP_NAME_PLACEHOLDER = "{name}";
+
     private final ShellConfig config;
+    private final ConfigStore configStore;
     private final ShellExecutor executor;
     private final OperationLogger operationLogger;
 
-    public ServiceManager(ShellConfig config, ShellExecutor executor, OperationLogger operationLogger) {
+    public ServiceManager(ShellConfig config, ConfigStore configStore, ShellExecutor executor,
+                          OperationLogger operationLogger) {
         this.config = config;
+        this.configStore = configStore;
         this.executor = executor;
         this.operationLogger = operationLogger;
     }
 
     public ShellDtos.ConfigVO currentConfig() {
         return new ShellDtos.ConfigVO(config.getRootPath(), rootExists(), config.getPlatform(),
-                new ArrayList<>(SUPPORTED_PLATFORMS), config.getScripts(), config.getModuleLabels(),
-                config.getPidFiles(), operationLogger.currentUser());
+                new ArrayList<>(SUPPORTED_PLATFORMS), config.getTimeoutSeconds(), config.getScripts(),
+                config.getPidFiles(), configStore.filePath(), operationLogger.currentUser());
     }
 
-    /** 运行时修改根路径与执行环境，均不落盘，重启后以配置文件为准 */
-    public ShellDtos.ConfigVO updateConfig(String rootPath, String platform) {
+    /** 修改配置并写入 config.yml，重启后依然生效 */
+    public ShellDtos.ConfigVO updateConfig(String rootPath, String platform, Integer timeoutSeconds,
+                                           List<String> pidFiles,
+                                           Map<String, Map<String, String>> scripts) {
+        List<String> changes = new ArrayList<>();
         if (rootPath != null && !rootPath.isBlank()) {
             String value = rootPath.trim();
             config.setRootPath(value);
-            operationLogger.success("CONFIG_ROOT_PATH", value, "exists=" + rootExists());
+            changes.add("rootPath=" + value);
         }
         if (platform != null && !platform.isBlank()) {
             String value = platform.trim().toLowerCase(Locale.ROOT);
@@ -62,30 +75,57 @@ public class ServiceManager {
                 throw new IllegalArgumentException("不支持的环境：" + platform);
             }
             config.setPlatform(value);
-            operationLogger.success("CONFIG_PLATFORM", value, "scripts=" + config.scriptNames(value));
+            changes.add("platform=" + value);
+        }
+        if (timeoutSeconds != null) {
+            if (timeoutSeconds <= 0) {
+                throw new IllegalArgumentException("超时时间必须大于 0 秒");
+            }
+            config.setTimeoutSeconds(timeoutSeconds);
+            changes.add("timeoutSeconds=" + timeoutSeconds);
+        }
+        if (pidFiles != null) {
+            List<String> cleaned = pidFiles.stream()
+                    .filter(pattern -> pattern != null && !pattern.isBlank())
+                    .map(String::trim)
+                    .toList();
+            if (cleaned.isEmpty()) {
+                throw new IllegalArgumentException("PID 文件规则不能为空");
+            }
+            config.setPidFiles(new ArrayList<>(cleaned));
+            changes.add("pidFiles=" + cleaned);
+        }
+        if (scripts != null && !scripts.isEmpty()) {
+            Map<String, Map<String, String>> cleaned = new LinkedHashMap<>();
+            scripts.forEach((environment, actions) -> {
+                String key = environment == null ? "" : environment.trim().toLowerCase(Locale.ROOT);
+                if (!SUPPORTED_PLATFORMS.contains(key)) {
+                    throw new IllegalArgumentException("不支持的环境：" + environment);
+                }
+                Map<String, String> names = new LinkedHashMap<>();
+                if (actions != null) {
+                    actions.forEach((action, scriptName) -> {
+                        if (scriptName != null && !scriptName.isBlank()) {
+                            names.put(action.trim().toLowerCase(Locale.ROOT), scriptName.trim());
+                        }
+                    });
+                }
+                if (!names.isEmpty()) {
+                    cleaned.put(key, names);
+                }
+            });
+            config.setScripts(cleaned);
+            changes.add("scripts=" + cleaned);
+        }
+        if (!changes.isEmpty()) {
+            configStore.save();
+            operationLogger.success("CONFIG_SAVE", configStore.filePath(),
+                    "exists=" + rootExists() + " " + String.join(" ", changes));
         }
         return currentConfig();
     }
 
-    /** 模块列表，即根路径下的一级目录 */
-    public List<ShellDtos.ModuleVO> modules() {
-        Path root = root();
-        if (!Files.isDirectory(root)) {
-            throw new IllegalStateException("根路径不存在或不是目录：" + root);
-        }
-        try (Stream<Path> stream = Files.list(root)) {
-            return stream.filter(Files::isDirectory)
-                    .sorted(Comparator.comparing(path -> path.getFileName().toString().toLowerCase(Locale.ROOT)))
-                    .map(path -> {
-                        String name = path.getFileName().toString();
-                        return new ShellDtos.ModuleVO(name, labelOf(name), relative(path), countDirs(path));
-                    })
-                    .toList();
-        } catch (IOException e) {
-            throw new IllegalStateException("读取根目录失败：" + e.getMessage(), e);
-        }
-    }
-
+    /** 应用列表，即根路径下的一级目录 */
     public ShellDtos.ListVO list(String relativePath) {
         Path dir = resolve(relativePath);
         if (!Files.isDirectory(dir)) {
@@ -105,10 +145,24 @@ public class ServiceManager {
     public ShellDtos.DetailVO detail(String relativePath) {
         Path dir = resolve(relativePath);
         if (!Files.isDirectory(dir)) {
-            throw new IllegalStateException("服务目录不存在：" + display(relativePath));
+            throw new IllegalStateException("应用目录不存在：" + display(relativePath));
         }
         return new ShellDtos.DetailVO(normalize(relativePath), dir.getFileName().toString(),
-                parentOf(relativePath), config.getPlatform(), scriptStatus(dir));
+                parentOf(relativePath), config.getPlatform(), scriptStatus(dir), pidFilesOf(dir));
+    }
+
+    /** 应用目录下当前存在的 pid 文件，供页面判断"删除PID"是否可点 */
+    private List<String> pidFilesOf(Path serviceDir) {
+        List<String> files = new ArrayList<>();
+        List<String> patterns = pidPatterns(serviceDir);
+        try (Stream<Path> stream = Files.list(serviceDir)) {
+            stream.filter(path -> matchesPidPattern(patterns, path))
+                    .sorted(Comparator.comparing(path -> path.getFileName().toString()))
+                    .forEach(path -> files.add(path.getFileName().toString()));
+        } catch (IOException ignored) {
+            // 目录不可读时按无 pid 文件处理
+        }
+        return files;
     }
 
     public ShellDtos.ActionVO action(String relativePath, String action) {
@@ -119,34 +173,16 @@ public class ServiceManager {
         String platform = config.getPlatform();
         String target = normalize(relativePath);
         try {
-            String scriptName = config.scriptNames(platform).get(key);
+            Path serviceDir = resolve(relativePath);
+            if (!Files.isDirectory(serviceDir)) {
+                throw new IllegalStateException("应用目录不存在：" + display(relativePath));
+            }
+            Map<String, String> names = config.scriptNames(platform);
+            String scriptName = names.get(key);
             if (scriptName == null || scriptName.isBlank()) {
                 throw new IllegalArgumentException("当前环境（" + platform + "）未配置操作：" + action);
             }
-            Path serviceDir = resolve(relativePath);
-            if (!Files.isDirectory(serviceDir)) {
-                throw new IllegalStateException("服务目录不存在：" + display(relativePath));
-            }
-            Path script = serviceDir.resolve(scriptName).normalize();
-            if (!script.startsWith(serviceDir)) {
-                throw new IllegalArgumentException("脚本配置不合法：" + scriptName);
-            }
-            if (!Files.isRegularFile(script)) {
-                throw new IllegalStateException("未找到脚本：" + scriptName);
-            }
-
-            ShellExecutor.ExecResult result = executor.run(script, platform);
-            String detail = "platform=" + platform + " script=" + scriptName
-                    + " exitCode=" + result.exitCode() + " durationMs=" + result.durationMs()
-                    + " command=" + result.command();
-            if (result.exitCode() == 0) {
-                operationLogger.success(key.toUpperCase(Locale.ROOT), target, detail);
-            } else {
-                operationLogger.failure(key.toUpperCase(Locale.ROOT), target,
-                        detail + " output=" + result.output());
-            }
-            return new ShellDtos.ActionVO(key, scriptName, platform, result.exitCode() == 0,
-                    result.exitCode(), result.durationMs(), result.output());
+            return runSingle(key, scriptName, serviceDir, target, platform);
         } catch (RuntimeException e) {
             operationLogger.failure(key.toUpperCase(Locale.ROOT), target,
                     "platform=" + platform + " error=" + e.getMessage());
@@ -154,24 +190,51 @@ public class ServiceManager {
         }
     }
 
-    /** 删除服务目录下配置的 pid 文件（默认 *.pid），启停脚本不会被误删 */
+    private ShellDtos.ActionVO runSingle(String key, String scriptName, Path serviceDir,
+                                         String target, String platform) {
+        ShellExecutor.ExecResult result = executor.run(scriptOf(serviceDir, scriptName), platform);
+        String detail = "platform=" + platform + " script=" + scriptName
+                + " exitCode=" + result.exitCode() + " durationMs=" + result.durationMs()
+                + " command=" + result.command();
+        if (result.exitCode() == 0) {
+            operationLogger.success(key.toUpperCase(Locale.ROOT), target, detail);
+        } else {
+            operationLogger.failure(key.toUpperCase(Locale.ROOT), target,
+                    detail + " output=" + result.output());
+        }
+        return new ShellDtos.ActionVO(key, scriptName, platform, result.exitCode() == 0,
+                result.exitCode(), result.durationMs(), result.output());
+    }
+
+    private Path scriptOf(Path serviceDir, String scriptName) {
+        Path script = serviceDir.resolve(scriptName).normalize();
+        if (!script.startsWith(serviceDir)) {
+            throw new IllegalArgumentException("脚本配置不合法：" + scriptName);
+        }
+        if (!Files.isRegularFile(script)) {
+            throw new IllegalStateException("未找到脚本：" + scriptName);
+        }
+        return script;
+    }
+
+    /** 删除应用目录下配置的 pid 文件（默认 <应用名>.pid），启停脚本不会被误删 */
     private ShellDtos.ActionVO deletePid(String relativePath) {
         String target = normalize(relativePath);
-        String patterns = String.join(" / ", config.getPidFiles());
         try {
             Path serviceDir = resolve(relativePath);
             if (!Files.isDirectory(serviceDir)) {
-                throw new IllegalStateException("服务目录不存在：" + display(relativePath));
+                throw new IllegalStateException("应用目录不存在：" + display(relativePath));
             }
+            List<String> patterns = pidPatterns(serviceDir);
+            String patternText = patterns.isEmpty() ? "(未配置)" : String.join(" / ", patterns);
             List<Path> matched = new ArrayList<>();
             try (Stream<Path> stream = Files.list(serviceDir)) {
-                stream.filter(path -> matchesPidPattern(path)).forEach(matched::add);
+                stream.filter(path -> matchesPidPattern(patterns, path)).forEach(matched::add);
             }
             if (matched.isEmpty()) {
-                String output = "未发现 pid 文件（" + patterns + "）";
-                operationLogger.success("DELETE_PID", target, "pattern=" + patterns + " deleted=0");
-                return new ShellDtos.ActionVO(ACTION_DELETE_PID, patterns, config.getPlatform(),
-                        true, 0, 0L, output);
+                operationLogger.success("DELETE_PID", target, "pattern=" + patternText + " deleted=0");
+                return new ShellDtos.ActionVO(ACTION_DELETE_PID, patternText, config.getPlatform(),
+                        true, 0, 0L, "未发现 pid 文件（" + patternText + "）");
             }
             StringBuilder output = new StringBuilder();
             for (Path file : matched) {
@@ -179,19 +242,28 @@ public class ServiceManager {
                 output.append("已删除：").append(file.getFileName()).append('\n');
             }
             operationLogger.success("DELETE_PID", target,
-                    "pattern=" + patterns + " deleted=" + matched.size() + " files=" + matched);
-            return new ShellDtos.ActionVO(ACTION_DELETE_PID, patterns, config.getPlatform(),
+                    "pattern=" + patternText + " deleted=" + matched.size() + " files=" + matched);
+            return new ShellDtos.ActionVO(ACTION_DELETE_PID, patternText, config.getPlatform(),
                     true, 0, 0L, output.toString());
         } catch (IOException e) {
-            operationLogger.failure("DELETE_PID", target, "pattern=" + patterns + " error=" + e.getMessage());
+            operationLogger.failure("DELETE_PID", target, "error=" + e.getMessage());
             throw new IllegalStateException("删除 pid 文件失败：" + e.getMessage(), e);
         } catch (RuntimeException e) {
-            operationLogger.failure("DELETE_PID", target, "pattern=" + patterns + " error=" + e.getMessage());
+            operationLogger.failure("DELETE_PID", target, "error=" + e.getMessage());
             throw e;
         }
     }
 
-    private boolean matchesPidPattern(Path path) {
+    /** 把 pid 文件配置里的 {name} 替换成应用目录名 */
+    private List<String> pidPatterns(Path serviceDir) {
+        String appName = serviceDir.getFileName().toString();
+        return config.getPidFiles().stream()
+                .filter(pattern -> pattern != null && !pattern.isBlank())
+                .map(pattern -> pattern.trim().replace(APP_NAME_PLACEHOLDER, appName))
+                .toList();
+    }
+
+    private boolean matchesPidPattern(List<String> patterns, Path path) {
         if (!Files.isRegularFile(path)) {
             return false;
         }
@@ -199,9 +271,7 @@ public class ServiceManager {
         if (isScriptFile(fileName)) {
             return false;
         }
-        return config.getPidFiles().stream()
-                .filter(pattern -> pattern != null && !pattern.isBlank())
-                .anyMatch(pattern -> matchPattern(pattern.trim(), fileName));
+        return patterns.stream().anyMatch(pattern -> matchPattern(pattern, fileName));
     }
 
     /** 把相对路径解析到根路径下，并拦截目录穿越 */
@@ -235,14 +305,18 @@ public class ServiceManager {
         return Files.isDirectory(root());
     }
 
+    /** 当前环境下每个操作对应的脚本，值为 null 表示缺少该脚本 */
     private Map<String, String> scriptStatus(Path serviceDir) {
         Map<String, String> status = new LinkedHashMap<>();
-        config.scriptNames(config.getPlatform()).forEach((action, scriptName) -> {
-            boolean exists = scriptName != null && !scriptName.isBlank()
-                    && Files.isRegularFile(serviceDir.resolve(scriptName));
-            status.put(action, exists ? scriptName : null);
-        });
+        config.scriptNames(config.getPlatform())
+                .forEach((action, scriptName) ->
+                        status.put(action, scriptExists(serviceDir, scriptName) ? scriptName : null));
         return status;
+    }
+
+    private boolean scriptExists(Path serviceDir, String scriptName) {
+        return scriptName != null && !scriptName.isBlank()
+                && Files.isRegularFile(serviceDir.resolve(scriptName).normalize());
     }
 
     private ShellDtos.DirItem toDirItem(Path path) {
@@ -273,19 +347,6 @@ public class ServiceManager {
         } catch (IOException e) {
             return 0;
         }
-    }
-
-    private int countDirs(Path dir) {
-        try (Stream<Path> stream = Files.list(dir)) {
-            return (int) stream.filter(Files::isDirectory).count();
-        } catch (IOException e) {
-            return 0;
-        }
-    }
-
-    private String labelOf(String moduleName) {
-        String label = config.getModuleLabels().get(moduleName);
-        return label == null || label.isBlank() ? moduleName : label;
     }
 
     private String relative(Path path) {

@@ -13,8 +13,8 @@ import java.util.Map;
 @ConfigurationProperties(prefix = "cidi-shell")
 public class ShellConfig {
 
-    /** 服务根路径，页面上的所有路径均相对于该目录 */
-    private String rootPath = "services";
+    /** 应用根路径，页面上的所有路径均相对于该目录 */
+    private String rootPath = "/data/avpbc";
 
     /** 当前执行环境：linux / windows / mac，页面可运行时切换 */
     private String platform = "linux";
@@ -22,14 +22,11 @@ public class ShellConfig {
     /** 单个脚本执行超时时间（秒） */
     private int timeoutSeconds = 60;
 
-    /** 环境 -> (操作 -> 脚本文件名)，脚本文件名相对服务目录 */
+    /** 环境 -> (操作 -> 脚本文件名)，脚本文件名相对应用目录 */
     private Map<String, Map<String, String>> scripts = new LinkedHashMap<>();
 
-    /** 模块目录名 -> 展示名称，未配置时直接使用目录名 */
-    private Map<String, String> moduleLabels = new LinkedHashMap<>();
-
-    /** 允许"删除PID"按钮清理的文件（相对服务目录，支持 * 通配），脚本始终不可删除 */
-    private List<String> pidFiles = new ArrayList<>(List.of("*.pid"));
+    /** 允许"删除PID"按钮清理的文件（相对应用目录，支持 * 通配与 {name} 应用名占位），脚本始终不可删除 */
+    private List<String> pidFiles = new ArrayList<>(List.of("{name}.pid"));
 
     public String getRootPath() {
         return rootPath;
@@ -61,14 +58,6 @@ public class ShellConfig {
 
     public void setScripts(Map<String, Map<String, String>> scripts) {
         this.scripts = scripts;
-    }
-
-    public Map<String, String> getModuleLabels() {
-        return moduleLabels;
-    }
-
-    public void setModuleLabels(Map<String, String> moduleLabels) {
-        this.moduleLabels = moduleLabels;
     }
 
     public List<String> getPidFiles() {

@@ -9,34 +9,26 @@ logging:
     root: INFO
 
 cidi-shell:
-  # 服务根路径，可写绝对路径，也可写相对启动目录的相对路径
-  root-path: ./services
+  # AVPBC 应用根路径，根下每个子目录即一个应用，如 /data/avpbc/avpbc-pdm-server
+  root-path: /data/avpbc
   # 默认执行环境：linux / windows / mac，页面可切换
   platform: linux
   # 单个脚本执行超时时间（秒）
   timeout-seconds: 60
-  # 模块目录名 -> 展示名称（不配置时直接使用目录名）
-  module-labels:
-    backend: 后端服务
-    frontend: 前端服务
-    docs: 文档
-  # 各环境下的 操作 -> 脚本文件名（相对于服务目录）
+  # 各环境下的 操作 -> 脚本文件名（相对于应用目录）
   scripts:
     linux:
-      start: start.sh
-      stop: stop.sh
-      restart: restart.sh
+      start: start-service.sh
+      stop: stop-service.sh
     mac:
-      start: start.sh
-      stop: stop.sh
-      restart: restart.sh
+      start: start-service.sh
+      stop: stop-service.sh
     windows:
-      start: start.bat
-      stop: stop.bat
-      restart: restart.bat
-  # "删除PID" 按钮清理的文件（相对服务目录，支持 * 通配），启停脚本始终不可删除
+      start: start-service.bat
+      stop: stop-service.bat
+  # "删除PID" 按钮清理的文件（相对应用目录，支持 * 通配；{name} 替换为应用目录名），启停脚本始终不可删除
   pid-files:
-    - "*.pid"
+    - "{name}.pid"
   # 登录账号
   auth:
     username: admin

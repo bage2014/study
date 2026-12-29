@@ -1,5 +1,8 @@
 package com.example.cidi.config;
 
+import com.example.cidi.support.OperationLogger;
+import com.example.cidi.web.ApiResult;
+import com.fasterxml.jackson.databind.ObjectMapper;
 import jakarta.servlet.FilterChain;
 import jakarta.servlet.ServletException;
 import jakarta.servlet.http.HttpServletRequest;
@@ -33,7 +36,8 @@ import java.io.IOException;
 public class SecurityConfig {
 
     @Bean
-    public SecurityFilterChain securityFilterChain(HttpSecurity http) throws Exception {
+    public SecurityFilterChain securityFilterChain(HttpSecurity http, ObjectMapper objectMapper,
+                                                   OperationLogger operationLogger) throws Exception {
         RequestMatcher apiMatcher = new AntPathRequestMatcher("/api/**");
         http
                 .authorizeHttpRequests(auth -> auth
@@ -42,8 +46,25 @@ public class SecurityConfig {
                 .formLogin(form -> form
                         .loginPage("/login.html")
                         .loginProcessingUrl("/login")
-                        .defaultSuccessUrl("/", true)
-                        .failureUrl("/login.html?error")
+                        // 页面用 fetch 提交登录：成功/失败都返回 JSON，页面无需整页刷新，可保留已填账号
+                        .successHandler((request, response, authentication) -> {
+                            operationLogger.success("LOGIN_SUCCESS", authentication.getName(), "登录成功");
+                            if (isAjax(request)) {
+                                writeJson(objectMapper, response, HttpStatus.OK, ApiResult.ok(null));
+                            } else {
+                                response.sendRedirect("/");
+                            }
+                        })
+                        .failureHandler((request, response, exception) -> {
+                            operationLogger.failure("LOGIN_FAILED", request.getParameter("username"),
+                                    "登录失败：" + exception.getClass().getSimpleName());
+                            if (isAjax(request)) {
+                                writeJson(objectMapper, response, HttpStatus.UNAUTHORIZED,
+                                        ApiResult.fail("账号或密码不正确"));
+                            } else {
+                                response.sendRedirect("/login.html?error");
+                            }
+                        })
                         .permitAll())
                 .logout(logout -> logout
                         .logoutUrl("/logout")
@@ -79,6 +100,17 @@ public class SecurityConfig {
     @Bean
     public PasswordEncoder passwordEncoder() {
         return new BCryptPasswordEncoder();
+    }
+
+    private static boolean isAjax(HttpServletRequest request) {
+        return "XMLHttpRequest".equalsIgnoreCase(request.getHeader("X-Requested-With"));
+    }
+
+    private static void writeJson(ObjectMapper objectMapper, HttpServletResponse response,
+                                  HttpStatus status, ApiResult<?> body) throws IOException {
+        response.setStatus(status.value());
+        response.setContentType("application/json;charset=UTF-8");
+        objectMapper.writeValue(response.getWriter(), body);
     }
 
     /**

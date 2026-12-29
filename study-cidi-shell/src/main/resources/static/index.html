@@ -262,45 +262,6 @@
             font-weight: 600;
         }
 
-        .modules {
-            display: flex;
-            gap: 6px;
-            padding: 10px 12px;
-            overflow-x: auto;
-            border-bottom: 1px solid var(--line);
-            background: #fafbfc;
-        }
-
-        .module-tab {
-            display: flex;
-            align-items: center;
-            gap: 6px;
-            padding: 5px 12px;
-            border-radius: 6px;
-            border: 1px solid var(--line-strong);
-            background: var(--panel);
-            color: var(--muted);
-            font-size: 13px;
-            cursor: pointer;
-            white-space: nowrap;
-        }
-
-        .module-tab:hover {
-            color: var(--text);
-        }
-
-        .module-tab.active {
-            color: var(--accent);
-            border-color: var(--accent);
-            background: var(--accent-soft);
-        }
-
-        .module-tab .count {
-            font-size: 11px;
-            color: inherit;
-            opacity: .75;
-        }
-
         .panel-body {
             padding: 6px;
             overflow: auto;
@@ -475,6 +436,164 @@
             }
         }
 
+        .mask {
+            position: fixed;
+            inset: 0;
+            background: rgba(16, 24, 40, .45);
+            display: grid;
+            place-items: center;
+            z-index: 30;
+        }
+
+        .dialog {
+            width: min(420px, calc(100% - 40px));
+            background: var(--panel);
+            border: 1px solid var(--line-strong);
+            border-radius: 10px;
+            box-shadow: 0 12px 32px rgba(16, 24, 40, .18);
+            padding: 18px 20px;
+        }
+
+        .dialog h3 {
+            margin: 0 0 8px;
+            font-size: 15px;
+            font-weight: 600;
+        }
+
+        .dialog p {
+            margin: 0;
+            color: var(--muted);
+            font-size: 13px;
+            line-height: 1.6;
+            word-break: break-all;
+        }
+
+        .dialog-actions {
+            display: flex;
+            justify-content: flex-end;
+            gap: 8px;
+            margin-top: 16px;
+        }
+
+        .dialog.wide {
+            width: min(640px, calc(100% - 40px));
+            max-height: calc(100vh - 80px);
+            overflow: auto;
+        }
+
+        .dialog-sub {
+            margin: 0 0 14px;
+            color: var(--muted);
+            font-size: 12.5px;
+            line-height: 1.6;
+            word-break: break-all;
+        }
+
+        .dialog-sub code {
+            font-family: Consolas, monospace;
+        }
+
+        .form-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 12px;
+            margin-bottom: 12px;
+        }
+
+        .field {
+            display: flex;
+            flex-direction: column;
+            gap: 6px;
+            margin-bottom: 12px;
+        }
+
+        .field > label {
+            font-size: 12px;
+            color: var(--muted);
+        }
+
+        .field input[type="text"],
+        .field input[type="number"],
+        .field select {
+            width: 100%;
+            padding: 7px 10px;
+            border-radius: 6px;
+            border: 1px solid var(--line-strong);
+            background: var(--panel);
+            color: var(--text);
+            font-size: 13px;
+            outline: none;
+        }
+
+        .field input[type="text"] {
+            font-family: Consolas, monospace;
+        }
+
+        .script-table {
+            width: 100%;
+            border-collapse: collapse;
+            font-size: 13px;
+        }
+
+        .script-table th {
+            padding: 4px 8px 6px 0;
+            text-align: left;
+            font-weight: 500;
+            font-size: 12px;
+            color: var(--muted);
+        }
+
+        .script-table td {
+            padding: 3px 8px 3px 0;
+        }
+
+        .script-table input {
+            width: 100%;
+            padding: 6px 9px;
+            border-radius: 6px;
+            border: 1px solid var(--line-strong);
+            font-family: Consolas, monospace;
+            font-size: 12.5px;
+            outline: none;
+        }
+
+        .ctx {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .ctx code {
+            max-width: 340px;
+            padding: 2px 6px;
+            border: 1px solid var(--line);
+            border-radius: 4px;
+            background: #f2f4f7;
+            font-family: Consolas, monospace;
+            font-size: 12.5px;
+            overflow: hidden;
+            text-overflow: ellipsis;
+            white-space: nowrap;
+        }
+
+        .panel-head h2 .count {
+            margin-left: 4px;
+            font-size: 12px;
+            font-weight: 500;
+            color: var(--muted);
+        }
+
+        .empty .hint {
+            margin-top: 6px;
+            font-size: 12px;
+            color: var(--muted);
+        }
+
+        .spinner.light {
+            border-color: #fff;
+            border-top-color: transparent;
+        }
+
         @media (max-width: 900px) {
             .workspace {
                 grid-template-columns: 1fr;
@@ -503,23 +622,22 @@
             <span class="logo">服</span>
             <div>
                 <h1>服务管理台</h1>
-                <p>模块化管理 · 按环境执行启停脚本</p>
+                <p>应用化管理 · 按环境执行启停脚本</p>
             </div>
         </div>
         <div class="toolbar">
-            <label>根路径</label>
-            <input type="text" v-model="rootDraft" placeholder="例如 /opt/apps 或 ./services"
-                   @keyup.enter="saveRoot">
-            <button class="btn primary" :disabled="savingRoot" @click="saveRoot">
-                <span v-if="savingRoot" class="spinner"></span>保存并加载
-            </button>
-            <span class="badge" :class="rootExists ? 'ok' : 'bad'">
-                {{ rootExists ? '目录可用' : '目录不存在' }}
+            <span class="ctx">
+                <label>根路径</label>
+                <code :title="rootPath">{{ rootPath }}</code>
+                <span class="badge" :class="rootExists ? 'ok' : 'bad'">
+                    {{ rootExists ? '目录可用' : '目录不存在' }}
+                </span>
             </span>
-            <label>执行环境</label>
-            <select v-model="platform" :disabled="savingPlatform" @change="savePlatform">
-                <option v-for="item in platforms" :key="item" :value="item">{{ platformLabel(item) }}</option>
-            </select>
+            <span class="ctx">
+                <label>执行环境</label>
+                <span class="badge env">{{ platformLabel(platform) }}</span>
+            </span>
+            <button class="btn" @click="openConfig">配置</button>
             <span class="user-chip">
                 <b>{{ username || '-' }}</b>
                 <button class="btn ghost tiny" @click="logout">退出</button>
@@ -530,28 +648,21 @@
     <main class="workspace">
         <section class="panel">
             <div class="panel-head">
-                <h2>服务列表</h2>
-                <button class="btn ghost tiny" @click="refreshList">刷新</button>
-            </div>
-
-            <div class="modules">
-                <button class="module-tab"
-                        v-for="module in modules"
-                        :key="module.path"
-                        :class="{active: module.name === currentModule}"
-                        @click="loadModule(module.name)">
-                    {{ module.label }}
-                    <span class="count">{{ module.serviceCount }}</span>
-                </button>
-                <span class="empty" style="padding: 4px 8px;" v-if="!modules.length && !loadingModules">
-                    根路径下暂无模块目录
-                </span>
+                <h2>应用列表<span class="count" v-if="!loadingList">{{ dirs.length }}</span></h2>
+                <button class="btn ghost tiny" :disabled="loadingList" @click="refreshList">刷新</button>
             </div>
 
             <div class="panel-body">
                 <div class="empty" v-if="loadingList"><span class="spinner"></span>加载中…</div>
                 <template v-else>
-                    <div class="empty" v-if="!dirs.length">当前模块下暂无服务</div>
+                    <div class="empty" v-if="!rootExists">
+                        <div>根路径不存在：<code>{{ rootPath }}</code></div>
+                        <button class="btn tiny" style="margin-top:10px;" @click="openConfig">去配置</button>
+                    </div>
+                    <div class="empty" v-else-if="!dirs.length">
+                        <div>根路径下暂无可管理的应用</div>
+                        <div class="hint">每个应用为根路径下的一个子目录，目录内需包含启停脚本</div>
+                    </div>
                     <ul class="rows">
                         <li class="row"
                             v-for="dir in dirs"
@@ -560,7 +671,7 @@
                             @click="openDetail(dir)">
                             <div class="meta">
                                 <span class="name">{{ dir.name }}</span>
-                                <span class="sub">{{ dir.fileCount }} 个文件</span>
+                                <span class="sub">{{ dir.path }} · {{ dir.fileCount }} 个文件</span>
                             </div>
                             <span class="chips">
                                 <span class="chip" v-for="action in actionList" :key="action.key"
@@ -600,11 +711,11 @@
                     <span class="script-name">{{ detail.scripts[action.key] || '无脚本' }}</span>
                 </button>
                 <button class="btn danger"
-                        :disabled="!!busy"
-                        :title="'删除匹配 ' + pidPatterns + ' 的文件（启停脚本不会被删除）'"
+                        :disabled="!!busy || !hasPidFiles"
+                        :title="hasPidFiles ? '删除 ' + detail.pidFiles.join(' / ') + '（启停脚本不会被删除）' : '当前没有 pid 文件可删除'"
                         @click="runAction('delete-pid')">
                     删除PID
-                    <span class="script-name">{{ pidPatterns }}</span>
+                    <span class="script-name">{{ hasPidFiles ? detail.pidFiles.join(' / ') : '无 pid 文件' }}</span>
                 </button>
             </div>
 
@@ -621,10 +732,77 @@
 
         <section class="panel" v-else>
             <div class="empty" style="flex: 1; display: grid; place-items: center;">
-                选择左侧服务，执行启动 / 停止 / 重启 / 删除PID
+                选择左侧应用，执行启动 / 停止 / 删除PID
             </div>
         </section>
     </main>
+
+    <div class="mask" v-if="configOpen" @click.self="closeConfig">
+        <div class="dialog wide">
+            <h3>应用配置</h3>
+            <p class="dialog-sub">
+                保存后立即生效，并写入 <code>{{ configFile || 'config.yml' }}</code>，重启后自动加载。
+            </p>
+            <div class="form-grid">
+                <div class="field">
+                    <label>根路径</label>
+                    <input type="text" v-model="configDraft.rootPath" placeholder="例如 /data/avpbc">
+                </div>
+                <div class="field">
+                    <label>执行环境</label>
+                    <select v-model="configDraft.platform">
+                        <option v-for="item in platforms" :key="item" :value="item">
+                            {{ platformLabel(item) }}
+                        </option>
+                    </select>
+                </div>
+                <div class="field">
+                    <label>脚本超时（秒）</label>
+                    <input type="number" min="1" v-model.number="configDraft.timeoutSeconds">
+                </div>
+                <div class="field">
+                    <label>PID 文件规则（逗号分隔，{name} 为应用名）</label>
+                    <input type="text" v-model="configDraft.pidFilesText" placeholder="{name}.pid, *.pid">
+                </div>
+            </div>
+            <div class="field">
+                <label>启停脚本名（相对应用目录）</label>
+                <table class="script-table">
+                    <thead>
+                    <tr>
+                        <th style="width:90px;">环境</th>
+                        <th>启动脚本</th>
+                        <th>停止脚本</th>
+                    </tr>
+                    </thead>
+                    <tbody>
+                    <tr v-for="env in platforms" :key="env">
+                        <td>{{ platformLabel(env) }}</td>
+                        <td><input type="text" v-model="configDraft.scripts[env].start" placeholder="start-service.sh"></td>
+                        <td><input type="text" v-model="configDraft.scripts[env].stop" placeholder="stop-service.sh"></td>
+                    </tr>
+                    </tbody>
+                </table>
+            </div>
+            <div class="dialog-actions">
+                <button class="btn" :disabled="savingConfig" @click="closeConfig">取消</button>
+                <button class="btn primary" :disabled="savingConfig" @click="saveConfig">
+                    <span v-if="savingConfig" class="spinner light"></span>保存
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <div class="mask" v-if="pendingAction" @click.self="cancelAction">
+        <div class="dialog">
+            <h3>{{ confirmTitle }}</h3>
+            <p>{{ confirmText }}</p>
+            <div class="dialog-actions">
+                <button class="btn" @click="cancelAction">取消</button>
+                <button class="btn primary" @click="confirmAction">确定</button>
+            </div>
+        </div>
+    </div>
 
     <div class="toast" :class="{error: toast && toast.error}" v-if="toast">{{ toast.text }}</div>
 </div>
@@ -634,7 +812,11 @@
     window.Vue || document.write('<script src="https://cdn.jsdelivr.net/npm/vue@3.4.21/dist/vue.global.prod.js"><\/script>');
 </script>
 <script>
-    const ACTION_LABELS = {start: '启动', stop: '停止', restart: '重启', 'delete-pid': '删除PID'};
+    const ACTION_LABELS = {start: '启动', stop: '停止', 'delete-pid': '删除PID'};
+    const ACTION_LIST = [
+        {key: 'start', label: ACTION_LABELS.start},
+        {key: 'stop', label: ACTION_LABELS.stop}
+    ];
     const PLATFORM_LABELS = {linux: 'Linux', windows: 'Windows', mac: 'macOS'};
 
     const {createApp} = Vue;
@@ -642,25 +824,25 @@
     createApp({
         data() {
             return {
-                rootDraft: '',
                 rootPath: '',
                 rootExists: true,
                 platform: 'linux',
                 platforms: ['linux', 'windows', 'mac'],
+                timeoutSeconds: 60,
                 scripts: {},
-                moduleLabels: {},
                 pidFiles: [],
+                configFile: '',
+                configOpen: false,
+                savingConfig: false,
+                configDraft: {rootPath: '', platform: 'linux', timeoutSeconds: 60, pidFilesText: '', scripts: {}},
                 username: '',
-                savingRoot: false,
-                savingPlatform: false,
-                modules: [],
-                loadingModules: false,
-                currentModule: '',
-                currentPath: '',
                 dirs: [],
                 loadingList: false,
                 detail: null,
                 busy: '',
+                pendingAction: null,
+                confirmTitle: '',
+                confirmText: '',
                 log: null,
                 toast: null,
                 toastTimer: null
@@ -668,13 +850,10 @@
         },
         computed: {
             actionList() {
-                return Object.keys((this.scripts && this.scripts[this.platform]) || {}).map(key => ({
-                    key,
-                    label: ACTION_LABELS[key] || key
-                }));
+                return ACTION_LIST;
             },
-            pidPatterns() {
-                return this.pidFiles.length ? this.pidFiles.join(' / ') : '*.pid';
+            hasPidFiles() {
+                return !!(this.detail && this.detail.pidFiles && this.detail.pidFiles.length);
             },
             statusText() {
                 if (this.busy) {
@@ -697,6 +876,15 @@
         },
         mounted() {
             this.loadConfig();
+            document.addEventListener('keydown', event => {
+                if (event.key !== 'Escape') {
+                    return;
+                }
+                this.pendingAction = null;
+                if (!this.savingConfig) {
+                    this.configOpen = false;
+                }
+            });
         },
         methods: {
             labelOf(action) {
@@ -720,8 +908,8 @@
                 }
                 const response = await fetch(url, settings);
                 if (response.status === 401) {
-                    window.location.href = '/login.html';
-                    throw new Error('登录已失效，请重新登录');
+                    window.location.href = '/login.html?expired';
+                    throw new Error('登录状态已失效，请重新登录');
                 }
                 let body = null;
                 try {
@@ -744,122 +932,106 @@
                     const data = await this.request('/api/config');
                     this.applyConfig(data);
                     if (data.exists) {
-                        await this.loadModules(true);
+                        await this.loadList('');
                     }
                 } catch (e) {
                     this.notify(e.message, true);
                 }
             },
             applyConfig(data) {
-                this.rootPath = data.rootPath;
-                this.rootDraft = data.rootPath;
+                this.rootPath = data.rootPath || '';
                 this.rootExists = data.exists;
-                this.platform = data.platform;
+                this.platform = data.platform || 'linux';
                 this.platforms = data.platforms || ['linux', 'windows', 'mac'];
+                this.timeoutSeconds = data.timeoutSeconds || 60;
                 this.scripts = data.scripts || {};
-                this.moduleLabels = data.moduleLabels || {};
                 this.pidFiles = data.pidFiles || [];
+                this.configFile = data.configFile || '';
                 this.username = data.username || '';
             },
-            async saveRoot() {
-                if (!this.rootDraft.trim()) {
+            openConfig() {
+                const scripts = {};
+                this.platforms.forEach(env => {
+                    const names = (this.scripts && this.scripts[env]) || {};
+                    scripts[env] = {start: names.start || '', stop: names.stop || ''};
+                });
+                this.configDraft = {
+                    rootPath: this.rootPath,
+                    platform: this.platform,
+                    timeoutSeconds: this.timeoutSeconds,
+                    pidFilesText: this.pidFiles.join(', '),
+                    scripts
+                };
+                this.configOpen = true;
+            },
+            closeConfig() {
+                if (!this.savingConfig) {
+                    this.configOpen = false;
+                }
+            },
+            async saveConfig() {
+                const draft = this.configDraft;
+                if (!draft.rootPath.trim()) {
                     this.notify('请填写根路径', true);
                     return;
                 }
-                this.savingRoot = true;
+                if (!(draft.timeoutSeconds > 0)) {
+                    this.notify('脚本超时时间必须大于 0 秒', true);
+                    return;
+                }
+                const pidFiles = draft.pidFilesText.split(/[,，\s]+/).map(item => item.trim()).filter(Boolean);
+                if (!pidFiles.length) {
+                    this.notify('请至少填写一条 PID 文件规则', true);
+                    return;
+                }
+                const scripts = {};
+                this.platforms.forEach(env => {
+                    const item = draft.scripts[env] || {};
+                    const names = {};
+                    if (item.start && item.start.trim()) {
+                        names.start = item.start.trim();
+                    }
+                    if (item.stop && item.stop.trim()) {
+                        names.stop = item.stop.trim();
+                    }
+                    if (Object.keys(names).length) {
+                        scripts[env] = names;
+                    }
+                });
+                this.savingConfig = true;
                 try {
                     const data = await this.request('/api/config', {
                         method: 'PUT',
-                        body: JSON.stringify({rootPath: this.rootDraft.trim()})
+                        body: JSON.stringify({
+                            rootPath: draft.rootPath.trim(),
+                            platform: draft.platform,
+                            timeoutSeconds: Number(draft.timeoutSeconds),
+                            pidFiles,
+                            scripts
+                        })
                     });
                     this.applyConfig(data);
+                    this.configOpen = false;
                     this.detail = null;
                     this.log = null;
                     if (data.exists) {
-                        await this.loadModules(true);
-                        this.notify('根路径已切换：' + data.rootPath);
+                        await this.loadList('');
+                        this.notify('配置已保存：' + data.configFile);
                     } else {
-                        this.modules = [];
                         this.dirs = [];
-                        this.currentModule = '';
-                        this.currentPath = '';
-                        this.notify('目录不存在：' + data.rootPath, true);
+                        this.notify('配置已保存，但根路径不存在：' + data.rootPath, true);
                     }
                 } catch (e) {
                     this.notify(e.message, true);
                 } finally {
-                    this.savingRoot = false;
+                    this.savingConfig = false;
                 }
-            },
-            async savePlatform() {
-                const previous = this.detail ? this.detail.platform : null;
-                this.savingPlatform = true;
-                try {
-                    const data = await this.request('/api/config', {
-                        method: 'PUT',
-                        body: JSON.stringify({platform: this.platform})
-                    });
-                    const target = this.platform;
-                    this.applyConfig(data);
-                    this.notify('执行环境已切换：' + this.platformLabel(target));
-                    this.log = null;
-                    if (this.currentModule) {
-                        await this.loadList(this.currentPath || this.currentModule);
-                    }
-                    if (this.detail) {
-                        const path = this.detail.path;
-                        this.detail = await this.request('/api/detail?path=' + encodeURIComponent(path));
-                    }
-                } catch (e) {
-                    this.platform = previous || this.platform;
-                    this.notify(e.message, true);
-                } finally {
-                    this.savingPlatform = false;
-                }
-            },
-            async loadModules(autoSelect) {
-                this.loadingModules = true;
-                try {
-                    this.modules = await this.request('/api/modules');
-                    this.rootExists = true;
-                    if (!this.modules.length) {
-                        this.currentModule = '';
-                        this.currentPath = '';
-                        this.dirs = [];
-                        this.detail = null;
-                        return;
-                    }
-                    const exists = this.modules.some(item => item.name === this.currentModule);
-                    const target = exists ? this.currentModule : (autoSelect || !this.currentModule
-                        ? this.modules[0].name : '');
-                    if (target) {
-                        this.detail = null;
-                        await this.loadModule(target);
-                    }
-                } catch (e) {
-                    this.notify(e.message, true);
-                } finally {
-                    this.loadingModules = false;
-                }
-            },
-            async loadModule(name) {
-                if (!name) {
-                    return;
-                }
-                this.currentModule = name;
-                this.detail = null;
-                this.log = null;
-                await this.loadList(name);
             },
             async loadList(path) {
                 this.loadingList = true;
                 try {
                     const data = await this.request('/api/list?path=' + encodeURIComponent(path || ''));
-                    this.currentPath = data.path || '';
                     this.dirs = data.dirs || [];
-                    if (this.currentPath) {
-                        this.currentModule = this.currentPath.split('/')[0];
-                    }
                 } catch (e) {
                     this.notify(e.message, true);
                 } finally {
@@ -867,10 +1039,14 @@
                 }
             },
             async refreshList() {
-                if (this.currentModule) {
-                    await this.loadList(this.currentModule);
-                } else {
-                    await this.loadModules(false);
+                await this.loadList('');
+                if (this.detail) {
+                    try {
+                        this.detail = await this.request('/api/detail?path=' + encodeURIComponent(this.detail.path));
+                    } catch (e) {
+                        this.detail = null;
+                        this.notify(e.message, true);
+                    }
                 }
             },
             async openDetail(dir) {
@@ -879,24 +1055,41 @@
                 if (!dir || !dir.path) {
                     return;
                 }
+                this.detail = null;
                 try {
                     this.detail = await this.request('/api/detail?path=' + encodeURIComponent(dir.path));
                 } catch (e) {
                     this.notify(e.message, true);
                 }
             },
-            async runAction(action) {
+            runAction(action) {
                 if (!this.detail || this.busy) {
                     return;
                 }
                 const label = this.labelOf(action);
-                const tip = action === 'delete-pid'
-                    ? '确认清理服务「' + this.detail.name + '」下的 ' + this.pidPatterns + ' 文件？'
-                    : '确认对服务「' + this.detail.name + '」执行' + label
+                this.confirmTitle = '确认' + label;
+                this.confirmText = action === 'delete-pid'
+                    ? '确认删除应用「' + this.detail.name + '」下的 ' + this.detail.pidFiles.join(' / ') + '？'
+                    : '确认对应用「' + this.detail.name + '」执行' + label
                     + '？执行环境：' + this.platformLabel(this.detail.platform);
-                if (!window.confirm(tip)) {
+                this.pendingAction = action;
+            },
+            cancelAction() {
+                this.pendingAction = null;
+            },
+            async confirmAction() {
+                const action = this.pendingAction;
+                this.pendingAction = null;
+                if (!action) {
                     return;
                 }
+                await this.executeAction(action);
+            },
+            async executeAction(action) {
+                if (!this.detail || this.busy) {
+                    return;
+                }
+                const label = this.labelOf(action);
                 this.busy = action;
                 this.log = {
                     action,
@@ -916,7 +1109,7 @@
                     });
                     this.log = Object.assign({}, data, {time: this.now()});
                     this.notify(label + (data.success ? '成功' : '失败'), !data.success);
-                    await this.loadList(this.currentModule);
+                    await this.loadList('');
                     this.detail = await this.request('/api/detail?path=' + encodeURIComponent(path));
                 } catch (e) {
                     this.log = {
