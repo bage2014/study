@@ -1,0 +1,35 @@
+server:
+  port: 8888
+  servlet:
+    session:
+      timeout: 8h
+
+logging:
+  level:
+    root: INFO
+
+study-service-ops:
+  # AVPBC 应用根路径，根下每个子目录即一个应用，如 /data/avpbc/avpbc-pdm-server
+  root-path: /data/avpbc
+  # 默认执行环境：linux / windows / mac，页面可切换
+  platform: linux
+  # 单个脚本执行超时时间（秒）
+  timeout-seconds: 60
+  # 各环境下的 操作 -> 脚本文件名（相对于应用目录）
+  scripts:
+    linux:
+      start: start-service.sh
+      stop: stop-service.sh
+    mac:
+      start: start-service.sh
+      stop: stop-service.sh
+    windows:
+      start: start-service.bat
+      stop: stop-service.bat
+  # "删除PID" 按钮清理的文件（相对应用目录，支持 * 通配；{name} 替换为应用目录名），启停脚本始终不可删除
+  pid-files:
+    - "{name}.pid"
+  # 登录账号
+  auth:
+    username: admin
+    password: Acbd123456

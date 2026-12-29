@@ -1,0 +1,24 @@
+# Maven
+/target/
+
+# Runtime files
+/config.yml
+/logs/
+*.log
+*.pid
+
+# IDE
+.idea/
+*.iml
+*.ipr
+*.iws
+.vscode/
+.settings/
+.classpath
+.project
+.factorypath
+.sts4-cache/
+
+# OS
+.DS_Store
+Thumbs.db
