@@ -1,5 +1,5 @@
 server:
-  port: 8080
+  port: 8888
   servlet:
     session:
       timeout: 8h
@@ -15,6 +15,8 @@ cidi-shell:
   platform: linux
   # 单个脚本执行超时时间（秒）
   timeout-seconds: 60
+  # 启动脚本默认入参，整串原样作为单个参数传给脚本：可写 version=1.1.3-SNAPSHOT.jar，也可只写 1.1.3-SNAPSHOT.jar
+  default-arg: "version=1.1.3-SNAPSHOT.jar"
   # 各环境下的 操作 -> 脚本文件名（相对于应用目录）
   scripts:
     linux:

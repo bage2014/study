@@ -3,10 +3,6 @@ package com.example.cidi.config;
 import com.example.cidi.support.OperationLogger;
 import com.example.cidi.web.ApiResult;
 import com.fasterxml.jackson.databind.ObjectMapper;
-import jakarta.servlet.FilterChain;
-import jakarta.servlet.ServletException;
-import jakarta.servlet.http.HttpServletRequest;
-import jakarta.servlet.http.HttpServletResponse;
 import org.springframework.boot.context.properties.EnableConfigurationProperties;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
@@ -23,11 +19,14 @@ import org.springframework.security.web.SecurityFilterChain;
 import org.springframework.security.web.authentication.www.BasicAuthenticationFilter;
 import org.springframework.security.web.csrf.CookieCsrfTokenRepository;
 import org.springframework.security.web.csrf.CsrfToken;
-import org.springframework.security.web.csrf.CsrfTokenRequestAttributeHandler;
 import org.springframework.security.web.util.matcher.AntPathRequestMatcher;
 import org.springframework.security.web.util.matcher.RequestMatcher;
 import org.springframework.web.filter.OncePerRequestFilter;
 
+import javax.servlet.FilterChain;
+import javax.servlet.ServletException;
+import javax.servlet.http.HttpServletRequest;
+import javax.servlet.http.HttpServletResponse;
 import java.io.IOException;
 
 @Configuration
@@ -40,15 +39,16 @@ public class SecurityConfig {
                                                    OperationLogger operationLogger) throws Exception {
         RequestMatcher apiMatcher = new AntPathRequestMatcher("/api/**");
         http
-                .authorizeHttpRequests(auth -> auth
-                        .requestMatchers("/login", "/login.html", "/favicon.ico").permitAll()
+                .authorizeRequests(auth -> auth
+                        .antMatchers("/login", "/login.html", "/favicon.ico").permitAll()
                         .anyRequest().authenticated())
                 .formLogin(form -> form
                         .loginPage("/login.html")
                         .loginProcessingUrl("/login")
                         // 页面用 fetch 提交登录：成功/失败都返回 JSON，页面无需整页刷新，可保留已填账号
                         .successHandler((request, response, authentication) -> {
-                            operationLogger.success("LOGIN_SUCCESS", authentication.getName(), "登录成功");
+                            operationLogger.success("LOGIN_SUCCESS", "-",
+                                    "账号=" + authentication.getName() + " 登录成功");
                             if (isAjax(request)) {
                                 writeJson(objectMapper, response, HttpStatus.OK, ApiResult.ok(null));
                             } else {
@@ -56,8 +56,9 @@ public class SecurityConfig {
                             }
                         })
                         .failureHandler((request, response, exception) -> {
-                            operationLogger.failure("LOGIN_FAILED", request.getParameter("username"),
-                                    "登录失败：" + exception.getClass().getSimpleName());
+                            operationLogger.failure("LOGIN_FAILED", "-",
+                                    "账号=" + request.getParameter("username")
+                                            + " 登录失败：" + exception.getClass().getSimpleName());
                             if (isAjax(request)) {
                                 writeJson(objectMapper, response, HttpStatus.UNAUTHORIZED,
                                         ApiResult.fail("账号或密码不正确"));
@@ -72,10 +73,8 @@ public class SecurityConfig {
                         .permitAll())
                 .csrf(csrf -> csrf
                         .csrfTokenRepository(CookieCsrfTokenRepository.withHttpOnlyFalse())
-                        // 前端直接读 Cookie 原文放进请求头，这里按原文校验，不做 XOR 编码
-                        .csrfTokenRequestHandler(new CsrfTokenRequestAttributeHandler())
                         // 静态登录页无法渲染 CSRF token，仅对登录提交放行
-                        .ignoringRequestMatchers("/login"))
+                        .ignoringAntMatchers("/login"))
                 .exceptionHandling(ex -> ex
                         .defaultAuthenticationEntryPointFor(
                                 new org.springframework.security.web.authentication.HttpStatusEntryPoint(HttpStatus.UNAUTHORIZED),

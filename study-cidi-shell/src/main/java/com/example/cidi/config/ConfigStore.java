@@ -1,6 +1,6 @@
 package com.example.cidi.config;
 
-import jakarta.annotation.PostConstruct;
+import javax.annotation.PostConstruct;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.springframework.stereotype.Component;
@@ -17,6 +17,8 @@ import java.nio.file.Files;
 import java.nio.file.Path;
 import java.nio.file.Paths;
 import java.util.ArrayList;
+import java.util.Arrays;
+import java.util.HashSet;
 import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Locale;
@@ -33,7 +35,8 @@ public class ConfigStore {
 
     private static final String ROOT_KEY = "cidi-shell";
 
-    private static final Set<String> SUPPORTED_PLATFORMS = Set.of("linux", "windows", "mac");
+    private static final Set<String> SUPPORTED_PLATFORMS =
+            new HashSet<>(Arrays.asList("linux", "windows", "mac"));
 
     private final ShellConfig config;
 
@@ -64,7 +67,7 @@ public class ConfigStore {
                 return;
             }
             String rootPath = text(data.get("root-path"));
-            if (rootPath != null && !rootPath.isBlank()) {
+            if (rootPath != null && !rootPath.trim().isEmpty()) {
                 config.setRootPath(rootPath);
             }
             String platform = text(data.get("platform"));
@@ -77,8 +80,12 @@ public class ConfigStore {
                 }
             }
             Object timeout = data.get("timeout-seconds");
-            if (timeout instanceof Number number && number.intValue() > 0) {
-                config.setTimeoutSeconds(number.intValue());
+            if (timeout instanceof Number && ((Number) timeout).intValue() > 0) {
+                config.setTimeoutSeconds(((Number) timeout).intValue());
+            }
+            String defaultArg = text(data.get("default-arg"));
+            if (defaultArg != null) {
+                config.setDefaultArg(defaultArg);
             }
             List<String> pidFiles = textList(data.get("pid-files"));
             if (!pidFiles.isEmpty()) {
@@ -88,6 +95,8 @@ public class ConfigStore {
             if (!scripts.isEmpty()) {
                 config.setScripts(scripts);
             }
+            // config.yml 可能只写了部分环境/操作，缺失项用内置默认值补齐
+            config.applyDefaults();
             LOG.info("已加载持久化配置：{}", file);
         } catch (IOException e) {
             LOG.warn("读取配置文件失败，已忽略：{}，原因：{}", file, e.getMessage());
@@ -100,6 +109,7 @@ public class ConfigStore {
         data.put("root-path", config.getRootPath());
         data.put("platform", config.getPlatform());
         data.put("timeout-seconds", config.getTimeoutSeconds());
+        data.put("default-arg", config.getDefaultArg());
         data.put("scripts", config.getScripts());
         data.put("pid-files", config.getPidFiles());
         Map<String, Object> root = new LinkedHashMap<>();
@@ -136,10 +146,10 @@ public class ConfigStore {
 
     private List<String> textList(Object value) {
         List<String> result = new ArrayList<>();
-        if (value instanceof List<?> list) {
-            for (Object item : list) {
+        if (value instanceof List<?>) {
+            for (Object item : (List<?>) value) {
                 String text = text(item);
-                if (text != null && !text.isBlank()) {
+                if (text != null && !text.trim().isEmpty()) {
                     result.add(text);
                 }
             }
@@ -161,7 +171,7 @@ public class ConfigStore {
             Map<String, String> names = new LinkedHashMap<>();
             actions.forEach((action, scriptName) -> {
                 String text = text(scriptName);
-                if (text != null && !text.isBlank()) {
+                if (text != null && !text.trim().isEmpty()) {
                     names.put(action, text);
                 }
             });

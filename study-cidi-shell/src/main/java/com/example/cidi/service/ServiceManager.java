@@ -12,6 +12,7 @@ import java.nio.file.Files;
 import java.nio.file.Path;
 import java.nio.file.Paths;
 import java.util.ArrayList;
+import java.util.Arrays;
 import java.util.Comparator;
 import java.util.LinkedHashMap;
 import java.util.LinkedHashSet;
@@ -19,6 +20,7 @@ import java.util.List;
 import java.util.Locale;
 import java.util.Map;
 import java.util.Set;
+import java.util.stream.Collectors;
 import java.util.stream.Stream;
 
 /**
@@ -29,7 +31,7 @@ import java.util.stream.Stream;
 public class ServiceManager {
 
     private static final Set<String> SUPPORTED_PLATFORMS =
-            new LinkedHashSet<>(List.of("linux", "windows", "mac"));
+            new LinkedHashSet<>(Arrays.asList("linux", "windows", "mac"));
 
     public static final String ACTION_START = "start";
     public static final String ACTION_STOP = "stop";
@@ -54,22 +56,25 @@ public class ServiceManager {
     }
 
     public ShellDtos.ConfigVO currentConfig() {
+        config.applyDefaults();
         return new ShellDtos.ConfigVO(config.getRootPath(), rootExists(), config.getPlatform(),
-                new ArrayList<>(SUPPORTED_PLATFORMS), config.getTimeoutSeconds(), config.getScripts(),
+                new ArrayList<>(SUPPORTED_PLATFORMS), config.getTimeoutSeconds(),
+                config.getDefaultArg(), config.getScripts(),
                 config.getPidFiles(), configStore.filePath(), operationLogger.currentUser());
     }
 
     /** 修改配置并写入 config.yml，重启后依然生效 */
     public ShellDtos.ConfigVO updateConfig(String rootPath, String platform, Integer timeoutSeconds,
+                                           String defaultArg,
                                            List<String> pidFiles,
                                            Map<String, Map<String, String>> scripts) {
         List<String> changes = new ArrayList<>();
-        if (rootPath != null && !rootPath.isBlank()) {
+        if (rootPath != null && !rootPath.trim().isEmpty()) {
             String value = rootPath.trim();
             config.setRootPath(value);
             changes.add("rootPath=" + value);
         }
-        if (platform != null && !platform.isBlank()) {
+        if (platform != null && !platform.trim().isEmpty()) {
             String value = platform.trim().toLowerCase(Locale.ROOT);
             if (!SUPPORTED_PLATFORMS.contains(value)) {
                 throw new IllegalArgumentException("不支持的环境：" + platform);
@@ -84,11 +89,17 @@ public class ServiceManager {
             config.setTimeoutSeconds(timeoutSeconds);
             changes.add("timeoutSeconds=" + timeoutSeconds);
         }
+        if (defaultArg != null) {
+            String value = defaultArg.trim();
+            checkArgValue(value);
+            config.setDefaultArg(value);
+            changes.add("defaultArg=" + value);
+        }
         if (pidFiles != null) {
             List<String> cleaned = pidFiles.stream()
-                    .filter(pattern -> pattern != null && !pattern.isBlank())
+                    .filter(pattern -> pattern != null && !pattern.trim().isEmpty())
                     .map(String::trim)
-                    .toList();
+                    .collect(Collectors.toList());
             if (cleaned.isEmpty()) {
                 throw new IllegalArgumentException("PID 文件规则不能为空");
             }
@@ -105,7 +116,7 @@ public class ServiceManager {
                 Map<String, String> names = new LinkedHashMap<>();
                 if (actions != null) {
                     actions.forEach((action, scriptName) -> {
-                        if (scriptName != null && !scriptName.isBlank()) {
+                        if (scriptName != null && !scriptName.trim().isEmpty()) {
                             names.put(action.trim().toLowerCase(Locale.ROOT), scriptName.trim());
                         }
                     });
@@ -117,10 +128,13 @@ public class ServiceManager {
             config.setScripts(cleaned);
             changes.add("scripts=" + cleaned);
         }
+        // 未填写的环境/操作补齐默认值，避免保存后配置弹层出现空输入框
+        config.applyDefaults();
         if (!changes.isEmpty()) {
             configStore.save();
-            operationLogger.success("CONFIG_SAVE", configStore.filePath(),
-                    "exists=" + rootExists() + " " + String.join(" ", changes));
+            operationLogger.success("CONFIG_SAVE", "-",
+                    "file=" + configStore.filePath() + " exists=" + rootExists()
+                            + " " + String.join(" ", changes));
         }
         return currentConfig();
     }
@@ -165,7 +179,7 @@ public class ServiceManager {
         return files;
     }
 
-    public ShellDtos.ActionVO action(String relativePath, String action) {
+    public ShellDtos.ActionVO action(String relativePath, String action, String arg) {
         String key = action == null ? "" : action.trim().toLowerCase(Locale.ROOT);
         if (ACTION_DELETE_PID.equals(key)) {
             return deletePid(relativePath);
@@ -179,10 +193,10 @@ public class ServiceManager {
             }
             Map<String, String> names = config.scriptNames(platform);
             String scriptName = names.get(key);
-            if (scriptName == null || scriptName.isBlank()) {
+            if (scriptName == null || scriptName.trim().isEmpty()) {
                 throw new IllegalArgumentException("当前环境（" + platform + "）未配置操作：" + action);
             }
-            return runSingle(key, scriptName, serviceDir, target, platform);
+            return runSingle(key, scriptName, serviceDir, target, platform, actionArgs(key, arg));
         } catch (RuntimeException e) {
             operationLogger.failure(key.toUpperCase(Locale.ROOT), target,
                     "platform=" + platform + " error=" + e.getMessage());
@@ -190,10 +204,39 @@ public class ServiceManager {
         }
     }
 
+    /** 启动动作把入参整串作为一个参数传给脚本（如 version=1.1.3-SNAPSHOT.jar 或 1.1.3-SNAPSHOT.jar）；为空则不传参数 */
+    private List<String> actionArgs(String key, String arg) {
+        List<String> args = new ArrayList<>();
+        if (!ACTION_START.equals(key)) {
+            return args;
+        }
+        String value = arg == null ? "" : arg.trim();
+        if (value.isEmpty()) {
+            return args;
+        }
+        checkArgValue(value);
+        args.add(value);
+        return args;
+    }
+
+    /** 入参最终作为单个脚本参数传入，禁止换行等控制字符，避免污染日志 */
+    private void checkArgValue(String arg) {
+        if (arg == null) {
+            return;
+        }
+        for (char ch : arg.toCharArray()) {
+            if (Character.isISOControl(ch)) {
+                throw new IllegalArgumentException("启动参数不能包含换行等控制字符");
+            }
+        }
+    }
+
     private ShellDtos.ActionVO runSingle(String key, String scriptName, Path serviceDir,
-                                         String target, String platform) {
-        ShellExecutor.ExecResult result = executor.run(scriptOf(serviceDir, scriptName), platform);
+                                         String target, String platform, List<String> args) {
+        ShellExecutor.ExecResult result = executor.run(scriptOf(serviceDir, scriptName), platform, args);
+        String params = String.join(" ", args);
         String detail = "platform=" + platform + " script=" + scriptName
+                + (params.isEmpty() ? "" : " params=" + params)
                 + " exitCode=" + result.exitCode() + " durationMs=" + result.durationMs()
                 + " command=" + result.command();
         if (result.exitCode() == 0) {
@@ -202,7 +245,7 @@ public class ServiceManager {
             operationLogger.failure(key.toUpperCase(Locale.ROOT), target,
                     detail + " output=" + result.output());
         }
-        return new ShellDtos.ActionVO(key, scriptName, platform, result.exitCode() == 0,
+        return new ShellDtos.ActionVO(key, scriptName, params, platform, result.exitCode() == 0,
                 result.exitCode(), result.durationMs(), result.output());
     }
 
@@ -233,7 +276,7 @@ public class ServiceManager {
             }
             if (matched.isEmpty()) {
                 operationLogger.success("DELETE_PID", target, "pattern=" + patternText + " deleted=0");
-                return new ShellDtos.ActionVO(ACTION_DELETE_PID, patternText, config.getPlatform(),
+                return new ShellDtos.ActionVO(ACTION_DELETE_PID, patternText, "", config.getPlatform(),
                         true, 0, 0L, "未发现 pid 文件（" + patternText + "）");
             }
             StringBuilder output = new StringBuilder();
@@ -243,7 +286,7 @@ public class ServiceManager {
             }
             operationLogger.success("DELETE_PID", target,
                     "pattern=" + patternText + " deleted=" + matched.size() + " files=" + matched);
-            return new ShellDtos.ActionVO(ACTION_DELETE_PID, patternText, config.getPlatform(),
+            return new ShellDtos.ActionVO(ACTION_DELETE_PID, patternText, "", config.getPlatform(),
                     true, 0, 0L, output.toString());
         } catch (IOException e) {
             operationLogger.failure("DELETE_PID", target, "error=" + e.getMessage());
@@ -258,9 +301,9 @@ public class ServiceManager {
     private List<String> pidPatterns(Path serviceDir) {
         String appName = serviceDir.getFileName().toString();
         return config.getPidFiles().stream()
-                .filter(pattern -> pattern != null && !pattern.isBlank())
+                .filter(pattern -> pattern != null && !pattern.trim().isEmpty())
                 .map(pattern -> pattern.trim().replace(APP_NAME_PLACEHOLDER, appName))
-                .toList();
+                .collect(Collectors.toList());
     }
 
     private boolean matchesPidPattern(List<String> patterns, Path path) {
@@ -315,7 +358,7 @@ public class ServiceManager {
     }
 
     private boolean scriptExists(Path serviceDir, String scriptName) {
-        return scriptName != null && !scriptName.isBlank()
+        return scriptName != null && !scriptName.trim().isEmpty()
                 && Files.isRegularFile(serviceDir.resolve(scriptName).normalize());
     }
 

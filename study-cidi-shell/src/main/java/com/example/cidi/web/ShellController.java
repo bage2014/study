@@ -1,5 +1,6 @@
 package com.example.cidi.web;
 
+import com.example.cidi.service.OperationLogService;
 import com.example.cidi.service.ServiceManager;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PostMapping;
@@ -17,9 +18,11 @@ import java.util.Map;
 public class ShellController {
 
     private final ServiceManager serviceManager;
+    private final OperationLogService operationLogService;
 
-    public ShellController(ServiceManager serviceManager) {
+    public ShellController(ServiceManager serviceManager, OperationLogService operationLogService) {
         this.serviceManager = serviceManager;
+        this.operationLogService = operationLogService;
     }
 
     /** 当前配置：根路径、执行环境、超时、各环境脚本、pid 规则、登录账号 */
@@ -31,8 +34,8 @@ public class ShellController {
     /** 修改配置，保存后写入 config.yml */
     @PutMapping("/config")
     public ApiResult<ShellDtos.ConfigVO> updateConfig(@RequestBody ConfigRequest request) {
-        return ApiResult.ok(serviceManager.updateConfig(request.rootPath(), request.platform(),
-                request.timeoutSeconds(), request.pidFiles(), request.scripts()));
+        return ApiResult.ok(serviceManager.updateConfig(request.rootPath, request.platform,
+                request.timeoutSeconds, request.defaultArg, request.pidFiles, request.scripts));
     }
 
     /** 列出根路径下的应用，path 为空时即根路径 */
@@ -47,17 +50,47 @@ public class ShellController {
         return ApiResult.ok(serviceManager.detail(path));
     }
 
-    /** 执行启动/停止，或删除PID */
+    /** 执行启动/停止（启动可带参数），或删除PID */
     @PostMapping("/action")
     public ApiResult<ShellDtos.ActionVO> action(@RequestBody ActionRequest request) {
-        return ApiResult.ok(serviceManager.action(request.path(), request.action()));
+        return ApiResult.ok(serviceManager.action(request.path, request.action, request.arg));
     }
 
-    public record ConfigRequest(String rootPath, String platform, Integer timeoutSeconds,
-                                List<String> pidFiles,
-                                Map<String, Map<String, String>> scripts) {
+    /** 查询近 7 天的操作日志，可按应用过滤 */
+    @GetMapping("/logs")
+    public ApiResult<ShellDtos.LogsVO> logs(@RequestParam(defaultValue = "") String date,
+                                            @RequestParam(defaultValue = "") String app) {
+        return ApiResult.ok(operationLogService.query(date, app));
     }
 
-    public record ActionRequest(String path, String action) {
+    /** 清理预览：统计 7 天前的 operation / cidi-shell 日志文件 */
+    @GetMapping("/logs/cleanup")
+    public ApiResult<ShellDtos.LogCleanupVO> previewCleanup() {
+        return ApiResult.ok(operationLogService.previewCleanup());
+    }
+
+    /** 删除 7 天前的日志文件 */
+    @PostMapping("/logs/cleanup")
+    public ApiResult<ShellDtos.LogCleanupVO> cleanupLogs() {
+        return ApiResult.ok(operationLogService.cleanup());
+    }
+
+    /** 页面提交的配置内容 */
+    public static class ConfigRequest {
+
+        public String rootPath;
+        public String platform;
+        public Integer timeoutSeconds;
+        public String defaultArg;
+        public List<String> pidFiles;
+        public Map<String, Map<String, String>> scripts;
+    }
+
+    /** 页面提交的操作内容，arg 为本次启动脚本入参（仅启动时使用） */
+    public static class ActionRequest {
+
+        public String path;
+        public String action;
+        public String arg;
     }
 }

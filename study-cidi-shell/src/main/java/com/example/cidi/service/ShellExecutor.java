@@ -31,8 +31,8 @@ public class ShellExecutor {
         this.processCharset = resolveProcessCharset();
     }
 
-    public ExecResult run(Path script, String platform) {
-        List<String> command = buildCommand(script, platform);
+    public ExecResult run(Path script, String platform, List<String> args) {
+        List<String> command = buildCommand(script, platform, args);
         ProcessBuilder builder = new ProcessBuilder(command)
                 // 工作目录设为脚本所在目录，脚本内部即可只写相对路径
                 .directory(script.getParent().toFile())
@@ -66,7 +66,7 @@ public class ShellExecutor {
                 System.currentTimeMillis() - startAt);
     }
 
-    private List<String> buildCommand(Path script, String platform) {
+    private List<String> buildCommand(Path script, String platform, List<String> args) {
         String fileName = script.getFileName().toString();
         String lower = fileName.toLowerCase(Locale.ROOT);
         List<String> command = new ArrayList<>();
@@ -91,6 +91,14 @@ public class ShellExecutor {
             }
         }
         command.add(script.toString());
+        if (args != null) {
+            for (String arg : args) {
+                if (arg != null && !arg.trim().isEmpty()) {
+                    // 启动参数整串作为脚本的入参，如 start-service.sh version=1.1.3-SNAPSHOT.jar
+                    command.add(arg);
+                }
+            }
+        }
         return command;
     }
 
@@ -115,7 +123,7 @@ public class ShellExecutor {
 
     private Charset resolveProcessCharset() {
         String nativeEncoding = System.getProperty("native.encoding");
-        if (nativeEncoding != null && !nativeEncoding.isBlank()) {
+        if (nativeEncoding != null && !nativeEncoding.trim().isEmpty()) {
             try {
                 return Charset.forName(nativeEncoding);
             } catch (Exception ignored) {
@@ -125,6 +133,35 @@ public class ShellExecutor {
         return StandardCharsets.UTF_8;
     }
 
-    public record ExecResult(String command, int exitCode, String output, long durationMs) {
+    /** 一次脚本执行的结果 */
+    public static class ExecResult {
+
+        private final String command;
+        private final int exitCode;
+        private final String output;
+        private final long durationMs;
+
+        public ExecResult(String command, int exitCode, String output, long durationMs) {
+            this.command = command;
+            this.exitCode = exitCode;
+            this.output = output;
+            this.durationMs = durationMs;
+        }
+
+        public String command() {
+            return command;
+        }
+
+        public int exitCode() {
+            return exitCode;
+        }
+
+        public String output() {
+            return output;
+        }
+
+        public long durationMs() {
+            return durationMs;
+        }
     }
 }

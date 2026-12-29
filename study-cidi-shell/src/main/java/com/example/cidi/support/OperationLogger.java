@@ -1,6 +1,6 @@
 package com.example.cidi.support;
 
-import jakarta.servlet.http.HttpServletRequest;
+import javax.servlet.http.HttpServletRequest;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.springframework.security.core.Authentication;
@@ -17,12 +17,12 @@ public class OperationLogger {
 
     private static final Logger LOG = LoggerFactory.getLogger("OPERATION");
 
-    public void success(String action, String target, String detail) {
-        write("SUCCESS", action, target, detail);
+    public void success(String action, String app, String detail) {
+        write("SUCCESS", action, app, detail);
     }
 
-    public void failure(String action, String target, String detail) {
-        write("FAILED", action, target, detail);
+    public void failure(String action, String app, String detail) {
+        write("FAILED", action, app, detail);
     }
 
     public String currentUser() {
@@ -33,16 +33,17 @@ public class OperationLogger {
         return authentication.getName();
     }
 
-    private void write(String result, String action, String target, String detail) {
-        LOG.info("result={} user={} ip={} action={} target={} detail={}",
-                result, currentUser(), clientIp(), action, display(target), flatten(detail));
+    private void write(String result, String action, String app, String detail) {
+        LOG.info("result={} user={} ip={} action={} app={} detail={}",
+                result, currentUser(), clientIp(), action, display(app), flatten(detail));
     }
 
     private String clientIp() {
-        if (RequestContextHolder.getRequestAttributes() instanceof ServletRequestAttributes attributes) {
-            HttpServletRequest request = attributes.getRequest();
+        Object attributes = RequestContextHolder.getRequestAttributes();
+        if (attributes instanceof ServletRequestAttributes) {
+            HttpServletRequest request = ((ServletRequestAttributes) attributes).getRequest();
             String forwarded = request.getHeader("X-Forwarded-For");
-            if (forwarded != null && !forwarded.isBlank()) {
+            if (forwarded != null && !forwarded.trim().isEmpty()) {
                 return forwarded.split(",")[0].trim();
             }
             return request.getRemoteAddr();
@@ -50,12 +51,12 @@ public class OperationLogger {
         return "-";
     }
 
-    private String display(String target) {
-        return target == null || target.isBlank() ? "/" : target;
+    private String display(String app) {
+        return app == null || app.trim().isEmpty() ? "-" : app;
     }
 
     private String flatten(String detail) {
-        if (detail == null || detail.isBlank()) {
+        if (detail == null || detail.trim().isEmpty()) {
             return "-";
         }
         return detail.replace("\r", " ").replace("\n", " ").trim();
