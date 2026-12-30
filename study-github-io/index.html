@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>bage2014 · 技术驱动</title>
+    <meta
+      name="description"
+      content="bage2014 的技术面试知识库：按菜单模块整理后端与计算机基础要点，包含原理、对比、常见追问与代码示例。"
+    />
+    <meta name="theme-color" content="#ffffff" />
+    <link rel="icon" type="image/svg+xml" href="./assets/favicon.svg" />
+
+    <link rel="stylesheet" href="./vendor/highlight-github.min.css" />
+    <link rel="stylesheet" href="./assets/css/base.css" />
+    <link rel="stylesheet" href="./assets/css/layout.css" />
+    <link rel="stylesheet" href="./assets/css/markdown.css" />
+
+    <script type="importmap">
+      {
+        "imports": {
+          "vue": "./vendor/vue.esm-browser.prod.js",
+          "vue-router": "./vendor/vue-router.esm-browser.js",
+          "vue-i18n": "./vendor/vue-i18n.esm-browser.prod.js",
+          "@vue/devtools-api": "./vendor/devtools-api/index.js",
+          "marked": "./vendor/marked.esm.js"
+        }
+      }
+    </script>
+    <script defer src="./vendor/highlight.min.js"></script>
+    <script type="module" src="./js/main.js"></script>
+  </head>
+
+  <body>
+    <div id="app"></div>
+    <script>
+      // 源码版依赖 ES Module 与 fetch，file:// 下会被浏览器拦截，这里给出可执行的替代方案
+      setTimeout(function () {
+        var app = document.getElementById('app')
+        if (location.protocol !== 'file:' || !app || app.hasChildNodes()) return
+        app.innerHTML =
+          '<div style="max-width:560px;margin:96px auto;padding:0 24px;font-family:-apple-system,\'Segoe UI\',sans-serif;color:#334155;line-height:1.9">' +
+          '<h1 style="font-size:20px;color:#0f172a">请通过 HTTP 访问，或打开 dist/index.html</h1>' +
+          '<p>浏览器会拦截 file:// 下的 ES Module 与内容请求，所以直接双击源码里的 index.html 无法运行。</p>' +
+          '<p>方式一：在项目根目录执行 <code>python -m http.server 5173</code>，访问 http://127.0.0.1:5173/</p>' +
+          '<p>方式二：双击 <code>dist/index.html</code>，那里已经把脚本和文章打包，可以直接离线打开。</p>' +
+          '</div>'
+      }, 800)
+    </script>
+    <noscript>
+      <p style="padding: 48px; text-align: center; font-family: sans-serif">
+        本站需要启用 JavaScript 才能正常浏览。
+      </p>
+    </noscript>
+  </body>
+</html>

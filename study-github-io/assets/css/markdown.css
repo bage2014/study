@@ -1,0 +1,258 @@
+/* ==========================================================================
+   Markdown 正文排版
+   ========================================================================== */
+
+.prose {
+  padding: 34px 0 8px;
+  color: #344054;
+  font-size: 15.5px;
+  line-height: 1.9;
+  word-break: break-word;
+}
+
+.prose > :first-child {
+  margin-top: 0;
+}
+
+.prose h2 {
+  margin: 46px 0 16px;
+  padding-bottom: 10px;
+  border-bottom: 1px solid var(--border);
+  color: var(--text);
+  font-size: 22px;
+  letter-spacing: -0.01em;
+  line-height: 1.4;
+  scroll-margin-top: 92px;
+}
+
+.prose h3 {
+  margin: 32px 0 12px;
+  color: var(--text);
+  font-size: 17px;
+  line-height: 1.5;
+  scroll-margin-top: 92px;
+}
+
+.prose h4 {
+  margin: 24px 0 10px;
+  color: var(--text);
+  font-size: 15.5px;
+}
+
+.prose p {
+  margin: 14px 0;
+}
+
+.prose strong {
+  color: var(--text);
+  font-weight: 600;
+}
+
+.prose em {
+  color: var(--text-secondary);
+}
+
+.prose a {
+  color: var(--brand);
+  text-decoration: underline;
+  text-decoration-color: rgba(37, 99, 235, 0.35);
+  text-underline-offset: 3px;
+}
+
+.prose a:hover {
+  text-decoration-color: var(--brand);
+}
+
+.prose ul,
+.prose ol {
+  margin: 14px 0;
+  padding-left: 22px;
+}
+
+.prose ul {
+  list-style: disc;
+}
+
+.prose ol {
+  list-style: decimal;
+}
+
+.prose li {
+  margin: 7px 0;
+}
+
+.prose li::marker {
+  color: #9aa5b8;
+}
+
+.prose li > ul,
+.prose li > ol {
+  margin: 6px 0;
+}
+
+.prose blockquote {
+  margin: 22px 0;
+  padding: 14px 18px;
+  border-left: 3px solid var(--brand);
+  border-radius: 0 10px 10px 0;
+  background: var(--brand-soft);
+  color: #33415c;
+}
+
+.prose blockquote p {
+  margin: 6px 0;
+}
+
+.prose blockquote p:first-child {
+  margin-top: 0;
+}
+
+.prose blockquote p:last-child {
+  margin-bottom: 0;
+}
+
+.prose hr {
+  margin: 36px 0;
+  border: none;
+  border-top: 1px solid var(--border);
+}
+
+.prose code {
+  padding: 2px 5px;
+  border: 1px solid #e7ebf2;
+  border-radius: 5px;
+  background: #f2f4f8;
+  color: #1d2939;
+  font-family: var(--font-mono);
+  font-size: 0.86em;
+}
+
+.prose pre {
+  margin: 0;
+  padding: 16px 16px 18px;
+  overflow-x: auto;
+  background: transparent;
+}
+
+.prose pre code {
+  padding: 0;
+  border: none;
+  background: none;
+  color: #24292f;
+  font-size: 13px;
+  line-height: 1.75;
+  white-space: pre;
+}
+
+.prose .hljs {
+  padding: 0;
+  background: transparent;
+}
+
+.prose img {
+  margin: 20px 0;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+}
+
+.prose input[type="checkbox"] {
+  margin-right: 6px;
+  accent-color: var(--brand);
+}
+
+.prose .table-wrap {
+  margin: 20px 0;
+  overflow-x: auto;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+}
+
+.prose table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 13.5px;
+  line-height: 1.7;
+}
+
+.prose th {
+  background: var(--bg-subtle);
+  color: var(--text);
+  font-weight: 600;
+  text-align: left;
+  white-space: nowrap;
+}
+
+.prose th,
+.prose td {
+  padding: 10px 14px;
+  border-bottom: 1px solid var(--border);
+  vertical-align: top;
+}
+
+.prose tbody tr:last-child td {
+  border-bottom: none;
+}
+
+.prose tbody tr:hover {
+  background: #fcfdff;
+}
+
+/* ---------- 代码块 ---------- */
+
+.code-block {
+  margin: 20px 0;
+  overflow: hidden;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  background: #fbfcfe;
+}
+
+.code-block__bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 6px 8px 6px 14px;
+  border-bottom: 1px solid var(--border);
+  background: #f5f8fc;
+  color: var(--text-muted);
+  font-family: var(--font-mono);
+  font-size: 11.5px;
+}
+
+.code-block__lang {
+  letter-spacing: 0.04em;
+  text-transform: lowercase;
+}
+
+.code-block__copy {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 26px;
+  height: 24px;
+  border-radius: var(--radius-xs);
+  color: var(--text-muted);
+  transition: background 0.16s var(--ease), color 0.16s var(--ease);
+}
+
+.code-block__copy:hover {
+  background: #e8eef7;
+  color: var(--text);
+}
+
+@media (max-width: 640px) {
+  .prose {
+    font-size: 15px;
+    padding-top: 24px;
+  }
+
+  .prose h2 {
+    margin-top: 36px;
+    font-size: 20px;
+  }
+
+  .prose pre code {
+    font-size: 12.5px;
+  }
+}
