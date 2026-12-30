@@ -165,32 +165,46 @@
 
 ```
 study-idea/
-├── PROFILE/                           # 个人信息档案
-├── TREND_2026.md                      # 2026年技术趋势分析
+├── .gitignore                          # Git 忽略规则（全局）
+├── .traeignore                         # Trae 忽略规则（全局）
+├── PROFILE/                            # 个人信息档案
+├── TREND_2026.md                       # 2026年技术趋势分析
 ├── MARKET_RESEARCH.md                  # 市场调研分析报告
-├── side-hustle-001-tech-blog/         # 技术博客与知识付费
-├── side-hustle-002-tech-consulting/   # 企业技术咨询服务
-├── side-hustle-003-automation-scripts/# 自动化脚本开发服务
-├── side-hustle-005-open-source/       # 开源项目维护与赞助
-├── side-hustle-006-ai-content-assistant/ # AI内容创作助手
-├── side-hustle-010-ai-image-generator/ # AI图像生成平台
-├── side-hustle-015-short-video-agency/ # 短视频代运营服务
-├── side-hustle-016-niche-ecommerce/   # 垂直领域电商平台
-├── side-hustle-018-ai-agent-custom/   # AI Agent定制服务
-├── side-hustle-019-mcp-tools/         # MCP工具开发
-├── side-hustle-020-rag-saas/          # RAG知识库SaaS
-├── side-hustle-021-dev-tools/         # 开发者工具
-├── side-hustle-022-ai-workflow/       # AI工作流自动化平台
-├── side-hustle-023-saas-micro/        # SaaS微产品
-├── side-hustle-024-github-practices/ # GitHub应用实践与生态变现（开源矩阵）
-├── side-hustle-025-github-marketplace/ # GitHub Marketplace商业应用与Action
-├── side-hustle-026-github-education/  # 基于GitHub的Java教育学习产品
-├── side-hustle-027-jetbrains-plugins/ # JetBrains Marketplace插件开发
-├── side-hustle-028-api-as-a-service/  # API即服务（按调用计费）
-├── side-hustle-029-tech-ebook-codebundle/ # 技术电子书+代码包数字商品
-├── side-hustle-030-ai-weekly-report/  # AI周报生成器（SaaS微产品）
-├── AI_SIDE_HUSTLE_ANALYSIS.md             # AI赋能副业 & 产品经理视角分析
-└── SUMMARY.md                         # 汇总文档
+├── DECISION_MATRIX.md                  # 副业方向决策矩阵
+├── AI_SIDE_HUSTLE_ANALYSIS.md          # AI赋能副业 & 产品经理视角分析
+├── SUMMARY.md                          # 汇总文档
+└── auto/                               # 业务项目集合（所有落地项目）
+    ├── idea-001-ai-customer-service/   # AI智能客服助手
+    ├── side-hustle-001-tech-blog/      # 技术博客与知识付费
+    ├── side-hustle-002-tech-consulting/# 企业技术咨询服务
+    ├── side-hustle-003-automation-scripts/ # 自动化脚本开发服务
+    ├── side-hustle-004-online-courses/ # 在线编程课程讲师
+    ├── side-hustle-005-open-source/    # 开源项目维护与赞助
+    ├── side-hustle-006-ai-content-assistant/ # AI内容创作助手
+    ├── side-hustle-007-short-video-tools/ # 短视频自动化剪辑工具
+    ├── side-hustle-008-mini-program-local/ # 本地生活服务小程序
+    ├── side-hustle-009-ai-learning-assistant/ # AI学习助手
+    ├── side-hustle-010-ai-image-generator/ # AI图像生成平台
+    ├── side-hustle-011-mini-program-task/ # 任务协作小程序
+    ├── side-hustle-012-app-health-tracker/ # 健康管理APP
+    ├── side-hustle-013-mini-program-pet/ # 宠物服务小程序
+    ├── side-hustle-014-knowledge-podcast/ # 知识付费播客平台
+    ├── side-hustle-015-short-video-agency/ # 短视频代运营服务
+    ├── side-hustle-016-niche-ecommerce/ # 垂直领域电商平台
+    ├── side-hustle-017-educational-games/ # 教育游戏平台
+    ├── side-hustle-018-ai-agent-custom/ # AI Agent定制服务
+    ├── side-hustle-019-mcp-tools/      # MCP工具开发
+    ├── side-hustle-020-rag-saas/       # RAG知识库SaaS
+    ├── side-hustle-021-dev-tools/      # 开发者工具
+    ├── side-hustle-022-ai-workflow/    # AI工作流自动化平台
+    ├── side-hustle-023-saas-micro/     # SaaS微产品
+    ├── side-hustle-024-github-practices/ # GitHub应用实践与生态变现（开源矩阵）
+    ├── side-hustle-025-github-marketplace/ # GitHub Marketplace商业应用与Action
+    ├── side-hustle-026-github-education/ # 基于GitHub的Java教育学习产品
+    ├── side-hustle-027-jetbrains-plugins/ # JetBrains Marketplace插件开发
+    ├── side-hustle-028-api-as-a-service/ # API即服务（按调用计费）
+    ├── side-hustle-029-tech-ebook-codebundle/ # 技术电子书+代码包数字商品
+    └── side-hustle-030-ai-weekly-report/ # AI周报生成器（SaaS微产品）
 ```
 
 ---
