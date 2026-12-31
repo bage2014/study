@@ -38,7 +38,10 @@ function buildBundle() {
 function buildContent() {
   const dir = join(root, 'content/interview')
   const manifest = JSON.parse(readFileSync(join(dir, 'manifest.json'), 'utf8'))
-  const files = Array.isArray(manifest) ? manifest : manifest.articles || []
+  const entries = Array.isArray(manifest) ? manifest : manifest.articles || []
+  const files = entries
+    .map((item) => (typeof item === 'string' ? item : item.file))
+    .filter(Boolean)
   const payload = { 'manifest.json': JSON.stringify(manifest) }
 
   files.forEach((file) => {

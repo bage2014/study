@@ -7,10 +7,8 @@ category: middleware
 tags: [Redis, 缓存, 持久化, 分布式锁]
 date: 2026-12-22
 level: advanced
-access: member
+access: public
 ---
-
-> 本文属于进阶内容，登录后可阅读完整版本。
 
 ## 一、缓存穿透
 

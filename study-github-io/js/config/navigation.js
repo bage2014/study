@@ -45,5 +45,9 @@ export const categories = [
   { id: 'spring', labelKey: 'categories.spring' },
   { id: 'database', labelKey: 'categories.database' },
   { id: 'middleware', labelKey: 'categories.middleware' },
-  { id: 'network', labelKey: 'categories.network' }
+  { id: 'network', labelKey: 'categories.network' },
+  { id: 'distributed', labelKey: 'categories.distributed' },
+  { id: 'algorithm', labelKey: 'categories.algorithm' },
+  { id: 'ai', labelKey: 'categories.ai' },
+  { id: 'other', labelKey: 'categories.other' }
 ]

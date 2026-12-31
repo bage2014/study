@@ -1,6 +1,5 @@
 import { useI18n } from 'vue-i18n'
 import AppIcon from './AppIcon.js'
-import { useAuth } from '../store/auth.js'
 
 export default {
   name: 'ModuleSidebar',
@@ -14,11 +13,10 @@ export default {
   emits: ['update:modelValue'],
   setup(props, { emit }) {
     const { t } = useI18n()
-    const auth = useAuth()
 
     const select = (id) => emit('update:modelValue', id)
 
-    return { t, auth, select }
+    return { t, select }
   },
   template: `
     <aside class="module-sidebar">
@@ -56,11 +54,6 @@ export default {
           {{ t('modules.interview.eyebrow') }}
         </p>
         <p class="sidebar-card__text">{{ t('interview.sidebarTip') }}</p>
-        <p v-if="auth.isGuest.value" class="sidebar-card__notice">{{ t('interview.guestTip') }}</p>
-        <RouterLink v-if="!auth.isMember.value" to="/login" class="btn btn--outline btn--sm sidebar-card__cta">
-          {{ t('interview.loginCta') }}
-          <AppIcon name="arrow-right" :size="14" />
-        </RouterLink>
       </div>
     </aside>
   `

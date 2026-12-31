@@ -54,7 +54,11 @@ export default {
     spring: 'Spring 生态',
     database: '数据库',
     middleware: '中间件',
-    network: '计算机网络'
+    network: '计算机网络',
+    distributed: '分布式与微服务',
+    algorithm: '算法与数据结构',
+    ai: 'AI 与效率工具',
+    other: '其他'
   },
   modules: {
     interview: {
@@ -83,8 +87,8 @@ export default {
   },
   interview: {
     title: '面试知识库',
-    desc: '按主题整理的高频面试要点：原理、对比、常见追问与代码示例。',
-    searchPlaceholder: '搜索标题、标签或正文内容…',
+    desc: '按主题整理的高频面试要点：原理、对比、常见追问与代码示例，全部免费阅读。',
+    searchPlaceholder: '搜索标题、标签或摘要…',
     levelFilter: '难度',
     resultCount: '共 {n} 篇文章',
     filteredCount: '筛选出 {n} 篇，共 {total} 篇',
@@ -107,13 +111,11 @@ export default {
     errorTitle: '内容加载失败',
     errorDesc: '请检查 content/interview 下的 Markdown 文件与 manifest 是否可访问，然后重试。',
     notFoundTitle: '文章不存在',
-    notFoundDesc: '这篇文章可能被重命名或已经移除。',
-    guestTip: '当前为游客模式，进阶文章需要登录后阅读。',
-    loginCta: '登录'
+    notFoundDesc: '这篇文章可能被重命名或已经移除。'
   },
   auth: {
     loginTitle: '欢迎回来',
-    loginSubtitle: '登录后可以阅读全部进阶文章，并保留你的阅读偏好。',
+    loginSubtitle: '登录后可以保存阅读偏好与学习记录。',
     registerTitle: '创建账号',
     registerSubtitle: '账号信息仅保存在当前浏览器的本地存储中，用于演示登录流程。',
     tabLogin: '登录',
@@ -135,9 +137,9 @@ export default {
     hidePassword: '隐藏密码',
     benefits: {
       title: '登录后你可以',
-      one: '阅读全部进阶文章',
-      two: '保留语言与登录状态',
-      three: '在后续模块中同步学习进度'
+      one: '保存阅读记录与语言偏好',
+      two: '后续练习与测验功能优先体验',
+      three: '学习进度在多设备同步'
     },
     note: '本站为纯前端演示项目，登录态保存在浏览器本地，不会上传任何数据。',
     errors: {

@@ -1,10 +1,9 @@
 import { renderMarkdown, parseFrontMatter } from '../utils/markdown.js'
-import { estimateReadTime } from '../utils/format.js'
 
 const CONTENT_BASE = new URL('content/interview/', document.baseURI)
 
 let indexPromise = null
-const articleCache = new Map()
+const detailCache = new Map()
 
 async function fetchText(url) {
   const response = await fetch(url, { cache: 'no-cache' })
@@ -26,68 +25,74 @@ function readContent(name) {
   return fetchText(new URL(name, CONTENT_BASE))
 }
 
-function toArray(value) {
-  if (Array.isArray(value)) return value
-  if (typeof value === 'string' && value.trim()) {
-    return value.split(',').map((item) => item.trim()).filter(Boolean)
-  }
-  return []
-}
-
-function createArticle(file, raw) {
-  const { data, body } = parseFrontMatter(raw)
-  const rendered = renderMarkdown(body)
-  const slug = file.replace(/\.md$/i, '')
-  const title = data.title || slug
-  const summary = data.summary || rendered.plain.slice(0, 120)
-  const tags = toArray(data.tags)
-
+function normalizeEntry(entry) {
+  const tags = Array.isArray(entry.tags) ? entry.tags : []
   return {
-    slug,
-    file,
-    title,
-    titleEn: data.title_en || '',
-    summary,
-    summaryEn: data.summary_en || '',
-    category: data.category || 'java',
+    slug: entry.slug,
+    file: entry.file,
+    title: entry.title || entry.slug,
+    titleEn: entry.titleEn || '',
+    summary: entry.summary || '',
+    summaryEn: entry.summaryEn || '',
+    category: entry.category || 'other',
     tags,
-    date: data.date || '',
-    level: data.level === 'advanced' ? 'advanced' : 'basic',
-    access: data.access === 'member' ? 'member' : 'public',
-    readTime: estimateReadTime(rendered.plain),
-    headings: rendered.headings,
-    html: rendered.html,
-    searchText: [title, data.title_en, summary, data.summary_en, tags.join(' '), rendered.plain]
+    date: entry.date || '',
+    level: entry.level === 'advanced' ? 'advanced' : 'basic',
+    access: entry.access === 'member' ? 'member' : 'public',
+    readTime: Number(entry.readTime) || 1,
+    // 列表页只按标题、摘要、标签检索，正文在详情页按需加载
+    searchText: [entry.title, entry.titleEn, entry.summary, entry.summaryEn, tags.join(' ')]
+      .filter(Boolean)
       .join(' ')
       .toLowerCase()
   }
 }
 
-async function loadArticleFile(file) {
-  if (articleCache.has(file)) {
-    return articleCache.get(file)
-  }
-  const promise = readContent(file).then((raw) => createArticle(file, raw))
-  articleCache.set(file, promise)
-  return promise
-}
-
-async function buildIndex() {
-  const manifest = JSON.parse(await readContent('manifest.json'))
-  const files = Array.isArray(manifest) ? manifest : manifest.articles || []
-  if (!files.length) return []
-
-  const articles = await Promise.all(files.map((file) => loadArticleFile(file)))
-  return articles.filter(Boolean).sort((a, b) => String(b.date).localeCompare(String(a.date)))
-}
-
-/** 加载全部面试文章，内部做一次请求缓存 */
+/** 加载文章索引（只含元信息，不解析正文） */
 export function loadArticles() {
   if (!indexPromise) {
-    indexPromise = buildIndex().catch((error) => {
-      indexPromise = null
-      throw error
-    })
+    indexPromise = readContent('manifest.json')
+      .then((raw) => {
+        const data = JSON.parse(raw)
+        const list = Array.isArray(data) ? data : data.articles || []
+        return list
+          .map(normalizeEntry)
+          .sort((a, b) => String(b.date).localeCompare(String(a.date)))
+      })
+      .catch((error) => {
+        indexPromise = null
+        throw error
+      })
   }
   return indexPromise
+}
+
+/** 按需加载并渲染单篇文章（含正文 HTML 与标题目录） */
+export function loadArticle(slug) {
+  if (detailCache.has(slug)) {
+    return detailCache.get(slug)
+  }
+
+  const promise = (async () => {
+    const list = await loadArticles()
+    const meta = list.find((item) => item.slug === slug)
+    if (!meta) return null
+
+    const raw = await readContent(meta.file)
+    const { data, body } = parseFrontMatter(raw)
+    const rendered = renderMarkdown(body)
+
+    return {
+      ...meta,
+      title: data.title || meta.title,
+      titleEn: data.title_en || meta.titleEn,
+      summary: data.summary || meta.summary,
+      summaryEn: data.summary_en || meta.summaryEn,
+      html: rendered.html,
+      headings: rendered.headings
+    }
+  })()
+
+  detailCache.set(slug, promise)
+  return promise
 }

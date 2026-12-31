@@ -5,7 +5,7 @@ import AppIcon from '../components/AppIcon.js'
 import { categories } from '../config/navigation.js'
 import { useAuth } from '../store/auth.js'
 import { notify } from '../store/toast.js'
-import { loadArticles } from '../services/articles.js'
+import { loadArticles, loadArticle } from '../services/articles.js'
 import { formatDate } from '../utils/format.js'
 
 export default {
@@ -60,7 +60,7 @@ export default {
       failed.value = false
       try {
         articles.value = await loadArticles()
-        article.value = articles.value.find((item) => item.slug === route.params.slug) || null
+        article.value = await loadArticle(route.params.slug)
         if (article.value) {
           document.title = `${displayTitle(article.value)} · ${t('app.name')}`
         }

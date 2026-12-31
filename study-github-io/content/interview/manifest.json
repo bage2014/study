@@ -1,9 +1,728 @@
-{
-  "articles": [
-    "java-concurrency.md",
-    "spring-transaction-aop.md",
-    "mysql-index-and-explain.md",
-    "tcp-http-network.md",
-    "redis-cache-and-persistence.md"
-  ]
-}
+[
+  {
+    "file": "itv-ai-tools.md",
+    "slug": "itv-ai-tools",
+    "title": "AI 工具使用技巧",
+    "titleEn": "",
+    "summary": "本文档旨在系统性地存储和分享AI相关工具的使用技巧与最佳实践，帮助开发者高效使用各类AI工具提升工作效率。文档采用模块化结构设计，便于阅读和检索。",
+    "summaryEn": "",
+    "category": "ai",
+    "tags": [
+      "AI",
+      "工具",
+      "效率"
+    ],
+    "date": "2026-12-24",
+    "level": "basic",
+    "access": "public",
+    "readTime": 6
+  },
+  {
+    "file": "itv-ai.md",
+    "slug": "itv-ai",
+    "title": "AI 技术全指南",
+    "titleEn": "",
+    "summary": "人工智能（Artificial Intelligence，简称 AI）是计算机科学的重要分支，致力于开发能够模拟人类智能行为的系统。本指南涵盖了 AI 领域的核心概念、最新技术、主流工具以及实…",
+    "summaryEn": "",
+    "category": "ai",
+    "tags": [
+      "AI",
+      "大模型",
+      "RAG"
+    ],
+    "date": "2026-12-24",
+    "level": "advanced",
+    "access": "public",
+    "readTime": 47
+  },
+  {
+    "file": "itv-algorithm-structure.md",
+    "slug": "itv-algorithm-structure",
+    "title": "算法与数据结构",
+    "titleEn": "",
+    "summary": "算法是解决问题的步骤集合，数据结构是组织和存储数据的方式。好的算法和数据结构可以显著提高程序的效率和可维护性。",
+    "summaryEn": "",
+    "category": "algorithm",
+    "tags": [
+      "算法",
+      "数据结构",
+      "复杂度"
+    ],
+    "date": "2026-12-24",
+    "level": "advanced",
+    "access": "public",
+    "readTime": 60
+  },
+  {
+    "file": "itv-algorithm-top100.md",
+    "slug": "itv-algorithm-top100",
+    "title": "LeetCode Top 100 题解",
+    "titleEn": "",
+    "summary": "本文档包含 LeetCode 常见的 100 道算法题目，涵盖了面试中经常出现的各种类型的问题。每个题目都包含详细的题目描述、原题链接、解决思路、伪代码实现和完整的 Java 代码实现。",
+    "summaryEn": "",
+    "category": "algorithm",
+    "tags": [
+      "LeetCode",
+      "算法",
+      "题解"
+    ],
+    "date": "2026-12-24",
+    "level": "advanced",
+    "access": "public",
+    "readTime": 38
+  },
+  {
+    "file": "itv-algorithm-xxx.md",
+    "slug": "itv-algorithm-xxx",
+    "title": "大厂算法高频题汇总",
+    "titleEn": "",
+    "summary": "覆盖大厂笔试与面试中的高频算法题，按专题整理解题思路、复杂度分析与 Java 实现。",
+    "summaryEn": "",
+    "category": "algorithm",
+    "tags": [
+      "算法",
+      "面试",
+      "真题"
+    ],
+    "date": "2026-12-24",
+    "level": "advanced",
+    "access": "public",
+    "readTime": 23
+  },
+  {
+    "file": "itv-circuit-breaker.md",
+    "slug": "itv-circuit-breaker",
+    "title": "熔断与限流",
+    "titleEn": "",
+    "summary": "在分布式系统中，熔断和限流是保护系统稳定性的重要手段",
+    "summaryEn": "",
+    "category": "middleware",
+    "tags": [
+      "熔断",
+      "限流",
+      "稳定性"
+    ],
+    "date": "2026-12-24",
+    "level": "basic",
+    "access": "public",
+    "readTime": 14
+  },
+  {
+    "file": "itv-concurrent.md",
+    "slug": "itv-concurrent",
+    "title": "Java 并发编程",
+    "titleEn": "",
+    "summary": "并发编程是指多个线程同时执行的编程模式，它可以提高程序的执行效率，充分利用多核 CPU 的资源。在 Java 中，并发编程主要通过 Thread 类和相关的并发工具类来实现。",
+    "summaryEn": "",
+    "category": "java",
+    "tags": [
+      "并发",
+      "JMM",
+      "线程池"
+    ],
+    "date": "2026-12-24",
+    "level": "advanced",
+    "access": "public",
+    "readTime": 56
+  },
+  {
+    "file": "itv-distribute-transaction.md",
+    "slug": "itv-distribute-transaction",
+    "title": "分布式事务详解",
+    "titleEn": "",
+    "summary": "从 CAP 与 BASE 出发，梳理 2PC、TCC、Saga、本地消息表与事务消息的实现差异与适用场景。",
+    "summaryEn": "",
+    "category": "distributed",
+    "tags": [
+      "分布式事务",
+      "一致性",
+      "CAP"
+    ],
+    "date": "2026-12-24",
+    "level": "basic",
+    "access": "public",
+    "readTime": 12
+  },
+  {
+    "file": "itv-dubbo.md",
+    "slug": "itv-dubbo",
+    "title": "Dubbo 框架",
+    "titleEn": "",
+    "summary": "Dubbo 是阿里巴巴开源的一款高性能、轻量级的分布式服务框架，主要用于解决分布式应用中的服务调用问题",
+    "summaryEn": "",
+    "category": "distributed",
+    "tags": [
+      "Dubbo",
+      "RPC",
+      "服务治理"
+    ],
+    "date": "2026-12-24",
+    "level": "advanced",
+    "access": "public",
+    "readTime": 29
+  },
+  {
+    "file": "itv-es.md",
+    "slug": "itv-es",
+    "title": "Elasticsearch 技术文档",
+    "titleEn": "",
+    "summary": "Elasticsearch 是一个开源的分布式搜索和分析引擎，它基于 Lucene 构建，提供了 RESTful API 接口，支持实时搜索、分析和存储数据。Elasticsearch 被广泛…",
+    "summaryEn": "",
+    "category": "middleware",
+    "tags": [
+      "Elasticsearch",
+      "检索",
+      "倒排索引"
+    ],
+    "date": "2026-12-24",
+    "level": "advanced",
+    "access": "public",
+    "readTime": 37
+  },
+  {
+    "file": "itv-graphic-reasoning.md",
+    "slug": "itv-graphic-reasoning",
+    "title": "图形推理专项突破",
+    "titleEn": "",
+    "summary": "本文档系统整理了公务员考试中图形推理的核心题型、考点、解题技巧与实战训练题目。每个题型均配备详细的知识点讲解和至少10道高质量练习题，帮助考生快速掌握图形推理的解题规律。",
+    "summaryEn": "",
+    "category": "other",
+    "tags": [
+      "图形推理",
+      "行测",
+      "逻辑"
+    ],
+    "date": "2026-12-24",
+    "level": "advanced",
+    "access": "public",
+    "readTime": 13
+  },
+  {
+    "file": "itv-interview-advanced.md",
+    "slug": "itv-interview-advanced",
+    "title": "高级工程师面试补充",
+    "titleEn": "",
+    "summary": "本文档针对有10年+经验的高级工程师和架构师级别面试，补充核心知识点和深度分析。",
+    "summaryEn": "",
+    "category": "other",
+    "tags": [
+      "面试",
+      "进阶",
+      "架构"
+    ],
+    "date": "2026-12-24",
+    "level": "basic",
+    "access": "public",
+    "readTime": 9
+  },
+  {
+    "file": "itv-io.md",
+    "slug": "itv-io",
+    "title": "IO 流与网络 IO",
+    "titleEn": "",
+    "summary": "IO（Input/Output）是指计算机与外部设备之间的数据传输。在 Java 中，IO 操作主要分为两大类",
+    "summaryEn": "",
+    "category": "java",
+    "tags": [
+      "IO",
+      "NIO",
+      "网络编程"
+    ],
+    "date": "2026-12-24",
+    "level": "basic",
+    "access": "public",
+    "readTime": 13
+  },
+  {
+    "file": "itv-java.md",
+    "slug": "itv-java",
+    "title": "Java 核心技术",
+    "titleEn": "",
+    "summary": "Java 是一种面向对象的编程语言，具有以下特点",
+    "summaryEn": "",
+    "category": "java",
+    "tags": [
+      "Java",
+      "集合",
+      "基础"
+    ],
+    "date": "2026-12-24",
+    "level": "basic",
+    "access": "public",
+    "readTime": 15
+  },
+  {
+    "file": "itv-jvm.md",
+    "slug": "itv-jvm",
+    "title": "JVM 核心技术",
+    "titleEn": "",
+    "summary": "本指南详细介绍Java虚拟机（JVM）的核心概念、工作原理、垃圾回收机制以及性能调优策略，旨在帮助开发者深入理解JVM内部机制，从而编写更高效的Java应用并进行有效的性能优化。",
+    "summaryEn": "",
+    "category": "java",
+    "tags": [
+      "JVM",
+      "GC",
+      "类加载"
+    ],
+    "date": "2026-12-24",
+    "level": "advanced",
+    "access": "public",
+    "readTime": 60
+  },
+  {
+    "file": "itv-linux.md",
+    "slug": "itv-linux",
+    "title": "Linux 技术总结",
+    "titleEn": "",
+    "summary": "Linux 是一种开源的、自由的类 Unix 操作系统内核，由 Linus Torvalds 于 1991 年创建。它是目前世界上最流行的服务器操作系统，也是许多嵌入式系统和移动设备（如 An…",
+    "summaryEn": "",
+    "category": "other",
+    "tags": [
+      "Linux",
+      "命令",
+      "运维"
+    ],
+    "date": "2026-12-24",
+    "level": "advanced",
+    "access": "public",
+    "readTime": 13
+  },
+  {
+    "file": "itv-log.md",
+    "slug": "itv-log",
+    "title": "日志技术总结",
+    "titleEn": "",
+    "summary": "日志是应用程序运行时产生的记录，包含了程序执行过程中的各种信息，如操作记录、错误信息、性能数据等。日志对于系统监控、问题排查、性能优化和安全审计都具有重要意义。",
+    "summaryEn": "",
+    "category": "middleware",
+    "tags": [
+      "日志",
+      "ELK",
+      "排查"
+    ],
+    "date": "2026-12-24",
+    "level": "basic",
+    "access": "public",
+    "readTime": 12
+  },
+  {
+    "file": "itv-mat.md",
+    "slug": "itv-mat",
+    "title": "MAT 内存分析",
+    "titleEn": "",
+    "summary": "找到最大的对象，因为MAT提供显示合理的累积大小（ retained size ）",
+    "summaryEn": "",
+    "category": "java",
+    "tags": [
+      "MAT",
+      "内存",
+      "调优"
+    ],
+    "date": "2026-12-24",
+    "level": "basic",
+    "access": "public",
+    "readTime": 11
+  },
+  {
+    "file": "itv-maven.md",
+    "slug": "itv-maven",
+    "title": "Maven 构建与依赖管理",
+    "titleEn": "",
+    "summary": "Maven是Apache基金会下的一个项目管理和构建工具，最初由Jason van Zyl于2002年创建。在Maven出现之前，Java项目的构建和依赖管理主要依靠Ant等工具，但Ant缺乏…",
+    "summaryEn": "",
+    "category": "java",
+    "tags": [
+      "Maven",
+      "构建",
+      "依赖"
+    ],
+    "date": "2026-12-24",
+    "level": "basic",
+    "access": "public",
+    "readTime": 16
+  },
+  {
+    "file": "itv-mq.md",
+    "slug": "itv-mq",
+    "title": "消息队列 MQ 深度解析",
+    "titleEn": "",
+    "summary": "消息队列（Message Queue，简称MQ）是一种应用程序对应用程序的通信方法。MQ是一种异步通信模式，它允许应用程序之间通过发送和接收消息来进行通信，而不需要直接相互调用。",
+    "summaryEn": "",
+    "category": "middleware",
+    "tags": [
+      "MQ",
+      "消息队列",
+      "Kafka"
+    ],
+    "date": "2026-12-24",
+    "level": "advanced",
+    "access": "public",
+    "readTime": 47
+  },
+  {
+    "file": "itv-mybatis.md",
+    "slug": "itv-mybatis",
+    "title": "MyBatis 技术总结",
+    "titleEn": "",
+    "summary": "MyBatis 是一款优秀的持久层框架，它支持定制化 SQL、存储过程以及高级映射。MyBatis 避免了几乎所有的 JDBC 代码和手动设置参数以及获取结果集的操作。MyBatis 可以使用…",
+    "summaryEn": "",
+    "category": "spring",
+    "tags": [
+      "MyBatis",
+      "ORM",
+      "SQL"
+    ],
+    "date": "2026-12-24",
+    "level": "advanced",
+    "access": "public",
+    "readTime": 22
+  },
+  {
+    "file": "itv-mysql.md",
+    "slug": "itv-mysql",
+    "title": "MySQL 深度解析",
+    "titleEn": "",
+    "summary": "MySQL是一个关系型数据库管理系统，由瑞典MySQL AB公司开发，属于Oracle旗下产品。MySQL是最流行的关系型数据库管理系统之一，在WEB应用方面，MySQL是最好的RDBMS (…",
+    "summaryEn": "",
+    "category": "database",
+    "tags": [
+      "MySQL",
+      "索引",
+      "事务"
+    ],
+    "date": "2026-12-24",
+    "level": "advanced",
+    "access": "public",
+    "readTime": 60
+  },
+  {
+    "file": "itv-nacos.md",
+    "slug": "itv-nacos",
+    "title": "Nacos 技术总结",
+    "titleEn": "",
+    "summary": "Nacos（Dynamic Naming and Configuration Service）是阿里巴巴开源的一个更易于构建云原生应用的动态服务发现、配置管理和服务管理平台。它为微服务架构提供…",
+    "summaryEn": "",
+    "category": "middleware",
+    "tags": [
+      "Nacos",
+      "注册中心",
+      "配置中心"
+    ],
+    "date": "2026-12-24",
+    "level": "basic",
+    "access": "public",
+    "readTime": 14
+  },
+  {
+    "file": "itv-nginx.md",
+    "slug": "itv-nginx",
+    "title": "Nginx 技术总结",
+    "titleEn": "",
+    "summary": "Nginx 是一款轻量级的 Web 服务器、反向代理服务器和电子邮件（IMAP/POP3）代理服务器。它由俄罗斯程序员 Igor Sysoev 开发，于 2004 年首次公开发布。Nginx …",
+    "summaryEn": "",
+    "category": "network",
+    "tags": [
+      "Nginx",
+      "反向代理",
+      "负载均衡"
+    ],
+    "date": "2026-12-24",
+    "level": "basic",
+    "access": "public",
+    "readTime": 16
+  },
+  {
+    "file": "itv-others.md",
+    "slug": "itv-others",
+    "title": "面试杂项速查",
+    "titleEn": "",
+    "summary": "本文档汇总了后端开发中常见的一些核心技术点和解决方案，包括数据同步、算法、海量数据处理、技术选型、网络IO、加密算法、性能优化、定时任务、缓存策略和日志系统等多个方面。这些技术点在实际项目开发…",
+    "summaryEn": "",
+    "category": "other",
+    "tags": [
+      "面试",
+      "速查",
+      "杂项"
+    ],
+    "date": "2026-12-24",
+    "level": "basic",
+    "access": "public",
+    "readTime": 13
+  },
+  {
+    "file": "itv-patterns.md",
+    "slug": "itv-patterns",
+    "title": "设计模式",
+    "titleEn": "",
+    "summary": "设计模式是软件开发中反复使用的最佳实践总结，是解决特定问题的成熟方案。它不是具体的代码实现，而是一种编程思想和方法论。",
+    "summaryEn": "",
+    "category": "java",
+    "tags": [
+      "设计模式",
+      "架构",
+      "SOLID"
+    ],
+    "date": "2026-12-24",
+    "level": "basic",
+    "access": "public",
+    "readTime": 8
+  },
+  {
+    "file": "itv-public-service-exam.md",
+    "slug": "itv-public-service-exam",
+    "title": "公务员考试知识点总结",
+    "titleEn": "",
+    "summary": "本文档整理了公务员考试的核心知识点，包括行测、申论、面试等内容，旨在帮助考生系统备考。",
+    "summaryEn": "",
+    "category": "other",
+    "tags": [
+      "公考",
+      "行测",
+      "申论"
+    ],
+    "date": "2026-12-24",
+    "level": "basic",
+    "access": "public",
+    "readTime": 15
+  },
+  {
+    "file": "itv-redis.md",
+    "slug": "itv-redis",
+    "title": "Redis 技术总结",
+    "titleEn": "",
+    "summary": "Redis（Remote Dictionary Server）是一个开源的、内存中的数据结构存储系统，它可以用作数据库、缓存和消息代理。Redis 支持多种类型的数据结构，如字符串（strin…",
+    "summaryEn": "",
+    "category": "middleware",
+    "tags": [
+      "Redis",
+      "缓存",
+      "持久化"
+    ],
+    "date": "2026-12-24",
+    "level": "advanced",
+    "access": "public",
+    "readTime": 46
+  },
+  {
+    "file": "itv-security.md",
+    "slug": "itv-security",
+    "title": "Web 安全技术总结",
+    "titleEn": "",
+    "summary": "Web 安全是指保护 Web 应用程序、服务器和用户数据免受未授权访问、攻击和破坏的技术和实践。它涵盖了从客户端到服务器端的各个层面，包括网络传输、应用程序代码、数据存储等。",
+    "summaryEn": "",
+    "category": "other",
+    "tags": [
+      "安全",
+      "XSS",
+      "CSRF"
+    ],
+    "date": "2026-12-24",
+    "level": "basic",
+    "access": "public",
+    "readTime": 29
+  },
+  {
+    "file": "itv-sentinel.md",
+    "slug": "itv-sentinel",
+    "title": "Sentinel 技术总结",
+    "titleEn": "",
+    "summary": "Sentinel 是阿里巴巴开源的一个面向分布式服务架构的高可用流量控制组件，主要致力于解决微服务环境下的流量控制、熔断降级、系统保护等问题。",
+    "summaryEn": "",
+    "category": "middleware",
+    "tags": [
+      "Sentinel",
+      "限流",
+      "熔断"
+    ],
+    "date": "2026-12-24",
+    "level": "advanced",
+    "access": "public",
+    "readTime": 25
+  },
+  {
+    "file": "itv-spring-cloud.md",
+    "slug": "itv-spring-cloud",
+    "title": "Spring Cloud 技术总结",
+    "titleEn": "",
+    "summary": "Spring Cloud 是一个基于 Spring Boot 的微服务架构开发工具包，它为微服务架构中的常见问题提供了一站式解决方案，包括服务发现、配置管理、负载均衡、熔断器、API 网关等。",
+    "summaryEn": "",
+    "category": "distributed",
+    "tags": [
+      "Spring Cloud",
+      "微服务",
+      "网关"
+    ],
+    "date": "2026-12-24",
+    "level": "basic",
+    "access": "public",
+    "readTime": 20
+  },
+  {
+    "file": "itv-spring.md",
+    "slug": "itv-spring",
+    "title": "Spring 技术文档",
+    "titleEn": "",
+    "summary": "Spring 是一个开源的 Java 企业级应用开发框架，它提供了全面的基础设施支持，用于构建企业级应用程序。Spring 的核心是控制反转（IoC）和面向切面编程（AOP），它使得开发者可以…",
+    "summaryEn": "",
+    "category": "spring",
+    "tags": [
+      "Spring",
+      "IoC",
+      "AOP"
+    ],
+    "date": "2026-12-24",
+    "level": "advanced",
+    "access": "public",
+    "readTime": 37
+  },
+  {
+    "file": "itv-tomcat.md",
+    "slug": "itv-tomcat",
+    "title": "Tomcat 技术总结",
+    "titleEn": "",
+    "summary": "Tomcat 是 Apache 软件基金会（Apache Software Foundation）的 Jakarta 项目中的一个核心项目，是一个免费的开放源代码的 Web 应用服务器。它早期…",
+    "summaryEn": "",
+    "category": "network",
+    "tags": [
+      "Tomcat",
+      "Servlet",
+      "容器"
+    ],
+    "date": "2026-12-24",
+    "level": "advanced",
+    "access": "public",
+    "readTime": 21
+  },
+  {
+    "file": "itv-web.md",
+    "slug": "itv-web",
+    "title": "Web 技术总结",
+    "titleEn": "",
+    "summary": "Web（World Wide Web）是一个通过互联网访问的、由相互链接的超文本组成的信息系统。它使用 HTTP 协议进行通信，通过浏览器访问网站。",
+    "summaryEn": "",
+    "category": "network",
+    "tags": [
+      "Web",
+      "HTTP",
+      "Servlet"
+    ],
+    "date": "2026-12-24",
+    "level": "advanced",
+    "access": "public",
+    "readTime": 46
+  },
+  {
+    "file": "itv-zookeeper.md",
+    "slug": "itv-zookeeper",
+    "title": "ZooKeeper 技术总结",
+    "titleEn": "",
+    "summary": "Zookeeper是Apache基金会下的一个分布式协调服务，最初由Yahoo开发，用于解决分布式系统中的一致性问题。在分布式环境中，各个节点需要协调工作，例如配置管理、命名服务、分布式锁、集…",
+    "summaryEn": "",
+    "category": "middleware",
+    "tags": [
+      "ZooKeeper",
+      "协调",
+      "选举"
+    ],
+    "date": "2026-12-24",
+    "level": "basic",
+    "access": "public",
+    "readTime": 13
+  },
+  {
+    "file": "redis-cache-and-persistence.md",
+    "slug": "redis-cache-and-persistence",
+    "title": "Redis 缓存三大问题与持久化机制",
+    "titleEn": "Redis Caching Pitfalls and Persistence",
+    "summary": "缓存穿透、击穿、雪崩的成因与工程化方案，配合 RDB / AOF 持久化对比、过期淘汰策略与分布式锁实现要点。",
+    "summaryEn": "Causes and engineering solutions for cache penetration, breakdown and avalanche, plus persistence and eviction strategies.",
+    "category": "middleware",
+    "tags": [
+      "Redis",
+      "缓存",
+      "持久化",
+      "分布式锁"
+    ],
+    "date": "2026-12-22",
+    "level": "advanced",
+    "access": "public",
+    "readTime": 3
+  },
+  {
+    "file": "java-concurrency.md",
+    "slug": "java-concurrency",
+    "title": "Java 并发编程核心要点梳理",
+    "titleEn": "Java Concurrency Essentials",
+    "summary": "围绕 JMM、synchronized、volatile、线程池与 AQS 五个高频考点，把原理、对比和常见追问串成一套可以直接复述的回答结构。",
+    "summaryEn": "A structured review of JMM, synchronized, volatile, thread pools and AQS for backend interviews.",
+    "category": "java",
+    "tags": [
+      "并发",
+      "JMM",
+      "线程池",
+      "AQS",
+      "synchronized"
+    ],
+    "date": "2026-12-18",
+    "level": "advanced",
+    "access": "public",
+    "readTime": 7
+  },
+  {
+    "file": "spring-transaction-aop.md",
+    "slug": "spring-transaction-aop",
+    "title": "Spring 事务与 AOP 高频面试题",
+    "titleEn": "Spring Transactions and AOP FAQ",
+    "summary": "从代理机制出发解释事务失效的六种典型场景，配合传播行为对照表和 AOP 执行顺序，覆盖 Spring 面试中最容易被追问的部分。",
+    "summaryEn": "Explain transaction pitfalls through proxy mechanics, with propagation tables and AOP ordering.",
+    "category": "spring",
+    "tags": [
+      "Spring",
+      "事务",
+      "AOP",
+      "动态代理"
+    ],
+    "date": "2026-12-12",
+    "level": "advanced",
+    "access": "public",
+    "readTime": 4
+  },
+  {
+    "file": "mysql-index-and-explain.md",
+    "slug": "mysql-index-and-explain",
+    "title": "MySQL 索引原理与执行计划分析",
+    "titleEn": "MySQL Indexing and EXPLAIN",
+    "summary": "B+ 树结构、聚簇索引与二级索引、最左前缀原则、回表与覆盖索引，配一份 EXPLAIN 结果的逐列解读。",
+    "summaryEn": "B+ tree structure, clustered and secondary indexes, leftmost prefix rule, and reading EXPLAIN output column by column.",
+    "category": "database",
+    "tags": [
+      "MySQL",
+      "索引",
+      "EXPLAIN",
+      "优化"
+    ],
+    "date": "2026-12-08",
+    "level": "basic",
+    "access": "public",
+    "readTime": 3
+  },
+  {
+    "file": "tcp-http-network.md",
+    "slug": "tcp-http-network",
+    "title": "计算机网络高频面试题整理",
+    "titleEn": "Computer Networks Interview Notes",
+    "summary": "TCP 三次握手与四次挥手、TIME_WAIT 的存在意义、HTTP 版本演进与 HTTPS 握手流程，按「为什么这样设计」的角度整理。",
+    "summaryEn": "TCP handshake and teardown, TIME_WAIT, HTTP evolution, and the HTTPS handshake explained by design intent.",
+    "category": "network",
+    "tags": [
+      "TCP",
+      "HTTP",
+      "HTTPS",
+      "网络"
+    ],
+    "date": "2026-11-28",
+    "level": "basic",
+    "access": "public",
+    "readTime": 4
+  }
+]

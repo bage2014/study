@@ -54,7 +54,11 @@ export default {
     spring: 'Spring',
     database: 'Database',
     middleware: 'Middleware',
-    network: 'Networking'
+    network: 'Networking',
+    distributed: 'Distributed systems',
+    algorithm: 'Algorithms',
+    ai: 'AI and tools',
+    other: 'Others'
   },
   modules: {
     interview: {
@@ -83,8 +87,8 @@ export default {
   },
   interview: {
     title: 'Interview knowledge base',
-    desc: 'High-frequency topics organized by theme: principles, comparisons, follow-up questions and code samples.',
-    searchPlaceholder: 'Search title, tags or content…',
+    desc: 'High-frequency topics organized by theme: principles, comparisons, follow-up questions and code samples, all free to read.',
+    searchPlaceholder: 'Search titles, tags or summaries…',
     levelFilter: 'Level',
     resultCount: '{n} articles',
     filteredCount: '{n} of {total} articles match',
@@ -107,13 +111,11 @@ export default {
     errorTitle: 'Failed to load content',
     errorDesc: 'Check that the Markdown files and manifest under content/interview are reachable, then retry.',
     notFoundTitle: 'Article not found',
-    notFoundDesc: 'This article may have been renamed or removed.',
-    guestTip: 'You are browsing as a guest, advanced articles require sign-in.',
-    loginCta: 'Sign in'
+    notFoundDesc: 'This article may have been renamed or removed.'
   },
   auth: {
     loginTitle: 'Welcome back',
-    loginSubtitle: 'Sign in to read every advanced note and keep your reading preferences.',
+    loginSubtitle: 'Sign in to keep your reading preferences and history.',
     registerTitle: 'Create an account',
     registerSubtitle: 'Account details are stored in this browser only, for demonstration purposes.',
     tabLogin: 'Sign in',
@@ -135,9 +137,9 @@ export default {
     hidePassword: 'Hide password',
     benefits: {
       title: 'Signed in you can',
-      one: 'Read all advanced articles',
-      two: 'Keep your language and sign-in state',
-      three: 'Sync progress in upcoming modules'
+      one: 'Keep your reading history and language preference',
+      two: 'Early access to practice and quiz features',
+      three: 'Sync study progress across devices'
     },
     note: 'This is a front-end only demo. Your session lives in browser storage and nothing is uploaded.',
     errors: {
