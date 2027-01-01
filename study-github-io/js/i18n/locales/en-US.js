@@ -2,7 +2,7 @@ export default {
   app: {
     name: 'bage2014',
     tagline: 'Technology driven',
-    description: 'Backend and computer science interview topics organized by module, so scattered notes become answers you can explain.'
+    description: 'Interview and certification topics organized by menu, so scattered notes become answers you can explain.'
   },
   nav: {
     home: 'Home',
@@ -60,12 +60,29 @@ export default {
     ai: 'AI and tools',
     other: 'Others'
   },
+  examCategories: {
+    overview: 'Exam overview',
+    planning: 'Study plan',
+    architecture: 'Architecture and modeling',
+    engineering: 'Engineering basics',
+    emerging: 'Emerging tech and security',
+    papers: 'Past papers',
+    essay: 'Essay writing'
+  },
   modules: {
     interview: {
       name: 'Interview knowledge base',
       short: 'Interview knowledge base',
       eyebrow: 'Menu · 01',
-      desc: 'High-frequency topics organized by theme: principles, comparisons, follow-up questions and code samples.'
+      desc: 'High-frequency topics organized by theme: principles, comparisons, follow-up questions and code samples.',
+      pageDesc: 'High-frequency topics organized by theme: principles, comparisons, follow-up questions and code samples, all free to read.'
+    },
+    exam: {
+      name: 'Certification knowledge base',
+      short: 'Certification knowledge base',
+      eyebrow: 'Menu · 02',
+      desc: 'System architect exam prep: architecture styles, past papers and essay templates.',
+      pageDesc: 'Notes for the senior system architect exam: architecture and modeling, past paper analysis, essay templates and cheat sheets, all free to read.'
     },
     systemDesign: {
       name: 'System design cases',
@@ -85,9 +102,7 @@ export default {
       title: 'Knowledge menu'
     }
   },
-  interview: {
-    title: 'Interview knowledge base',
-    desc: 'High-frequency topics organized by theme: principles, comparisons, follow-up questions and code samples, all free to read.',
+  articles: {
     searchPlaceholder: 'Search titles, tags or summaries…',
     levelFilter: 'Level',
     resultCount: '{n} articles',
@@ -101,7 +116,6 @@ export default {
     tocEmpty: 'No sections on this page',
     prev: 'Previous',
     next: 'Next',
-    breadcrumb: 'Interview knowledge base',
     readTime: '{n} min',
     backToList: 'Back to list',
     gateTitle: 'Sign in to read this article',
@@ -109,7 +123,7 @@ export default {
     gateLogin: 'Sign in',
     gateBack: 'Back to list',
     errorTitle: 'Failed to load content',
-    errorDesc: 'Check that the Markdown files and manifest under content/interview are reachable, then retry.',
+    errorDesc: 'Check that the Markdown files and manifest under content are reachable, then retry.',
     notFoundTitle: 'Article not found',
     notFoundDesc: 'This article may have been renamed or removed.'
   },

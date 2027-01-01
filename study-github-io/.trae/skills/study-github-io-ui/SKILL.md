@@ -49,7 +49,7 @@ description: Guards the minimal light-theme UI and interaction quality of this s
 
 ## Markdown 内容
 
-- 文章放 `content/interview/*.md`，并把文件名加入 `content/interview/manifest.json` 的 `articles`；顺序即列表顺序。
+- 文章按模块放 `content/<moduleId>/*.md`（现有 `interview`、`exam`），文件名写进同目录 `manifest.json` 的 `articles`；顺序即列表顺序。`content/exam` 由 `scripts/import-exam-bank.mjs` 从 study-exam 仓库生成，不要手改。
 - front matter 必填 `title`、`summary`、`category`、`tags`、`date`；可选 `title_en`、`level`（basic/advanced）、`access`（public/member）。
 - 正文只用 `##`/`###`（一级标题由 front matter 承担）；新增分类要同时改 `navigation.js` 和两份词条。
 - 图片放 `assets/images/`，用 `new URL(path, document.baseURI)` 组装地址，缺失时给占位回退。
@@ -57,7 +57,7 @@ description: Guards the minimal light-theme UI and interaction quality of this s
 ## 验收流程（改完必须执行）
 
 1. `python -m http.server 5173` 起本地服务，用 `index.html?v=N` 打开以避免旧模块缓存。
-2. 逐页走一遍：首页 → 面试列表 → 文章详情 → 关于 → 登录；桌面 1440 与窄屏 390 各看一次。
+2. 逐页走一遍：首页 → 面试列表 → 软考列表 → 文章详情 → 关于 → 登录；桌面 1440 与窄屏 390 各看一次。
 3. 中英文各看一遍，确认 console 无报错、无异常 404（占位资源除外）。
 4. 截图核对对齐、间距、字号层级、对比度；长截图拼接可能出现重复 header，属截图伪影，不要据此改代码。
 5. 新增静态资源后确认在 `#/...` 路由下相对路径仍正确。

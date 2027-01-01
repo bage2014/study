@@ -28,7 +28,7 @@ export default {
         const key = route.meta.titleKey
         if (key) {
           document.title = `${t(key)} · ${t('app.name')}`
-        } else if (route.name !== 'article') {
+        } else if (!route.meta.module) {
           document.title = `${t('app.name')} · ${t('app.tagline')}`
         }
       },

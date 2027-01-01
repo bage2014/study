@@ -9,6 +9,7 @@ export default {
   props: {
     article: { type: Object, required: true },
     categoryLabel: { type: String, default: '' },
+    routeName: { type: String, default: 'article' },
     locked: { type: Boolean, default: false }
   },
   setup(props) {
@@ -26,7 +27,7 @@ export default {
     return { t, title, summary, date, levelKey }
   },
   template: `
-    <RouterLink :to="{ name: 'article', params: { slug: article.slug } }" class="article-card">
+    <RouterLink :to="{ name: routeName, params: { slug: article.slug } }" class="article-card">
       <div class="article-card__top">
         <span class="chip chip--soft">{{ categoryLabel }}</span>
         <span class="badge" :class="article.level === 'advanced' ? 'badge--advanced' : 'badge--basic'">
@@ -52,7 +53,7 @@ export default {
         </span>
         <span class="article-card__meta-item">
           <AppIcon name="clock" :size="14" />
-          {{ t('interview.readTime', { n: article.readTime }) }}
+          {{ t('articles.readTime', { n: article.readTime }) }}
         </span>
         <span class="article-card__more">
           {{ t('common.read') }}

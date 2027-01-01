@@ -2,19 +2,23 @@ import { computed, nextTick, onBeforeUnmount, onMounted, ref, watch } from 'vue'
 import { useI18n } from 'vue-i18n'
 import { useRoute } from 'vue-router'
 import AppIcon from '../components/AppIcon.js'
-import { categories } from '../config/navigation.js'
+import { getModule } from '../config/navigation.js'
 import { useAuth } from '../store/auth.js'
 import { notify } from '../store/toast.js'
 import { loadArticles, loadArticle } from '../services/articles.js'
 import { formatDate } from '../utils/format.js'
 
+/** 面试 / 软考等模块共用的文章详情页，差异全部来自 navigation.js 的模块配置 */
 export default {
-  name: 'InterviewDetailView',
+  name: 'ModuleDetailView',
   components: { AppIcon },
   setup() {
     const { t, locale } = useI18n()
     const route = useRoute()
     const auth = useAuth()
+
+    const module = getModule(route.meta.module)
+    const categories = module.categories || []
 
     const articles = ref([])
     const article = ref(null)
@@ -59,13 +63,13 @@ export default {
       loading.value = true
       failed.value = false
       try {
-        articles.value = await loadArticles()
-        article.value = await loadArticle(route.params.slug)
+        articles.value = await loadArticles(module.id)
+        article.value = await loadArticle(module.id, route.params.slug)
         if (article.value) {
           document.title = `${displayTitle(article.value)} · ${t('app.name')}`
         }
       } catch (error) {
-        console.error('[article] 文章加载失败', error)
+        console.error(`[${module.id}] 文章加载失败`, error)
         failed.value = true
       } finally {
         loading.value = false
@@ -141,6 +145,7 @@ export default {
     return {
       t,
       route,
+      module,
       article,
       loading,
       failed,
@@ -174,8 +179,8 @@ export default {
 
         <div v-else-if="failed" class="state-card state-card--page">
           <span class="state-card__icon"><AppIcon name="alert" :size="22" /></span>
-          <h2 class="state-card__title">{{ t('interview.errorTitle') }}</h2>
-          <p class="state-card__desc">{{ t('interview.errorDesc') }}</p>
+          <h2 class="state-card__title">{{ t('articles.errorTitle') }}</h2>
+          <p class="state-card__desc">{{ t('articles.errorDesc') }}</p>
           <button type="button" class="btn btn--outline btn--sm" @click="load">
             <AppIcon name="refresh" :size="15" />
             {{ t('common.retry') }}
@@ -184,20 +189,20 @@ export default {
 
         <div v-else-if="!article" class="state-card state-card--page">
           <span class="state-card__icon"><AppIcon name="alert" :size="22" /></span>
-          <h2 class="state-card__title">{{ t('interview.notFoundTitle') }}</h2>
-          <p class="state-card__desc">{{ t('interview.notFoundDesc') }}</p>
-          <RouterLink to="/interview" class="btn btn--outline btn--sm">
+          <h2 class="state-card__title">{{ t('articles.notFoundTitle') }}</h2>
+          <p class="state-card__desc">{{ t('articles.notFoundDesc') }}</p>
+          <RouterLink :to="module.path" class="btn btn--outline btn--sm">
             <AppIcon name="arrow-left" :size="15" />
-            {{ t('interview.backToList') }}
+            {{ t('articles.backToList') }}
           </RouterLink>
         </div>
 
         <div v-else class="article-layout">
           <article class="article">
-            <nav class="crumbs" :aria-label="t('interview.breadcrumb')">
+            <nav class="crumbs" :aria-label="t(module.labelKey)">
               <RouterLink to="/">{{ t('nav.home') }}</RouterLink>
               <AppIcon name="chevron-right" :size="13" />
-              <RouterLink to="/interview">{{ t('interview.breadcrumb') }}</RouterLink>
+              <RouterLink :to="module.path">{{ t(module.labelKey) }}</RouterLink>
               <AppIcon name="chevron-right" :size="13" />
               <span class="crumbs__current">{{ title }}</span>
             </nav>
@@ -218,7 +223,7 @@ export default {
                 </span>
                 <span>
                   <AppIcon name="clock" :size="14" />
-                  {{ t('interview.readTime', { n: article.readTime }) }}
+                  {{ t('articles.readTime', { n: article.readTime }) }}
                 </span>
                 <span v-if="article.tags.length" class="article-head__tags">
                   <AppIcon name="tag" :size="14" />
@@ -229,17 +234,17 @@ export default {
 
             <div v-if="locked" class="gate">
               <span class="gate__icon"><AppIcon name="lock" :size="22" /></span>
-              <h2 class="gate__title">{{ t('interview.gateTitle') }}</h2>
-              <p class="gate__desc">{{ t('interview.gateDesc') }}</p>
+              <h2 class="gate__title">{{ t('articles.gateTitle') }}</h2>
+              <p class="gate__desc">{{ t('articles.gateDesc') }}</p>
               <div class="gate__actions">
                 <RouterLink
                   :to="{ name: 'login', query: { redirect: route.fullPath } }"
                   class="btn btn--primary"
                 >
-                  {{ t('interview.gateLogin') }}
+                  {{ t('articles.gateLogin') }}
                 </RouterLink>
-                <RouterLink to="/interview" class="btn btn--outline">
-                  {{ t('interview.gateBack') }}
+                <RouterLink :to="module.path" class="btn btn--outline">
+                  {{ t('articles.gateBack') }}
                 </RouterLink>
               </div>
             </div>
@@ -259,38 +264,38 @@ export default {
               <div class="article-nav">
                 <RouterLink
                   v-if="prevArticle"
-                  :to="{ name: 'article', params: { slug: prevArticle.slug } }"
+                  :to="{ name: module.articleRoute, params: { slug: prevArticle.slug } }"
                   class="article-nav__item"
                 >
                   <span class="article-nav__label">
                     <AppIcon name="arrow-left" :size="14" />
-                    {{ t('interview.prev') }}
+                    {{ t('articles.prev') }}
                   </span>
                   <span class="article-nav__title">{{ displayTitle(prevArticle) }}</span>
                 </RouterLink>
 
                 <RouterLink
                   v-if="nextArticle"
-                  :to="{ name: 'article', params: { slug: nextArticle.slug } }"
+                  :to="{ name: module.articleRoute, params: { slug: nextArticle.slug } }"
                   class="article-nav__item article-nav__item--next"
                 >
                   <span class="article-nav__label">
-                    {{ t('interview.next') }}
+                    {{ t('articles.next') }}
                     <AppIcon name="arrow-right" :size="14" />
                   </span>
                   <span class="article-nav__title">{{ displayTitle(nextArticle) }}</span>
                 </RouterLink>
               </div>
 
-              <RouterLink to="/interview" class="link-btn article-foot__back">
+              <RouterLink :to="module.path" class="link-btn article-foot__back">
                 <AppIcon name="arrow-left" :size="14" />
-                {{ t('interview.backToList') }}
+                {{ t('articles.backToList') }}
               </RouterLink>
             </footer>
           </article>
 
           <aside class="toc">
-            <p class="toc__title">{{ t('interview.toc') }}</p>
+            <p class="toc__title">{{ t('articles.toc') }}</p>
             <ul v-if="tocHeadings.length && !locked" class="toc__list">
               <li
                 v-for="heading in tocHeadings"
@@ -301,7 +306,7 @@ export default {
                 <button type="button" @click="scrollToHeading(heading.id)">{{ heading.text }}</button>
               </li>
             </ul>
-            <p v-else-if="!locked" class="toc__empty">{{ t('interview.tocEmpty') }}</p>
+            <p v-else-if="!locked" class="toc__empty">{{ t('articles.tocEmpty') }}</p>
           </aside>
         </div>
       </div>

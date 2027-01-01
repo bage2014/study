@@ -2,7 +2,7 @@ export default {
   app: {
     name: 'bage2014',
     tagline: '技术驱动',
-    description: '按模块整理后端与计算机基础面试要点，把零散的知识串成可以复述的答案。'
+    description: '按菜单模块整理面试与软考要点，把零散的知识串成可以复述的答案。'
   },
   nav: {
     home: '首页',
@@ -60,12 +60,29 @@ export default {
     ai: 'AI 与效率工具',
     other: '其他'
   },
+  examCategories: {
+    overview: '考试总览',
+    planning: '备考计划',
+    architecture: '架构与建模',
+    engineering: '软工与基础',
+    emerging: '新技术与安全',
+    papers: '真题演练',
+    essay: '论文写作'
+  },
   modules: {
     interview: {
       name: '面试知识库',
       short: '面试知识库',
       eyebrow: '知识菜单 · 01',
-      desc: '按主题整理的高频面试要点：原理、对比、常见追问与代码示例。'
+      desc: '按主题整理的高频面试要点：原理、对比、常见追问与代码示例。',
+      pageDesc: '按主题整理的高频面试要点：原理、对比、常见追问与代码示例，全部免费阅读。'
+    },
+    exam: {
+      name: '软考知识库',
+      short: '软考知识库',
+      eyebrow: '知识菜单 · 02',
+      desc: '系统架构设计师三科备考：架构风格、真题解析与论文模板。',
+      pageDesc: '软考高级 · 系统架构设计师备考笔记：架构与建模、真题解析、论文模板与速记表，全部免费阅读。'
     },
     systemDesign: {
       name: '系统设计案例',
@@ -85,9 +102,7 @@ export default {
       title: '知识菜单'
     }
   },
-  interview: {
-    title: '面试知识库',
-    desc: '按主题整理的高频面试要点：原理、对比、常见追问与代码示例，全部免费阅读。',
+  articles: {
     searchPlaceholder: '搜索标题、标签或摘要…',
     levelFilter: '难度',
     resultCount: '共 {n} 篇文章',
@@ -101,7 +116,6 @@ export default {
     tocEmpty: '本页暂无小节',
     prev: '上一篇',
     next: '下一篇',
-    breadcrumb: '面试知识库',
     readTime: '{n} 分钟',
     backToList: '返回列表',
     gateTitle: '该文章需要登录后阅读',
@@ -109,7 +123,7 @@ export default {
     gateLogin: '立即登录',
     gateBack: '返回列表',
     errorTitle: '内容加载失败',
-    errorDesc: '请检查 content/interview 下的 Markdown 文件与 manifest 是否可访问，然后重试。',
+    errorDesc: '请检查 content 目录下的 Markdown 文件与 manifest 是否可访问，然后重试。',
     notFoundTitle: '文章不存在',
     notFoundDesc: '这篇文章可能被重命名或已经移除。'
   },

@@ -1,0 +1,916 @@
+[
+  {
+    "file": "past-papers-afternoon-essay-2026-essay.md",
+    "slug": "past-papers-afternoon-essay-2026-essay",
+    "title": "2026 年 系统架构设计师 下午论文 真题",
+    "titleEn": "",
+    "summary": "考试时间：120 分钟 满分 75 分 合格 45 分 建议 2500-3000 字 选题数：历年为 4 选 1；2026 上为 4 选 1， 2026 下改为 3 选 1 （见下半年说明）。",
+    "summaryEn": "",
+    "category": "papers",
+    "tags": [
+      "真题",
+      "案例分析",
+      "模拟题"
+    ],
+    "date": "2026-12-03",
+    "level": "advanced",
+    "access": "public",
+    "readTime": 7
+  },
+  {
+    "file": "essays-readme.md",
+    "slug": "essays-readme",
+    "title": "论文练习",
+    "titleEn": "",
+    "summary": "论文练习：软考系统架构设计师三科备考要点整理。",
+    "summaryEn": "",
+    "category": "essay",
+    "tags": [
+      "论文",
+      "项目案例",
+      "模板"
+    ],
+    "date": "2026-12-03",
+    "level": "advanced",
+    "access": "public",
+    "readTime": 1
+  },
+  {
+    "file": "readme.md",
+    "slug": "readme",
+    "title": "软考高级 - 系统架构设计师 备考仓库",
+    "titleEn": "",
+    "summary": "目标：通过系统架构设计师（2026 已考；下一个窗口 2027 上半年） 起点：2026-08-17",
+    "summaryEn": "",
+    "category": "overview",
+    "tags": [
+      "软考",
+      "考试说明",
+      "系统架构设计师"
+    ],
+    "date": "2026-12-03",
+    "level": "basic",
+    "access": "public",
+    "readTime": 8
+  },
+  {
+    "file": "notes-05-emerging-tech.md",
+    "slug": "notes-05-emerging-tech",
+    "title": "05 新兴技术",
+    "titleEn": "",
+    "summary": "云计算 + 大数据 + 微服务 + AI + 区块链 占比：约 10-15%，逐年增加",
+    "summaryEn": "",
+    "category": "emerging",
+    "tags": [
+      "新兴技术",
+      "信息安全",
+      "可靠性"
+    ],
+    "date": "2026-12-02",
+    "level": "basic",
+    "access": "public",
+    "readTime": 12
+  },
+  {
+    "file": "essays-templates-06-ai-rag.md",
+    "slug": "essays-templates-06-ai-rag",
+    "title": "论文模板 06：AI 工程化 · RAG 与大模型应用",
+    "titleEn": "",
+    "summary": "对应主题：向量数据库 / RAG 检索增强生成 / 大模型幻觉治理 / AI 辅助测试 / AIOps（2026 论文四连考的 AI 主题族） 复用案例：企业知识库问答 / 智能客服 / 文档…",
+    "summaryEn": "",
+    "category": "essay",
+    "tags": [
+      "论文",
+      "项目案例",
+      "模板"
+    ],
+    "date": "2026-12-02",
+    "level": "advanced",
+    "access": "public",
+    "readTime": 11
+  },
+  {
+    "file": "notes-11-papers-supplement.md",
+    "slug": "notes-11-papers-supplement",
+    "title": "11 · 六年真题知识汇总与拓展手册（2021-2026）",
+    "titleEn": "",
+    "summary": "定位：刷题后的 拓展查阅手册 ——做完一套真题，回来查对应主题的\"核心结论 + 拓展补充\"；考前 1 周只看各节\"★必背\"。 来源： 全部 21 份文件（2021-2025 各年三科 + 20…",
+    "summaryEn": "",
+    "category": "papers",
+    "tags": [
+      "真题",
+      "案例分析",
+      "模拟题"
+    ],
+    "date": "2026-11-21",
+    "level": "advanced",
+    "access": "public",
+    "readTime": 34
+  },
+  {
+    "file": "past-papers-readme.md",
+    "slug": "past-papers-readme",
+    "title": "历年真题与模拟试题",
+    "titleEn": "",
+    "summary": "文件命名： （真题）/ （模拟） 全部 18 份文件已填充真实题目内容（约 12 万字），可直接刷题。",
+    "summaryEn": "",
+    "category": "papers",
+    "tags": [
+      "真题",
+      "案例分析",
+      "模拟题"
+    ],
+    "date": "2026-11-21",
+    "level": "advanced",
+    "access": "public",
+    "readTime": 25
+  },
+  {
+    "file": "past-papers-morning-2026-morning.md",
+    "slug": "past-papers-morning-2026-morning",
+    "title": "2026 年 系统架构设计师 上午综合知识 真题",
+    "titleEn": "",
+    "summary": "考试时间：150 分钟 题量：75 道单选 满分 75 分 合格 45 分 来源：网络公开真题汇编（考生回忆版 + 公开解析）",
+    "summaryEn": "",
+    "category": "papers",
+    "tags": [
+      "真题",
+      "案例分析",
+      "模拟题"
+    ],
+    "date": "2026-11-20",
+    "level": "advanced",
+    "access": "public",
+    "readTime": 20
+  },
+  {
+    "file": "past-papers-afternoon-case-2026-case.md",
+    "slug": "past-papers-afternoon-case-2026-case",
+    "title": "2026 年 系统架构设计师 下午案例分析 真题",
+    "titleEn": "",
+    "summary": "考试时间：90 分钟 题量：5 道大题（必答） 满分 75 分 合格 45 分 来源：网络公开真题汇编（考生回忆版 + 公开解析）",
+    "summaryEn": "",
+    "category": "papers",
+    "tags": [
+      "真题",
+      "案例分析",
+      "模拟题"
+    ],
+    "date": "2026-11-20",
+    "level": "advanced",
+    "access": "public",
+    "readTime": 12
+  },
+  {
+    "file": "docs-spec-study-plan-20260817.md",
+    "slug": "docs-spec-study-plan-20260817",
+    "title": "3 个月学习计划（2026-08-17 ~ 2026-11-07）",
+    "titleEn": "",
+    "summary": "目标：2026 年 11 月考试（具体日期以准考证为准，预计 11 月 7-8 日） 总时长：约 12 周",
+    "summaryEn": "",
+    "category": "planning",
+    "tags": [
+      "备考规划",
+      "学习计划"
+    ],
+    "date": "2026-09-21",
+    "level": "basic",
+    "access": "public",
+    "readTime": 6
+  },
+  {
+    "file": "docs-spec-resources-20260817.md",
+    "slug": "docs-spec-resources-20260817",
+    "title": "备考资料清单",
+    "titleEn": "",
+    "summary": "创建：2026-08-17 原则：少而精，1 本主教材 + 1 套真题 + 2 个视频足矣",
+    "summaryEn": "",
+    "category": "planning",
+    "tags": [
+      "备考规划",
+      "学习计划"
+    ],
+    "date": "2026-09-21",
+    "level": "basic",
+    "access": "public",
+    "readTime": 3
+  },
+  {
+    "file": "notes-01-computer-basics.md",
+    "slug": "notes-01-computer-basics",
+    "title": "01 计算机基础",
+    "titleEn": "",
+    "summary": "计算机组成原理 + 操作系统 + 网络 + 数据库 占比：约 15-20%",
+    "summaryEn": "",
+    "category": "engineering",
+    "tags": [
+      "软件工程",
+      "计算机基础",
+      "计算题"
+    ],
+    "date": "2026-09-11",
+    "level": "basic",
+    "access": "public",
+    "readTime": 12
+  },
+  {
+    "file": "notes-02-software-engineering.md",
+    "slug": "notes-02-software-engineering",
+    "title": "02 软件工程",
+    "titleEn": "",
+    "summary": "开发模型 + 需求工程 + 测试 + 配置管理 + 项目管理基础 占比：约 10-15%",
+    "summaryEn": "",
+    "category": "engineering",
+    "tags": [
+      "软件工程",
+      "计算机基础",
+      "计算题"
+    ],
+    "date": "2026-09-11",
+    "level": "basic",
+    "access": "public",
+    "readTime": 10
+  },
+  {
+    "file": "notes-08-embedded-systems.md",
+    "slug": "notes-08-embedded-systems",
+    "title": "08 嵌入式系统",
+    "titleEn": "",
+    "summary": "嵌入式系统基础 + 实时 OS + 任务调度 + AUTOSAR + 可靠性设计 占比：上午 3-5 分； 下午案例试题三几乎每年必考（15 分）",
+    "summaryEn": "",
+    "category": "engineering",
+    "tags": [
+      "软件工程",
+      "计算机基础",
+      "计算题"
+    ],
+    "date": "2026-09-11",
+    "level": "basic",
+    "access": "public",
+    "readTime": 14
+  },
+  {
+    "file": "notes-09-math-and-mgmt.md",
+    "slug": "notes-09-math-and-mgmt",
+    "title": "09 数学与经济管理（计算题专题）",
+    "titleEn": "",
+    "summary": "运筹学 + 项目管理计算 + 经济学 + 企业管理基础 占比：上午 5-8 分，几乎全是计算题/公式题，套路固定，必须拿下",
+    "summaryEn": "",
+    "category": "engineering",
+    "tags": [
+      "软件工程",
+      "计算机基础",
+      "计算题"
+    ],
+    "date": "2026-09-11",
+    "level": "basic",
+    "access": "public",
+    "readTime": 10
+  },
+  {
+    "file": "notes-10-ip-standards-enterprise.md",
+    "slug": "notes-10-ip-standards-enterprise",
+    "title": "10 知识产权 · 标准化 · 企业信息化",
+    "titleEn": "",
+    "summary": "纯记忆送分模块：上午 4-6 分，每年必考 策略：背期限表 + 归属规则 + 标准编号 + 信息化缩写，考场上 30 秒一题",
+    "summaryEn": "",
+    "category": "engineering",
+    "tags": [
+      "软件工程",
+      "计算机基础",
+      "计算题"
+    ],
+    "date": "2026-09-11",
+    "level": "basic",
+    "access": "public",
+    "readTime": 11
+  },
+  {
+    "file": "docs-changelog-progress-20260817.md",
+    "slug": "docs-changelog-progress-20260817",
+    "title": "备考进度记录",
+    "titleEn": "",
+    "summary": "创建：2026-08-17 用法：每周日填写一行；阶段末做阶段复盘",
+    "summaryEn": "",
+    "category": "planning",
+    "tags": [
+      "备考规划",
+      "学习计划"
+    ],
+    "date": "2026-09-11",
+    "level": "basic",
+    "access": "public",
+    "readTime": 2
+  },
+  {
+    "file": "notes-cheatsheet-english-glossary.md",
+    "slug": "notes-cheatsheet-english-glossary",
+    "title": "专业英语词汇速记表（上午 #71-75 送分 5 分）",
+    "titleEn": "",
+    "summary": "上午最后 5 题为专业英语：一段 150-250 词的架构/软工短文，挖 5 空四选一 历年主题：质量属性场景（2025）、架构风格、微服务、云原生、设计模式、软件工程过程",
+    "summaryEn": "",
+    "category": "engineering",
+    "tags": [
+      "软件工程",
+      "计算机基础",
+      "计算题"
+    ],
+    "date": "2026-09-11",
+    "level": "basic",
+    "access": "public",
+    "readTime": 13
+  },
+  {
+    "file": "past-papers-morning-2021-morning.md",
+    "slug": "past-papers-morning-2021-morning",
+    "title": "2021 年 系统架构设计师 上午综合知识 真题",
+    "titleEn": "",
+    "summary": "考试时间：150 分钟 题量：75 道单选 满分 75 分 合格 45 分 来源：网络公开真题汇编（考生回忆版 + 公开解析）",
+    "summaryEn": "",
+    "category": "papers",
+    "tags": [
+      "真题",
+      "案例分析",
+      "模拟题"
+    ],
+    "date": "2026-09-03",
+    "level": "advanced",
+    "access": "public",
+    "readTime": 26
+  },
+  {
+    "file": "past-papers-afternoon-case-2021-case.md",
+    "slug": "past-papers-afternoon-case-2021-case",
+    "title": "2021 年 系统架构设计师 下午案例分析 真题",
+    "titleEn": "",
+    "summary": "考试时间：90 分钟 题量：5 道大题（必答） 满分 75 分 合格 45 分 来源：网络公开真题汇编（考生回忆版 + 公开解析）",
+    "summaryEn": "",
+    "category": "papers",
+    "tags": [
+      "真题",
+      "案例分析",
+      "模拟题"
+    ],
+    "date": "2026-09-03",
+    "level": "advanced",
+    "access": "public",
+    "readTime": 14
+  },
+  {
+    "file": "past-papers-afternoon-essay-2021-essay.md",
+    "slug": "past-papers-afternoon-essay-2021-essay",
+    "title": "2021 年 系统架构设计师 下午论文 真题",
+    "titleEn": "",
+    "summary": "考试时间：120 分钟 4 选 1 满分 75 分 合格 45 分 建议 2500-3000 字 来源：网络公开真题汇编（考生回忆版 + 公开解析）",
+    "summaryEn": "",
+    "category": "papers",
+    "tags": [
+      "真题",
+      "案例分析",
+      "模拟题"
+    ],
+    "date": "2026-09-03",
+    "level": "advanced",
+    "access": "public",
+    "readTime": 10
+  },
+  {
+    "file": "past-papers-morning-2022-morning.md",
+    "slug": "past-papers-morning-2022-morning",
+    "title": "2022 年 系统架构设计师 上午综合知识 真题",
+    "titleEn": "",
+    "summary": "考试时间：150 分钟 题量：75 道单选 满分 75 分 合格 45 分 来源：网络公开真题汇编（考生回忆版 + 公开解析）",
+    "summaryEn": "",
+    "category": "papers",
+    "tags": [
+      "真题",
+      "案例分析",
+      "模拟题"
+    ],
+    "date": "2026-09-03",
+    "level": "advanced",
+    "access": "public",
+    "readTime": 32
+  },
+  {
+    "file": "past-papers-afternoon-case-2022-case.md",
+    "slug": "past-papers-afternoon-case-2022-case",
+    "title": "2022 年 系统架构设计师 下午案例分析 真题",
+    "titleEn": "",
+    "summary": "考试时间：90 分钟 题量：5 道大题（必答） 满分 75 分 合格 45 分 来源：网络公开真题汇编（考生回忆版 + 公开解析）",
+    "summaryEn": "",
+    "category": "papers",
+    "tags": [
+      "真题",
+      "案例分析",
+      "模拟题"
+    ],
+    "date": "2026-09-03",
+    "level": "advanced",
+    "access": "public",
+    "readTime": 13
+  },
+  {
+    "file": "past-papers-afternoon-essay-2022-essay.md",
+    "slug": "past-papers-afternoon-essay-2022-essay",
+    "title": "2022 年 系统架构设计师 下午论文 真题",
+    "titleEn": "",
+    "summary": "考试时间：120 分钟 4 选 1 满分 75 分 合格 45 分 建议 2500-3000 字 来源：网络公开真题汇编（考生回忆版 + 公开解析）",
+    "summaryEn": "",
+    "category": "papers",
+    "tags": [
+      "真题",
+      "案例分析",
+      "模拟题"
+    ],
+    "date": "2026-09-03",
+    "level": "advanced",
+    "access": "public",
+    "readTime": 9
+  },
+  {
+    "file": "past-papers-morning-2023-morning.md",
+    "slug": "past-papers-morning-2023-morning",
+    "title": "2023 年 系统架构设计师 上午综合知识 真题",
+    "titleEn": "",
+    "summary": "考试时间：150 分钟 题量：75 道单选 满分 75 分 合格 45 分 来源：网络公开真题汇编（考生回忆版 + 公开解析）",
+    "summaryEn": "",
+    "category": "papers",
+    "tags": [
+      "真题",
+      "案例分析",
+      "模拟题"
+    ],
+    "date": "2026-09-03",
+    "level": "advanced",
+    "access": "public",
+    "readTime": 37
+  },
+  {
+    "file": "past-papers-afternoon-case-2023-case.md",
+    "slug": "past-papers-afternoon-case-2023-case",
+    "title": "2023 年 系统架构设计师 下午案例分析 真题",
+    "titleEn": "",
+    "summary": "考试时间：90 分钟 题量：5 道大题（必答） 满分 75 分 合格 45 分 来源：网络公开真题汇编（考生回忆版 + 公开解析）",
+    "summaryEn": "",
+    "category": "papers",
+    "tags": [
+      "真题",
+      "案例分析",
+      "模拟题"
+    ],
+    "date": "2026-09-03",
+    "level": "advanced",
+    "access": "public",
+    "readTime": 11
+  },
+  {
+    "file": "past-papers-afternoon-essay-2023-essay.md",
+    "slug": "past-papers-afternoon-essay-2023-essay",
+    "title": "2023 年 系统架构设计师 下午论文 真题",
+    "titleEn": "",
+    "summary": "考试时间：120 分钟 4 选 1 满分 75 分 合格 45 分 建议 2500-3000 字 来源：网络公开真题汇编（考生回忆版 + 公开解析）",
+    "summaryEn": "",
+    "category": "papers",
+    "tags": [
+      "真题",
+      "案例分析",
+      "模拟题"
+    ],
+    "date": "2026-09-03",
+    "level": "advanced",
+    "access": "public",
+    "readTime": 9
+  },
+  {
+    "file": "past-papers-morning-2024-morning.md",
+    "slug": "past-papers-morning-2024-morning",
+    "title": "2024 年 系统架构设计师 上午综合知识 真题",
+    "titleEn": "",
+    "summary": "考试时间：150 分钟 题量：75 道单选 满分 75 分 合格 45 分 来源：网络公开真题汇编（考生回忆版 + 公开解析）",
+    "summaryEn": "",
+    "category": "papers",
+    "tags": [
+      "真题",
+      "案例分析",
+      "模拟题"
+    ],
+    "date": "2026-09-03",
+    "level": "advanced",
+    "access": "public",
+    "readTime": 28
+  },
+  {
+    "file": "past-papers-afternoon-case-2024-case.md",
+    "slug": "past-papers-afternoon-case-2024-case",
+    "title": "2024 年 系统架构设计师 下午案例分析 真题",
+    "titleEn": "",
+    "summary": "考试时间：90 分钟 题量：5 道大题（必答） 满分 75 分 合格 45 分 来源：网络公开真题汇编（考生回忆版 + 公开解析）",
+    "summaryEn": "",
+    "category": "papers",
+    "tags": [
+      "真题",
+      "案例分析",
+      "模拟题"
+    ],
+    "date": "2026-09-03",
+    "level": "advanced",
+    "access": "public",
+    "readTime": 14
+  },
+  {
+    "file": "past-papers-afternoon-essay-2024-essay.md",
+    "slug": "past-papers-afternoon-essay-2024-essay",
+    "title": "2024 年 系统架构设计师 下午论文 真题",
+    "titleEn": "",
+    "summary": "考试时间：120 分钟 4 选 1 满分 75 分 合格 45 分 建议 2500-3000 字 来源：网络公开真题汇编（考生回忆版 + 公开解析）",
+    "summaryEn": "",
+    "category": "papers",
+    "tags": [
+      "真题",
+      "案例分析",
+      "模拟题"
+    ],
+    "date": "2026-09-03",
+    "level": "advanced",
+    "access": "public",
+    "readTime": 16
+  },
+  {
+    "file": "past-papers-morning-2025-morning.md",
+    "slug": "past-papers-morning-2025-morning",
+    "title": "2025 年 系统架构设计师 上午综合知识 真题",
+    "titleEn": "",
+    "summary": "考试时间：150 分钟 题量：75 道单选 满分 75 分 合格 45 分 来源：网络公开真题汇编（考生回忆版 + 公开解析）",
+    "summaryEn": "",
+    "category": "papers",
+    "tags": [
+      "真题",
+      "案例分析",
+      "模拟题"
+    ],
+    "date": "2026-09-03",
+    "level": "advanced",
+    "access": "public",
+    "readTime": 27
+  },
+  {
+    "file": "past-papers-afternoon-case-2025-case.md",
+    "slug": "past-papers-afternoon-case-2025-case",
+    "title": "2025 年 系统架构设计师 下午案例分析 真题",
+    "titleEn": "",
+    "summary": "考试时间：90 分钟 题量：5 道大题（必答） 满分 75 分 合格 45 分 来源：网络公开真题汇编（考生回忆版 + 公开解析）",
+    "summaryEn": "",
+    "category": "papers",
+    "tags": [
+      "真题",
+      "案例分析",
+      "模拟题"
+    ],
+    "date": "2026-09-03",
+    "level": "advanced",
+    "access": "public",
+    "readTime": 14
+  },
+  {
+    "file": "past-papers-afternoon-essay-2025-essay.md",
+    "slug": "past-papers-afternoon-essay-2025-essay",
+    "title": "2025 年 系统架构设计师 下午论文 真题",
+    "titleEn": "",
+    "summary": "考试时间：120 分钟 4 选 1 满分 75 分 合格 45 分 建议 2500-3000 字 来源：网络公开真题汇编（考生回忆版 + 公开解析）",
+    "summaryEn": "",
+    "category": "papers",
+    "tags": [
+      "真题",
+      "案例分析",
+      "模拟题"
+    ],
+    "date": "2026-09-03",
+    "level": "advanced",
+    "access": "public",
+    "readTime": 17
+  },
+  {
+    "file": "past-papers-mock-mock-01-2026.md",
+    "slug": "past-papers-mock-mock-01-2026",
+    "title": "系统架构设计师 模拟试题 第 1 套（2026 备考）",
+    "titleEn": "",
+    "summary": "模考用途：限时训练 / 阶段验收 / 考前热身 侧重方向：Web 高并发 / 微服务架构",
+    "summaryEn": "",
+    "category": "papers",
+    "tags": [
+      "真题",
+      "案例分析",
+      "模拟题"
+    ],
+    "date": "2026-09-03",
+    "level": "advanced",
+    "access": "public",
+    "readTime": 41
+  },
+  {
+    "file": "past-papers-mock-mock-02-2026.md",
+    "slug": "past-papers-mock-mock-02-2026",
+    "title": "系统架构设计师 模拟试题 第 2 套（2026 备考）",
+    "titleEn": "",
+    "summary": "模考用途：限时训练 / 阶段验收 / 考前热身 侧重方向：软件架构风格 / 质量属性 / 架构评估 ATAM",
+    "summaryEn": "",
+    "category": "papers",
+    "tags": [
+      "真题",
+      "案例分析",
+      "模拟题"
+    ],
+    "date": "2026-09-03",
+    "level": "advanced",
+    "access": "public",
+    "readTime": 38
+  },
+  {
+    "file": "past-papers-mock-mock-03-2026.md",
+    "slug": "past-papers-mock-mock-03-2026",
+    "title": "系统架构设计师 模拟试题 第 3 套（2026 备考）",
+    "titleEn": "",
+    "summary": "模考用途：限时训练 / 阶段验收 / 考前热身 侧重方向：数据库设计 / 分布式系统 / 云原生架构",
+    "summaryEn": "",
+    "category": "papers",
+    "tags": [
+      "真题",
+      "案例分析",
+      "模拟题"
+    ],
+    "date": "2026-09-03",
+    "level": "advanced",
+    "access": "public",
+    "readTime": 41
+  },
+  {
+    "file": "notes-cheatsheet-architecture-styles.md",
+    "slug": "notes-cheatsheet-architecture-styles",
+    "title": "架构风格 14 种速记表（★ 默写级）",
+    "titleEn": "",
+    "summary": "考试占比：上午 5-8 题 + 案例几乎必考 + 论文核心素材 方法：本表打印贴墙，每天默写一遍，直到一字不差",
+    "summaryEn": "",
+    "category": "architecture",
+    "tags": [
+      "软件架构",
+      "质量属性",
+      "建模"
+    ],
+    "date": "2026-08-31",
+    "level": "basic",
+    "access": "public",
+    "readTime": 5
+  },
+  {
+    "file": "essays-templates-01-web-architecture.md",
+    "slug": "essays-templates-01-web-architecture",
+    "title": "论文模板 01：Web 应用高并发架构设计",
+    "titleEn": "",
+    "summary": "对应论文主题：负载均衡 / 缓存 / 高并发 Web 架构 复用案例：电商秒杀 / 高并发订单 / 内容平台",
+    "summaryEn": "",
+    "category": "essay",
+    "tags": [
+      "论文",
+      "项目案例",
+      "模板"
+    ],
+    "date": "2026-08-31",
+    "level": "advanced",
+    "access": "public",
+    "readTime": 5
+  },
+  {
+    "file": "essays-templates-02-architecture-style.md",
+    "slug": "essays-templates-02-architecture-style",
+    "title": "论文模板 02：软件架构风格选择与演进",
+    "titleEn": "",
+    "summary": "对应主题：架构风格选择 / 单体到微服务 / 系统重构 复用案例：老系统现代化改造 / 业务快速增长重构",
+    "summaryEn": "",
+    "category": "essay",
+    "tags": [
+      "论文",
+      "项目案例",
+      "模板"
+    ],
+    "date": "2026-08-31",
+    "level": "advanced",
+    "access": "public",
+    "readTime": 7
+  },
+  {
+    "file": "essays-templates-03-quality-attributes.md",
+    "slug": "essays-templates-03-quality-attributes",
+    "title": "论文模板 03：软件质量属性设计与架构评估",
+    "titleEn": "",
+    "summary": "对应主题：质量属性场景 / 性能 / 可用性 / ATAM 方法 复用案例：核心交易系统 / 金融支付 / 在线教育高可用",
+    "summaryEn": "",
+    "category": "essay",
+    "tags": [
+      "论文",
+      "项目案例",
+      "模板"
+    ],
+    "date": "2026-08-31",
+    "level": "advanced",
+    "access": "public",
+    "readTime": 5
+  },
+  {
+    "file": "essays-templates-04-database-optimization.md",
+    "slug": "essays-templates-04-database-optimization",
+    "title": "论文模板 04：数据库设计与优化",
+    "titleEn": "",
+    "summary": "对应主题：读写分离 / 分库分表 / 数据一致性 / NoSQL 选型 复用案例：用户中心 / 订单系统 / 内容平台大数据量",
+    "summaryEn": "",
+    "category": "essay",
+    "tags": [
+      "论文",
+      "项目案例",
+      "模板"
+    ],
+    "date": "2026-08-31",
+    "level": "advanced",
+    "access": "public",
+    "readTime": 6
+  },
+  {
+    "file": "essays-templates-05-microservices.md",
+    "slug": "essays-templates-05-microservices",
+    "title": "论文模板 05：微服务架构全栈设计",
+    "titleEn": "",
+    "summary": "对应主题：微服务 / 服务治理 / 容器化 / DevOps 复用案例：任何从单体或 SOA 演进到微服务的项目",
+    "summaryEn": "",
+    "category": "essay",
+    "tags": [
+      "论文",
+      "项目案例",
+      "模板"
+    ],
+    "date": "2026-08-31",
+    "level": "advanced",
+    "access": "public",
+    "readTime": 9
+  },
+  {
+    "file": "notes-cheatsheet-design-patterns.md",
+    "slug": "notes-cheatsheet-design-patterns",
+    "title": "设计模式 23 种分类速记表（★ 背分类 + 典型场景）",
+    "titleEn": "",
+    "summary": "占比：上午 2-3 题 + 案例设计模式题 1 题 + 论文论据点缀 策略：分类必背，模式用途记典型场景，类图细节（案例题考补图）做 5 套真题就熟了",
+    "summaryEn": "",
+    "category": "architecture",
+    "tags": [
+      "软件架构",
+      "质量属性",
+      "建模"
+    ],
+    "date": "2026-08-31",
+    "level": "basic",
+    "access": "public",
+    "readTime": 10
+  },
+  {
+    "file": "notes-00-project-casebank.md",
+    "slug": "notes-00-project-casebank",
+    "title": "项目案例库（论文通用素材）",
+    "titleEn": "",
+    "summary": "目标：整理 1-2 个真实 Java 项目，80% 论文题可直接复用 使用方法：每次写论文前，把\"量化数据槽位\"填好，然后在 5 篇模板中替换占位符",
+    "summaryEn": "",
+    "category": "engineering",
+    "tags": [
+      "软件工程",
+      "计算机基础",
+      "计算题"
+    ],
+    "date": "2026-08-31",
+    "level": "basic",
+    "access": "public",
+    "readTime": 5
+  },
+  {
+    "file": "notes-cheatsheet-quality-tactics.md",
+    "slug": "notes-cheatsheet-quality-tactics",
+    "title": "质量属性 + 战术速记表（★ 默写级）",
+    "titleEn": "",
+    "summary": "核心考点：上午 3-5 题 + 案例第 1 题必考场景识别 + 论文核心论据 与架构风格表合称\"两大必备表\"，必须每天默写",
+    "summaryEn": "",
+    "category": "architecture",
+    "tags": [
+      "软件架构",
+      "质量属性",
+      "建模"
+    ],
+    "date": "2026-08-31",
+    "level": "basic",
+    "access": "public",
+    "readTime": 7
+  },
+  {
+    "file": "notes-03-architecture-core.md",
+    "slug": "notes-03-architecture-core",
+    "title": "03 软件架构核心",
+    "titleEn": "",
+    "summary": "高频核心，必背必默写 占比：上午 20-25%，案例几乎必考，论文核心素材",
+    "summaryEn": "",
+    "category": "architecture",
+    "tags": [
+      "软件架构",
+      "质量属性",
+      "建模"
+    ],
+    "date": "2026-08-17",
+    "level": "basic",
+    "access": "public",
+    "readTime": 6
+  },
+  {
+    "file": "notes-04-system-modeling.md",
+    "slug": "notes-04-system-modeling",
+    "title": "04 系统建模",
+    "titleEn": "",
+    "summary": "UML + MDA + DFD 占比：约 5-10%，案例常出补图题",
+    "summaryEn": "",
+    "category": "architecture",
+    "tags": [
+      "软件架构",
+      "质量属性",
+      "建模"
+    ],
+    "date": "2026-08-17",
+    "level": "basic",
+    "access": "public",
+    "readTime": 2
+  },
+  {
+    "file": "notes-06-security-reliability.md",
+    "slug": "notes-06-security-reliability",
+    "title": "06 信息安全与系统可靠性",
+    "titleEn": "",
+    "summary": "安全 + 可靠性 占比：约 8-15%",
+    "summaryEn": "",
+    "category": "emerging",
+    "tags": [
+      "新兴技术",
+      "信息安全",
+      "可靠性"
+    ],
+    "date": "2026-08-17",
+    "level": "basic",
+    "access": "public",
+    "readTime": 4
+  },
+  {
+    "file": "notes-07-essay-topics.md",
+    "slug": "notes-07-essay-topics",
+    "title": "07 论文素材与模板",
+    "titleEn": "",
+    "summary": "论文核心：1 个真实项目案例 + 5 篇模板 总分 75，及格 45，目标 50+",
+    "summaryEn": "",
+    "category": "essay",
+    "tags": [
+      "论文",
+      "项目案例",
+      "模板"
+    ],
+    "date": "2026-08-17",
+    "level": "advanced",
+    "access": "public",
+    "readTime": 4
+  },
+  {
+    "file": "docs-spec-review-strategy-20260817.md",
+    "slug": "docs-spec-review-strategy-20260817",
+    "title": "复习思路与方法论",
+    "titleEn": "",
+    "summary": "创建：2026-08-17 适用：系统架构设计师，Java 老手带中级基础",
+    "summaryEn": "",
+    "category": "planning",
+    "tags": [
+      "备考规划",
+      "学习计划"
+    ],
+    "date": "2026-08-17",
+    "level": "basic",
+    "access": "public",
+    "readTime": 5
+  },
+  {
+    "file": "docs-spec-exam-overview-20260817.md",
+    "slug": "docs-spec-exam-overview-20260817",
+    "title": "系统架构设计师考试说明",
+    "titleEn": "",
+    "summary": "系统架构设计师考试说明：软考系统架构设计师三科备考要点整理。",
+    "summaryEn": "",
+    "category": "overview",
+    "tags": [
+      "软考",
+      "考试说明",
+      "系统架构设计师"
+    ],
+    "date": "2026-08-17",
+    "level": "basic",
+    "access": "public",
+    "readTime": 4
+  }
+]

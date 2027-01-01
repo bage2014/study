@@ -1,8 +1,7 @@
 import { renderMarkdown, parseFrontMatter } from '../utils/markdown.js'
+import { getModule } from '../config/navigation.js'
 
-const CONTENT_BASE = new URL('content/interview/', document.baseURI)
-
-let indexPromise = null
+const manifestCache = new Map()
 const detailCache = new Map()
 
 async function fetchText(url) {
@@ -14,15 +13,15 @@ async function fetchText(url) {
 }
 
 /**
- * 读取内容文件。静态单文件构建会用 article-content.js 注入 globalThis.__ARTICLE_CONTENT__，
- * 此时走内联数据，避免 file:// 下 fetch 被浏览器拦截。
+ * 读取模块内的内容文件。静态单文件构建会用 article-content.js 注入
+ * globalThis.__ARTICLE_CONTENT__（按模块分组），此时走内联数据，避免 file:// 下 fetch 被拦截。
  */
-function readContent(name) {
-  const embedded = globalThis.__ARTICLE_CONTENT__
-  if (embedded && typeof embedded[name] === 'string') {
-    return Promise.resolve(embedded[name])
+function readContent(moduleId, name) {
+  const bucket = globalThis.__ARTICLE_CONTENT__ && globalThis.__ARTICLE_CONTENT__[moduleId]
+  if (bucket && typeof bucket[name] === 'string') {
+    return Promise.resolve(bucket[name])
   }
-  return fetchText(new URL(name, CONTENT_BASE))
+  return fetchText(new URL(name, new URL(getModule(moduleId).contentDir, document.baseURI)))
 }
 
 function normalizeEntry(entry) {
@@ -48,37 +47,41 @@ function normalizeEntry(entry) {
   }
 }
 
-/** 加载文章索引（只含元信息，不解析正文） */
-export function loadArticles() {
-  if (!indexPromise) {
-    indexPromise = readContent('manifest.json')
-      .then((raw) => {
-        const data = JSON.parse(raw)
-        const list = Array.isArray(data) ? data : data.articles || []
-        return list
-          .map(normalizeEntry)
-          .sort((a, b) => String(b.date).localeCompare(String(a.date)))
-      })
-      .catch((error) => {
-        indexPromise = null
-        throw error
-      })
+/** 加载指定模块的文章索引（只含元信息，不解析正文） */
+export function loadArticles(moduleId = 'interview') {
+  if (!manifestCache.has(moduleId)) {
+    manifestCache.set(
+      moduleId,
+      readContent(moduleId, 'manifest.json')
+        .then((raw) => {
+          const data = JSON.parse(raw)
+          const list = Array.isArray(data) ? data : data.articles || []
+          return list
+            .map(normalizeEntry)
+            .sort((a, b) => String(b.date).localeCompare(String(a.date)))
+        })
+        .catch((error) => {
+          manifestCache.delete(moduleId)
+          throw error
+        })
+    )
   }
-  return indexPromise
+  return manifestCache.get(moduleId)
 }
 
 /** 按需加载并渲染单篇文章（含正文 HTML 与标题目录） */
-export function loadArticle(slug) {
-  if (detailCache.has(slug)) {
-    return detailCache.get(slug)
+export function loadArticle(moduleId, slug) {
+  const key = `${moduleId}/${slug}`
+  if (detailCache.has(key)) {
+    return detailCache.get(key)
   }
 
   const promise = (async () => {
-    const list = await loadArticles()
+    const list = await loadArticles(moduleId)
     const meta = list.find((item) => item.slug === slug)
     if (!meta) return null
 
-    const raw = await readContent(meta.file)
+    const raw = await readContent(moduleId, meta.file)
     const { data, body } = parseFrontMatter(raw)
     const rendered = renderMarkdown(body)
 
@@ -93,6 +96,6 @@ export function loadArticle(slug) {
     }
   })()
 
-  detailCache.set(slug, promise)
+  detailCache.set(key, promise)
   return promise
 }

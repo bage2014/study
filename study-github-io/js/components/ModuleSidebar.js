@@ -8,7 +8,10 @@ export default {
     items: { type: Array, default: () => [] },
     total: { type: Number, default: 0 },
     modelValue: { type: String, default: '' },
-    title: { type: String, default: '' }
+    title: { type: String, default: '' },
+    allLabel: { type: String, default: '' },
+    eyebrow: { type: String, default: '' },
+    tip: { type: String, default: '' }
   },
   emits: ['update:modelValue'],
   setup(props, { emit }) {
@@ -21,7 +24,7 @@ export default {
   template: `
     <aside class="module-sidebar">
       <div class="sidebar-card">
-        <p class="sidebar-card__title">{{ title || t('interview.sidebarTitle') }}</p>
+        <p class="sidebar-card__title">{{ title || t('articles.sidebarTitle') }}</p>
         <ul class="sidebar-list">
           <li>
             <button
@@ -30,7 +33,7 @@ export default {
               :class="{ 'is-active': modelValue === '' }"
               @click="select('')"
             >
-              <span>{{ t('interview.sidebarAll') }}</span>
+              <span>{{ allLabel || t('articles.sidebarAll') }}</span>
               <span class="sidebar-link__count">{{ total }}</span>
             </button>
           </li>
@@ -51,9 +54,9 @@ export default {
       <div class="sidebar-card sidebar-card--tip">
         <p class="sidebar-card__eyebrow">
           <AppIcon name="spark" :size="14" />
-          {{ t('modules.interview.eyebrow') }}
+          {{ eyebrow || t('modules.interview.eyebrow') }}
         </p>
-        <p class="sidebar-card__text">{{ t('interview.sidebarTip') }}</p>
+        <p class="sidebar-card__text">{{ tip || t('articles.sidebarTip') }}</p>
       </div>
     </aside>
   `

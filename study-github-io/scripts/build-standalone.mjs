@@ -16,6 +16,9 @@ import { fileURLToPath } from 'node:url'
 const root = join(dirname(fileURLToPath(import.meta.url)), '..')
 const dist = join(root, 'dist')
 
+/** 需要内联正文的模块，与 js/config/navigation.js 的 contentDir 保持一致 */
+const CONTENT_MODULES = ['interview', 'exam']
+
 const ESBUILD = 'npx --yes esbuild@0.21.5'
 const vendor = (file) => join(root, 'vendor', file).replace(/\\/g, '/')
 const aliases = [
@@ -36,17 +39,22 @@ function buildBundle() {
 }
 
 function buildContent() {
-  const dir = join(root, 'content/interview')
-  const manifest = JSON.parse(readFileSync(join(dir, 'manifest.json'), 'utf8'))
-  const entries = Array.isArray(manifest) ? manifest : manifest.articles || []
-  const files = entries
-    .map((item) => (typeof item === 'string' ? item : item.file))
-    .filter(Boolean)
-  const payload = { 'manifest.json': JSON.stringify(manifest) }
+  // 按模块分组内联，服务层用 __ARTICLE_CONTENT__[moduleId][fileName] 取值
+  const payload = {}
 
-  files.forEach((file) => {
-    payload[file] = readFileSync(join(dir, file), 'utf8')
-  })
+  for (const moduleId of CONTENT_MODULES) {
+    const dir = join(root, 'content', moduleId)
+    const manifest = JSON.parse(readFileSync(join(dir, 'manifest.json'), 'utf8'))
+    const entries = Array.isArray(manifest) ? manifest : manifest.articles || []
+    const files = entries
+      .map((item) => (typeof item === 'string' ? item : item.file))
+      .filter(Boolean)
+
+    payload[moduleId] = { 'manifest.json': JSON.stringify(manifest) }
+    files.forEach((file) => {
+      payload[moduleId][file] = readFileSync(join(dir, file), 'utf8')
+    })
+  }
 
   writeFileSync(
     join(dist, 'article-content.js'),

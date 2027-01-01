@@ -1,19 +1,25 @@
 import { computed, onMounted, ref } from 'vue'
 import { useI18n } from 'vue-i18n'
+import { useRoute } from 'vue-router'
 import AppIcon from '../components/AppIcon.js'
 import ArticleCard from '../components/ArticleCard.js'
 import ModuleSidebar from '../components/ModuleSidebar.js'
-import { categories } from '../config/navigation.js'
+import { getModule } from '../config/navigation.js'
 import { useAuth } from '../store/auth.js'
 import { loadArticles } from '../services/articles.js'
 import { formatDate } from '../utils/format.js'
 
+/** 面试 / 软考等模块共用的文章列表页，差异全部来自 navigation.js 的模块配置 */
 export default {
-  name: 'InterviewListView',
+  name: 'ModuleListView',
   components: { AppIcon, ArticleCard, ModuleSidebar },
   setup() {
     const { t, locale } = useI18n()
+    const route = useRoute()
     const auth = useAuth()
+
+    const module = getModule(route.meta.module)
+    const categories = module.categories || []
 
     const articles = ref([])
     const loading = ref(true)
@@ -28,9 +34,9 @@ export default {
       loading.value = true
       failed.value = false
       try {
-        articles.value = await loadArticles()
+        articles.value = await loadArticles(module.id)
       } catch (error) {
-        console.error('[interview] 文章加载失败', error)
+        console.error(`[${module.id}] 文章加载失败`, error)
         failed.value = true
       } finally {
         loading.value = false
@@ -91,8 +97,8 @@ export default {
 
     const resultLabel = computed(() =>
       hasFilters.value
-        ? t('interview.filteredCount', { n: filteredArticles.value.length, total: articles.value.length })
-        : t('interview.resultCount', { n: articles.value.length })
+        ? t('articles.filteredCount', { n: filteredArticles.value.length, total: articles.value.length })
+        : t('articles.resultCount', { n: articles.value.length })
     )
 
     const lastUpdated = computed(() => formatDate(articles.value[0]?.date, locale.value))
@@ -115,6 +121,7 @@ export default {
 
     return {
       t,
+      module,
       articles,
       loading,
       failed,
@@ -141,11 +148,11 @@ export default {
         <header class="page-head">
           <div class="page-head__main">
             <span class="eyebrow">
-              <AppIcon name="book" :size="14" />
-              {{ t('modules.interview.eyebrow') }}
+              <AppIcon :name="module.icon" :size="14" />
+              {{ t(module.eyebrowKey) }}
             </span>
-            <h1 class="page-head__title">{{ t('interview.title') }}</h1>
-            <p class="page-head__desc">{{ t('interview.desc') }}</p>
+            <h1 class="page-head__title">{{ t(module.labelKey) }}</h1>
+            <p class="page-head__desc">{{ t(module.pageDescKey) }}</p>
           </div>
           <div class="page-head__meta">
             <span class="page-head__count">{{ t('common.articles', { n: articles.length }) }}</span>
@@ -154,7 +161,15 @@ export default {
         </header>
 
         <div class="module-layout">
-          <ModuleSidebar v-model="category" :items="categoryItems" :total="articles.length" />
+          <ModuleSidebar
+            v-model="category"
+            :items="categoryItems"
+            :total="articles.length"
+            :title="t('articles.sidebarTitle')"
+            :all-label="t('articles.sidebarAll')"
+            :tip="t('articles.sidebarTip')"
+            :eyebrow="t(module.eyebrowKey)"
+          />
 
           <div class="module-content">
             <div class="mobile-cats">
@@ -187,7 +202,7 @@ export default {
                   v-model="query"
                   type="search"
                   class="search-field__input"
-                  :placeholder="t('interview.searchPlaceholder')"
+                  :placeholder="t('articles.searchPlaceholder')"
                   :aria-label="t('common.search')"
                 />
                 <button
@@ -201,7 +216,7 @@ export default {
                 </button>
               </div>
 
-              <div class="segmented" role="group" :aria-label="t('interview.levelFilter')">
+              <div class="segmented" role="group" :aria-label="t('articles.levelFilter')">
                 <button
                   v-for="item in levelOptions"
                   :key="item.value"
@@ -241,8 +256,8 @@ export default {
 
             <div v-else-if="failed" class="state-card">
               <span class="state-card__icon"><AppIcon name="alert" :size="22" /></span>
-              <h2 class="state-card__title">{{ t('interview.errorTitle') }}</h2>
-              <p class="state-card__desc">{{ t('interview.errorDesc') }}</p>
+              <h2 class="state-card__title">{{ t('articles.errorTitle') }}</h2>
+              <p class="state-card__desc">{{ t('articles.errorDesc') }}</p>
               <button type="button" class="btn btn--outline btn--sm" @click="load">
                 <AppIcon name="refresh" :size="15" />
                 {{ t('common.retry') }}
@@ -255,14 +270,15 @@ export default {
                 :key="article.slug"
                 :article="article"
                 :category-label="categoryLabel(article.category)"
+                :route-name="module.articleRoute"
                 :locked="isLocked(article)"
               />
             </div>
 
             <div v-else class="state-card">
               <span class="state-card__icon"><AppIcon name="search" :size="22" /></span>
-              <h2 class="state-card__title">{{ t('interview.emptyTitle') }}</h2>
-              <p class="state-card__desc">{{ t('interview.emptyDesc') }}</p>
+              <h2 class="state-card__title">{{ t('articles.emptyTitle') }}</h2>
+              <p class="state-card__desc">{{ t('articles.emptyDesc') }}</p>
               <button v-if="hasFilters" type="button" class="btn btn--outline btn--sm" @click="resetFilters">
                 {{ t('common.reset') }}
               </button>
